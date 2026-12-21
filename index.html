@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101018'/%3E%3Cpath d='M32 10l4.5 12.5L49 27l-12.5 4.5L32 44l-4.5-12.5L15 27l12.5-4.5z' fill='%23e6c98a'/%3E%3Ccircle cx='47' cy='45' r='4' fill='%23c9a45c'/%3E%3C/svg%3E" />
 <meta name="theme-color" content="#0a0a0e" />
+<meta name="referrer" content="no-referrer" />
 <meta name="author" content="بدر العنزي" />
 <meta name="keywords" content="وضوح, Wudooh, تحسين صور, تعديل صور, فلاتر فوجي, فلاتر أفلام, سينمائي, تحسين فيديو, ذكاء اصطناعي" />
 <meta property="og:type" content="website" />
@@ -147,7 +148,7 @@
   .analysis li::before{content:"";position:absolute;right:2px;top:10px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
 
   /* ---------- grouped icon toolbar ---------- */
-  .group{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 14px 12px;margin-bottom:14px}
+  .group{position:relative;z-index:2;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 14px 12px;margin-bottom:14px}
   .group > h2{
     margin:0 0 12px;font-size:14px;font-weight:700;color:var(--muted);
     display:flex;align-items:center;gap:9px;letter-spacing:.2px;
@@ -187,8 +188,8 @@
   .level-head{display:flex;align-items:center;gap:9px;margin:16px 0 4px;font-size:14px;font-weight:700;color:var(--muted)}
   .level-head::after{content:"";flex:1;height:1px;background:var(--line)}
   .level-head svg{width:19px;height:19px;color:var(--gold2)}
-  .levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
-  @media(max-width:560px){.levels{grid-template-columns:repeat(4,1fr);gap:6px}}
+  .levels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:12px}
+  @media(max-width:560px){.levels{grid-template-columns:repeat(5,1fr);gap:5px}}
   .level-btn{position:relative;overflow:visible}
   .level-btn .rec-badge{
     position:absolute;top:-10px;right:50%;transform:translateX(50%);z-index:2;
@@ -198,12 +199,14 @@
   }
   .level-btn.recommended{border-color:rgba(230,201,138,.75);box-shadow:0 0 0 1px rgba(230,201,138,.35)}
   .level-btn[data-level="cinematic"] svg{color:#f0d9a0}
+  .level-btn[data-level="clean"] svg{color:#8fe0d2}
   .level-hint{font-size:13px;color:var(--gold2);line-height:1.8;margin:11px 2px 0;min-height:22px}
   @media(max-width:420px){
-    .levels{gap:6px}
-    .level-btn{font-size:12px;padding-inline:2px}
-    .level-btn small{font-size:9.5px}
-    .level-btn .rec-badge{font-size:9px;padding:2px 6px}
+    .levels{gap:5px}
+    .level-btn{font-size:11.5px;padding-inline:1px}
+    .level-btn small{font-size:8.5px;line-height:1.45}
+    .level-btn .rec-badge{font-size:8.5px;padding:2px 5px}
+    .level-btn svg{width:36px;height:36px;padding:7px}
   }
 
   /* ---------- sliders ---------- */
@@ -223,6 +226,7 @@
 
   .progress{height:9px;border-radius:99px;background:#23232f;overflow:hidden;margin-top:12px}
   .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:99px;transition:width .25s}
+  .analysis li,.chip,.status,.toast,.level-hint{unicode-bidi:plaintext}
   .status{font-size:13.5px;color:var(--muted);margin-top:9px;line-height:1.7;min-height:20px}
   .status.err{color:var(--bad)} .status.ok{color:var(--ok)}
 
@@ -350,7 +354,7 @@
   @media(min-width:920px){
     .layout{grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;align-items:start}
     .controls{display:contents}
-    .stagecol{grid-column:1/8;grid-row:1/3;position:sticky;top:14px;min-width:0}
+    .stagecol{grid-column:1/8;grid-row:1/3;position:sticky;top:14px;min-width:0;z-index:1}
     .group{margin-bottom:0;height:auto;align-self:start;min-width:0;overflow:hidden}
     .group[data-group="enhance"]{grid-column:8/13;grid-row:1}
     .group[data-group="filters"]{grid-column:8/13;grid-row:2}
@@ -366,7 +370,7 @@
   @media(max-width:919px){
     .wrap{padding-top:14px}
     header.top{padding-bottom:12px}
-    .stagecol{position:sticky;top:8px;z-index:15}
+    .stagecol{position:relative;top:auto;z-index:auto}
     .stage{padding:9px;box-shadow:0 16px 36px rgba(0,0,0,.42)}
     .drop{padding:18px 14px}
     .drop .dic{width:50px;height:50px;margin-bottom:8px;border-radius:16px}
@@ -509,8 +513,16 @@
     .viewer canvas{max-height:54vh}
   }
   @media(max-width:919px){
-    .stagecol{max-height:calc(100dvh - 16px);overflow-y:auto;scrollbar-width:thin}
-    .analysis{max-height:30vh;overflow-y:auto}
+    /* the preview must never stick over the tools (540px overlap):
+       it scrolls away, the tool tab bar sticks instead */
+    .stagecol{max-height:none;overflow:visible}
+    .viewer canvas,.viewer video{max-height:46vh}
+    .analysis{max-height:none;overflow:visible}
+    .toolnav{position:sticky;top:8px;z-index:16}
+  }
+  @media(min-width:480px) and (max-width:919px){
+    .tools{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .filter-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
   }
   /* ---------- video error banner ---------- */
   .video-error{margin-top:12px;border:1px solid rgba(224,138,122,.55);border-radius:14px;
@@ -577,10 +589,11 @@
           <p>اكتب وش تبغى بالعربي أو الإنجليزي، ووضوح يفهم طلبك وينفّذه على جهازك ويوريك وش فهم.</p>
           <div class="editreq-row">
             <input type="text" id="editReqInput" disabled maxlength="140"
-              placeholder="مثال: خلها سينمائية دافئة وفتّح الظلال" aria-label="اكتب تعديلك">
+              placeholder="مثال: خلها سينمائية دافئة وفتّح الظلال" aria-label="اكتب تعديلك هنا">
             <button class="btn gold" id="editReqBtn" disabled>طبّق</button>
           </div>
           <div class="editreq-chips" id="editReqChips">
+            <button class="editreq-chip" data-edit="صفّي الصورة من الضوضاء" disabled>تصفية الصورة</button>
             <button class="editreq-chip" data-edit="خلها سينمائية دافئة" disabled>سينمائية دافئة</button>
             <button class="editreq-chip" data-edit="فتّح الظلال وحدة أكثر" disabled>فتّح الظلال + حدة</button>
             <button class="editreq-chip" data-edit="ألوان طبيعية" disabled>ألوان طبيعية</button>
@@ -683,22 +696,27 @@
         </div>
         <div class="levels" id="levelTools" role="group" aria-label="قوة تعديل الصورة">
           <button class="tool level-btn" data-level="light" disabled>
-            <span class="rec-badge hidden">مناسب لصورتك</span>
+            <span class="rec-badge hidden" aria-hidden="true">مناسب لصورتك</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4c-6 0-12 4-14 12l-2 4 4-2C16 16 20 10 20 4z"/><path d="M6 18C9 13 13 9 18 6"/></svg>
             خفيف<small>لمسة بسيطة</small>
           </button>
           <button class="tool level-btn" data-level="medium" disabled>
-            <span class="rec-badge hidden">مناسب لصورتك</span>
+            <span class="rec-badge hidden" aria-hidden="true">مناسب لصورتك</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a8 8 0 1 1 16 0"/><path d="M12 14V8"/><circle cx="12" cy="14" r="1.4" fill="currentColor" stroke="none"/><path d="M4 18h16"/></svg>
             متوسط<small>توازن واضح</small>
           </button>
+          <button class="tool level-btn" data-level="clean" disabled>
+            <span class="rec-badge hidden" aria-hidden="true">مناسب لصورتك</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 4.2 6 7.6 6 10.5a6 6 0 1 1-12 0C6 10.6 8.5 7.2 12 3z"/><path d="M9.5 13.5a2.5 2.5 0 0 0 2.5 2.5"/></svg>
+            تصفية<small>تنقية وحفظ التفاصيل</small>
+          </button>
           <button class="tool level-btn" data-level="strong" disabled>
-            <span class="rec-badge hidden">مناسب لصورتك</span>
+            <span class="rec-badge hidden" aria-hidden="true">مناسب لصورتك</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>
             قوي<small>إنقاذ واضح</small>
           </button>
           <button class="tool level-btn" data-level="cinematic" disabled>
-            <span class="rec-badge hidden">مناسب لصورتك</span>
+            <span class="rec-badge hidden" aria-hidden="true">مناسب لصورتك</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="18" height="10" rx="2"/><path d="M3.5 6.5L20 3l1 4.5L4.5 11z"/><path d="M8 5.4l2.5 4M13 4.4l2.5 4M18 3.4l2.5 4"/></svg>
             سينمائي<small>أجواء فيلم</small>
           </button>
@@ -761,7 +779,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 18L21 6"/><path d="M3 21h18" stroke-dasharray="3 3"/></svg>
             استقامة
           </label>
-          <input type="range" id="straighten" min="-15" max="15" step="0.5" value="0" disabled>
+          <input type="range" id="straighten" aria-label="استقامة" min="-15" max="15" step="0.5" value="0" disabled>
           <output id="straightenOut">0°</output>
         </div>
       </section>
@@ -788,7 +806,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M6.5 10.5L12 16l5.5-5.5"/><path d="M4 19h16"/></svg>
             تنزيل الصورة المحسّنة PNG
           </button>
-          <p class="note">التكبير 2x يضاعف أبعاد الصورة مع تنعيم وحدة، مناسب للنشر بجودة أعلى. كل المعالجة على جهازك.</p>
+          <p class="note">التنزيل يحافظ على جودة صورتك: المعالجة تتم على أبعادها الأصلية أولًا، وPNG بدون فقد، وJPG بجودة ٩٧٪. التكبير 2x يرفع الأبعاد حتى 4096 بكسل للصور الأصغر بدون ما ينزّل أبعاد صورة كبيرة أبدًا. كل المعالجة على جهازك.</p>
         </div>
         <div id="videoDownload" class="hidden">
           <div class="tools" id="videoQualityTools" role="group" aria-label="جودة تصدير الفيديو">
@@ -802,7 +820,7 @@
             </button>
             <button class="tool vq-btn" data-vq="tiktok" disabled>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M10.5 9.5l4 2.5-4 2.5z"/></svg>
-              تيك توك<small>1080×1920 · 60fps</small>
+              تيك توك<small><span dir="ltr">1080×1920</span> · 60fps</small>
             </button>
             <button class="tool vq-btn" data-vq="uhd" disabled>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M7 15V9M7 12h3M10 15V9M14 15V9l4 6V9"/></svg>
@@ -845,8 +863,8 @@
 
 
     <details>
-      <summary>وش الفرق بين خفيف ومتوسط وقوي وسينمائي؟ ووش المناسب لصورتي؟<span class="plus" aria-hidden="true">+</span></summary>
-      <p class="answer">أول ما ترفع صورتك يفهمها وضوح — نوع المشهد وإضاءتها وألوانها الغالبة — ويعلّم الخيار الأنسب بشارة <b>«مناسب لصورتك»</b> ويشرح السبب. <b>الخفيف</b> لمسة بسيطة تحافظ على طبيعة الصورة، و<b>المتوسط</b> توازن واضح يناسب أغلب الصور، و<b>القوي</b> دفعة أكبر بالتباين والألوان والحدة وفتح الظلال — بس ما يفتّح الصورة زيادة: رفع الإضاءة له حد محسوب على صورتك، والإضاءات العالية محمية من الحرق. <b>السينمائي</b> على حسب المشهد: الغروب والصحراء ياخذون سينمائي دافئ يحافظ على لون الرمل وملمس الأرض بدون ما يقلب الظلال خضراء ويحمي إضاءة الغروب، والليلية تاخذ سينمائي بارد بظلال مزرقة هادية وتبقى ليلية. تقدر تختار أي واحد بنفسك، وزر «تحسين ذكي» يطبّق المحدد أو المناسب لصورتك.</p>
+      <summary>وش الفرق بين خفيف ومتوسط وتصفية وقوي وسينمائي؟ ووش المناسب لصورتي؟<span class="plus" aria-hidden="true">+</span></summary>
+      <p class="answer">أول ما ترفع صورتك يفهمها وضوح — نوع المشهد وإضاءتها وألوانها الغالبة — ويعلّم الخيار الأنسب بشارة <b>«مناسب لصورتك»</b> ويشرح السبب. <b>الخفيف</b> لمسة بسيطة تحافظ على طبيعة الصورة، و<b>المتوسط</b> توازن واضح يناسب أغلب الصور، و<b>القوي</b> دفعة أكبر بالتباين والألوان والحدة وفتح الظلال — بس ما يفتّح الصورة زيادة: رفع الإضاءة له حد محسوب على صورتك، والإضاءات العالية محمية من الحرق. <b>السينمائي</b> على حسب المشهد: الغروب والصحراء ياخذون سينمائي دافئ يحافظ على لون الرمل وملمس الأرض بدون ما يقلب الظلال خضراء ويحمي إضاءة الغروب، والليلية تاخذ سينمائي بارد بظلال مزرقة هادية وتبقى ليلية. و<b>التصفية</b> تنقّي ضوضاء الألوان والتشويش بقوة محسوبة على حسب المشهد وكمية الضوضاء، وتحفظ الملمس والتفاصيل الدقيقة بدون تنعيم بلاستيكي — وإذا صورتك فيها ضوضاء واضحة بيعلّمها وضوح كمناسبة لك. تقدر تختار أي واحد بنفسك، وزر «تحسين ذكي» يطبّق المحدد أو المناسب لصورتك.</p>
     </details>
 
     <details>
@@ -876,7 +894,7 @@
 
     <details>
       <summary>وش فائدة تكبير 2x؟ وهل يخترع تفاصيل جديدة؟<span class="plus" aria-hidden="true">+</span></summary>
-      <p class="answer">التكبير يضاعف أبعاد الصورة مع تنعيم وحدة إضافية، فيساعد صورتك تظهر أوضح عند النشر وتقل خسارتها مع ضغط منصات التواصل. هو ما يخترع تفاصيل ما كانت موجودة أصلًا، فكل ما كانت صورتك الأصلية أوضح، كانت النتيجة أفضل.</p>
+      <p class="answer">التعديل والتصفية ينعملان على أبعاد صورتك الأصلية أولًا عشان ما تنمسح تفاصيلها، وبعدها التكبير يرفع الأبعاد حتى 4096 بكسل مع تنعيم وحدة خفيفة، فيساعد صورتك تظهر أوضح عند النشر وتقل خسارتها مع ضغط منصات التواصل. الصور الكبيرة أصلًا ما تنزّل أبعادها أبدًا، وPNG بدون فقد وJPG بجودة ٩٧٪. التكبير ما يخترع تفاصيل ما كانت موجودة أصلًا، فكل ما كانت صورتك الأصلية أوضح، كانت النتيجة أفضل.</p>
     </details>
 
     <details>
@@ -886,7 +904,7 @@
 
     <details>
       <summary>وش «الجودة الفائقة» للفيديو؟ وليش تيك توك يضغطه بعد الرفع؟<span class="plus" aria-hidden="true">+</span></summary>
-      <p class="answer">وضع <b>«جودة فائقة»</b> هو الافتراضي: يصدّر بدقة مصدرك الأصلية (ويرفع الصغير منها إلى 1080×1920 تقريبًا) وبمعدل بت حتى <b>40Mbps</b> و<b>60 إطارًا</b> متى أمكن، مع تنقية ضوضاء وحدة وألوان على كل إطار. وضع <b>«تيك توك»</b> يثبّت الأبعاد 1080×1920 بالضبط، ووضع <b>4K</b> أقصى حجم لكنه أثقل وأبطأ. أما تيك توك فيعيد ترميز وضغط كل فيديو يُرفع إليه مهما كانت جودته، فالتصدير العالي يعطيه مادة أنظف فيخسر أقل، ولا يمنع الضغط نهائيًا. فعّل أيضًا خيار الرفع بجودة عالية من إعدادات تيك توك إن ظهر عندك.</p>
+      <p class="answer">وضع <b>«جودة فائقة»</b> هو الافتراضي: يصدّر بدقة مصدرك الأصلية (ويرفع الصغير منها إلى <bdi>1080×1920</bdi> تقريبًا) وبمعدل بت حتى <b>40Mbps</b> و<b>60 إطارًا</b> متى أمكن، مع تنقية ضوضاء وحدة وألوان على كل إطار. وضع <b>«تيك توك»</b> يثبّت الأبعاد <bdi>1080×1920</bdi> بالضبط، ووضع <b>4K</b> أقصى حجم لكنه أثقل وأبطأ. أما تيك توك فيعيد ترميز وضغط كل فيديو يُرفع إليه مهما كانت جودته، فالتصدير العالي يعطيه مادة أنظف فيخسر أقل، ولا يمنع الضغط نهائيًا. فعّل أيضًا خيار الرفع بجودة عالية من إعدادات تيك توك إن ظهر عندك.</p>
     </details>
 
     <details>
@@ -989,7 +1007,7 @@
     "حسب أهم منطقة":"Around the key area","شبكة الأثلاث":"Rule-of-thirds grid","تدوير ٩٠°":"Rotate 90°",
     "استقامة":"Straighten","التنزيل":"Download","الحجم الأصلي":"Original size","تكبير 2x":"Upscale 2x",
     "جودة أعلى":"Higher quality","تنزيل JPG":"Download JPG","تنزيل الصورة المحسّنة PNG":"Download enhanced PNG",
-    "التكبير 2x يضاعف أبعاد الصورة مع تنعيم وحدة، مناسب للنشر بجودة أعلى. كل المعالجة على جهازك.":"2x upscaling doubles the dimensions with smoothing and sharpening — great for posting at higher quality. All processing stays on your device.",
+    "التنزيل يحافظ على جودة صورتك: المعالجة تتم على أبعادها الأصلية أولًا، وPNG بدون فقد، وJPG بجودة ٩٧٪. التكبير 2x يرفع الأبعاد حتى 4096 بكسل للصور الأصغر بدون ما ينزّل أبعاد صورة كبيرة أبدًا. كل المعالجة على جهازك.":"Downloads preserve your quality: editing happens at the original dimensions first, PNG is lossless, JPG is 97% quality. 2x raises smaller photos up to 4096px and never reduces a large photo. All processing stays on your device.",
     "عالية":"High","الأصلية حتى 1080p":"Original, up to 1080p","جودة فائقة":"Ultra quality",
     "الأقوى — الافتراضية":"Strongest — default","تيك توك":"TikTok","أقصى حجم — أثقل":"Max size — heavier",
     "تصدير الفيديو بجودة فائقة":"Export video in ultra quality",
@@ -1001,7 +1019,7 @@
     "وش يسوي «التحسين الذكي» بالضبط؟":"What exactly does Smart Enhance do?",
     "يفهم صورتك أول: نوع المشهد (غروب على رمل، ليلية، طبيعة خضراء…) من ألوانها الغالبة وتوزيع الإضاءة فيها (الهستوغرام)، وين الإضاءات العالية المهددة بالحرق ووين الظلال العميقة وملمسها. ثم يضبط الإضاءة والتباين والألوان والحرارة والحدة على حسب مشهدك أنت، ويعرض لك وش فهم ووش سوّى. بعدها تقدر تعدّل أي قيمة بنفسك بالمنزلقات.":"It understands your photo first: the scene type (sunset over sand, night, greenery…) from its dominant colours and light distribution (the histogram), where highlights risk clipping and where the deep shadows and their texture are. Then it sets exposure, contrast, colour, warmth and sharpness for your scene, and shows you what it understood and did. After that you can adjust any value yourself with the sliders.",
     "حدة للعيون والتفاصيل":"sharpness for eyes and detail",
-    "وش الفرق بين خفيف ومتوسط وقوي وسينمائي؟ ووش المناسب لصورتي؟":"What's the difference between Light, Medium, Strong and Cinematic? Which suits my photo?",
+    "وش الفرق بين خفيف ومتوسط وتصفية وقوي وسينمائي؟ ووش المناسب لصورتي؟":"What's the difference between Light, Medium, Clean, Strong and Cinematic? Which suits my photo?",
     "أول ما ترفع صورتك يفهمها وضوح — نوع المشهد وإضاءتها وألوانها الغالبة — ويعلّم الخيار الأنسب بشارة":"As soon as you upload, Wudooh understands your photo — scene type, light and dominant colours — and marks the best option with the",
     "«مناسب لصورتك»":"“Best for your photo”","ويشرح السبب.":"badge and explains why.",
     "الخفيف":"Light","لمسة بسيطة تحافظ على طبيعة الصورة، و":"is a gentle touch that keeps the photo natural,",
@@ -1024,7 +1042,7 @@
     "يشتغلون مع بعض على جهازك ويفهمون صورتك وفيديوك كاملة، مرتبين بأربع مجموعات:":"work together on your device and understand your photo and video completely, in four groups:",
     "(المشهد، السماء، الأرض، التكوين، الهستوغرام، محلل الأفق والغروب، ومحرك «اكتب تعديلك» اللي يفهم طلبك ونفيك بالعربي والإنجليزي)":"(scene, face & skin, sky, ground, composition, histogram, real-face detector, horizon & sunset analyser, and the “Write your edit” engine that understands your requests and negations in Arabic and English)",
     "(مصحح الألوان، موازن الأبيض، التشبع الانتقائي، موازن الإضاءة، الظلال، حامي الإضاءات، كاشف الإضاءة الخلفية، النطاق الديناميكي، نقطتا السواد والبياض، حارس الصبغة اللي يمنع الخضرة والتيل عن الرمل والظلال الدافئة)، و":"(colour corrector, white balance, selective saturation, exposure, shadows, highlight protector, backlight detector, dynamic range, black & white points, and the cast guard that keeps green/teal off sand and warm shadows),",
-    "(الحدة، منقّي الضوضاء، كاشف الملمس، كاشف الضوضاء، محلل الجودة، محاكاة الأفلام، الوضوح المحلي، منقّي ضوضاء الألوان) — والمحركات تشتغل بالخلفية بدون ما تزحم الصفحة.":"(sharpness, noise reducer, texture detector, noise detector, quality analyser, film simulation, local clarity, chroma-noise cleaner) — each engine shows what it read from your photo and what it did.",
+    "(الحدة، منقّي الضوضاء، كاشف الملمس، كاشف الضوضاء، محلل الجودة، محاكاة الأفلام، الوضوح المحلي، منقّي ضوضاء الألوان) — والمحركات تشتغل بالخلفية بدون ما تزحم الصفحة.":"(sharpness, noise reducer, texture detector, noise detector, quality analyser, film simulation, local clarity, chroma-noise cleaner) — the engines run in the background without cluttering the page.",
     "و":"and",
     "محركات الفيديو":"video engines",
     "(كاشف الكودك، تحليل متعدد الإطارات يرفض الإطارات السوداء، مثبّت الاهتزاز، تنقية زمنية، حارس الوميض، كاشف قطع المشهد، موازن الصوت، وحارس التصدير اللي يتحقق من الإطارات ومعدل البت الفعلي قبل ما يقول «تم»). نفس المحركات والفلاتر وطلبك المكتوب تنطبق على الفيديو عند التصدير بجودة فائقة.":"(codec detector, multi-frame analysis that rejects black frames, shake stabiliser, temporal denoise, flicker guard, scene-cut detector, audio balancer, and the export guard that verifies frames and actual bitrate before saying “done”). The same engines, filters and written requests apply to video at ultra-quality export.",
@@ -1040,16 +1058,18 @@
     "إن دعمها متصفحك وإلا":"if your browser supports it, otherwise",
     "، مع الصوت إن دعمه المتصفح.":", with audio when the browser allows it.",
     "وش فائدة تكبير 2x؟ وهل يخترع تفاصيل جديدة؟":"What does 2x upscaling do? Does it invent detail?",
-    "التكبير يضاعف أبعاد الصورة مع تنعيم وحدة إضافية، فيساعد صورتك تظهر أوضح عند النشر وتقل خسارتها مع ضغط منصات التواصل. هو ما يخترع تفاصيل ما كانت موجودة أصلًا، فكل ما كانت صورتك الأصلية أوضح، كانت النتيجة أفضل.":"Upscaling doubles the dimensions with smoothing and extra sharpening, so your photo looks clearer when posted and loses less to social-platform compression. It doesn't invent detail that wasn't there — the clearer your original, the better the result.",
+    "التعديل والتصفية ينعملان على أبعاد صورتك الأصلية أولًا عشان ما تنمسح تفاصيلها، وبعدها التكبير يرفع الأبعاد حتى 4096 بكسل مع تنعيم وحدة خفيفة، فيساعد صورتك تظهر أوضح عند النشر وتقل خسارتها مع ضغط منصات التواصل. الصور الكبيرة أصلًا ما تنزّل أبعادها أبدًا، وPNG بدون فقد وJPG بجودة ٩٧٪. التكبير ما يخترع تفاصيل ما كانت موجودة أصلًا، فكل ما كانت صورتك الأصلية أوضح، كانت النتيجة أفضل.":"Editing and cleaning happen at your original dimensions first so detail is never smeared, then upscaling raises dimensions up to 4096px with smoothing and light sharpening, so your photo looks clearer when posted and loses less to platform compression. Large photos are never reduced, PNG is lossless and JPG is 97% quality. Upscaling doesn't invent detail that wasn't there — the clearer your original, the better the result.",
     "أبغى أنشر على تيك توك أو ستوري، وش أختار؟":"I want to post to TikTok or Stories — what do I pick?",
     "اختر قص":"Choose the","من مجموعة القص والترتيب، أو اضغط «قص ذكي» وبيقص حول أهم منطقة بالصورة مع شبكة الأثلاث. بعدها حسّن ذكيًا أو اختر فلتر، ثم نزّل بتكبير 2x عشان تحافظ على الجودة قدر الإمكان عند الرفع.":"crop in Crop & Compose, or tap Smart Crop to crop around the key area with the thirds grid. Then Smart Enhance or pick a filter, and download at 2x to keep as much quality as possible on upload.",
     "وش «الجودة الفائقة» للفيديو؟ وليش تيك توك يضغطه بعد الرفع؟":"What is Ultra quality video? Why does TikTok still compress it?",
     "وضع":"The","«جودة فائقة»":"“Ultra quality”",
-    "هو الافتراضي: يصدّر بدقة مصدرك الأصلية (ويرفع الصغير منها إلى 1080×1920 تقريبًا) وبمعدل بت حتى":"mode is the default: it exports at your source resolution (lifting small sources to about 1080×1920) at up to",
+    "هو الافتراضي: يصدّر بدقة مصدرك الأصلية (ويرفع الصغير منها إلى":"mode is the default: it exports at your source resolution (lifting small sources to about",
+    "تقريبًا) وبمعدل بت حتى":") at up to",
     "60 إطارًا":"60 fps",
     "متى أمكن، مع تنقية ضوضاء وحدة وألوان على كل إطار. وضع":"when possible, with denoise, sharpening and colour on every frame. The",
     "«تيك توك»":"“TikTok”",
-    "يثبّت الأبعاد 1080×1920 بالضبط، ووضع":"mode locks exactly 1080×1920, and",
+    "يثبّت الأبعاد":"mode locks exactly",
+    "بالضبط، ووضع":", and",
     "أقصى حجم لكنه أثقل وأبطأ. أما تيك توك فيعيد ترميز وضغط كل فيديو يُرفع إليه مهما كانت جودته، فالتصدير العالي يعطيه مادة أنظف فيخسر أقل، ولا يمنع الضغط نهائيًا. فعّل أيضًا خيار الرفع بجودة عالية من إعدادات تيك توك إن ظهر عندك.":"is maximum size but heavier and slower. TikTok re-encodes and compresses every upload whatever its quality, so a high-quality export gives it cleaner material to lose less from — it doesn't stop compression entirely. Also enable high-quality uploads in TikTok settings if you see the option.",
     "ليش تصدير الفيديو يأخذ وقت؟":"Why does video export take time?",
     "لأن التصدير يتم على جهازك أثناء تشغيل الفيديو مرة وحدة من البداية للنهاية، فمدته تقريبًا نفس مدة الفيديو. لا تغلق الصفحة أثناء التصدير، وبيظهر لك شريط يوضح تقدمه، وبعده ينزّل الملف تلقائيًا.":"Because export happens on your device while the video plays through once, so it takes about as long as the video itself. Don't close the page during export — a progress bar shows how far it is, then the file downloads automatically.",
@@ -1125,16 +1145,11 @@
     document.querySelectorAll(".sl-label").forEach(function(el){
       el.textContent=en?el.dataset.en:el.dataset.ar;
     });
-    var activePreset=document.querySelector("#presetTools .filter-btn.active");
-    var activePresetId=activePreset?activePreset.dataset.preset:null;
     buildPresetUI();
-    if(activePresetId){
-      var nb=document.querySelector('#presetTools .filter-btn[data-preset="'+activePresetId+'"]');
-      if(nb) nb.classList.add("active");
-    }
+    markPresetActive(activePresetId);
     setControlsEnabled(hasMedia() && !(mode==="video"&&videoInfo&&videoInfo.error));
     if(mode==="video"&&videoInfo&&videoInfo.error) $("changeBtn").disabled=false;
-    if(img||videoThumbCanvas) generateFilterThumbs();
+    if(mode==="video" ? videoThumbCanvas : img) generateFilterThumbs();
     refreshLevelUI();
     if(lastAnalysis&&sceneInfo) updateModules(lastAnalysis,sceneInfo);
     updateVideoModules();
@@ -1180,7 +1195,7 @@
     "يشتغلون مع بعض على جهازك ويفهمون صورتك وفيديوك كاملة، مرتبين بأربع مجموعات:":"work together on your device and understand your whole photo and video, in four groups:",
     "(المشهد، السماء، الأرض، التكوين، الهستوغرام، محلل الأفق والغروب، ومحرك «اكتب تعديلك» اللي يفهم طلبك ونفيك بالعربي والإنجليزي)،":"(scene, sky, ground, composition, histogram, horizon & sunset analyser, and the “Write your edit” engine that understands your request and negations in Arabic and English),",
     "(مصحح الألوان، موازن الأبيض، التشبع الانتقائي، موازن الإضاءة، الظلال، حامي الإضاءات، كاشف الإضاءة الخلفية، النطاق الديناميكي، نقطتا السواد والبياض، حارس الصبغة اللي يمنع الخضرة والتيل عن الرمل والظلال الدافئة)، و":"(colour corrector, white balance, selective saturation, exposure balancer, shadows, highlight guard, backlight detector, dynamic range, black & white points, and the cast guard that keeps green/teal off sand and warm shadows), and",
-    "(الحدة، منقّي الضوضاء، كاشف الملمس، كاشف الضوضاء، محلل الجودة، محاكاة الأفلام، الوضوح المحلي، منقّي ضوضاء الألوان) — والمحركات تشتغل بالخلفية بدون ما تزحم الصفحة. و":"(sharpness, denoiser, texture detector, noise detector, quality analyser, film emulation, local clarity, colour-noise cleaner) — each engine shows what it read from your photo and what it did. And",
+    "(الحدة، منقّي الضوضاء، كاشف الملمس، كاشف الضوضاء، محلل الجودة، محاكاة الأفلام، الوضوح المحلي، منقّي ضوضاء الألوان) — والمحركات تشتغل بالخلفية بدون ما تزحم الصفحة. و":"(sharpness, denoiser, texture detector, noise detector, quality analyser, film emulation, local clarity, colour-noise cleaner) — the engines run in the background without cluttering the page. And",
     "(كاشف الكودك، تحليل متعدد الإطارات يرفض الإطارات السوداء، مثبّت الاهتزاز، تنقية زمنية، حارس الوميض، كاشف قطع المشهد، موازن الصوت، وحارس التصدير اللي يتحقق من الإطارات ومعدل البت الفعلي قبل ما يقول «تم»). نفس المحركات والفلاتر وطلبك المكتوب تنطبق على الفيديو عند التصدير بجودة فائقة.":"(codec detector, multi-frame analysis that rejects black frames, shake stabiliser, temporal denoise, flicker guard, scene-cut detector, audio balancer, and the export guard that verifies frames and actual bitrate before saying “done”). The same engines, filters and written request apply to video at ultra-quality export.",
     "اضغط زر":"Press the","«قبل / بعد»":"“Before / After”",
     "وبيظهر منزلق على الصورة تسحبه يمين ويسار للمقارنة بين الأصلية والمحسّنة. التحسين الذكي يشغّل المقارنة تلقائيًا بعد ما يخلص. في الفيديو، الزر نفسه يبدّل بين النسخة الأصلية والمحسّنة أثناء التشغيل.":"button and a slider appears over the photo — drag it to compare original and enhanced. Smart Enhance turns comparison on automatically. For video, the same button switches between original and enhanced while playing.",
@@ -1188,7 +1203,7 @@
     "من مجموعة القص والترتيب، أو اضغط «قص ذكي» وبيقص حول أهم منطقة بالصورة مع شبكة الأثلاث. بعدها حسّن ذكيًا أو اختر فلتر، ثم نزّل بتكبير 2x عشان تحافظ على الجودة قدر الإمكان عند الرفع.":"crop in Crop & arrange, or press Smart crop to crop around the most important area with a rule-of-thirds grid. Then enhance or pick a filter, and download at 2x to keep as much quality as possible when uploading.",
     "أعلى الصفحة، وبيتحول الموقع كامل للإنجليزي مع اتجاه من اليسار لليمين — الأدوات والمحركات والفلاتر والأسئلة الشائعة ورسائل التحليل. واضغط":"button at the top and the whole site switches to English, left-to-right — tools, engines, filters, FAQ and analysis messages. Press",
     "للرجوع. و«اكتب تعديلك» يفهم اللغتين بأي وضع.":"to switch back. “Write your edit” understands both languages either way.",
-    "اكتب تعديلك":"Write your edit","ألوان طبيعية":"Natural colours",
+    "اكتب تعديلك":"Write your edit","اكتب تعديلك هنا":"Write your edit here","ألوان طبيعية":"Natural colours",
     "اضغط":"Press","«إعادة تعيين»":"“Reset”",
     "وترجع كل القيم والقص والتدوير مثل ما كانت، بدون ما يتأثر ملفك الأصلي على جهازك. وتقدر بعدها تجرب فلتر ثاني أو تعدّل يدويًا بالمنزلقات: الإضاءة، التباين، الألوان، الحدة، الحرارة، والظلال.":"and every value, crop and rotation returns to how it was, without touching your original file. Then try another filter or adjust manually with the sliders: exposure, contrast, colour, sharpness, warmth and shadows.",
     "مثال: خلها سينمائية دافئة وفتّح الظلال":"e.g. warm cinematic, lift the shadows",
@@ -1196,7 +1211,29 @@
     "محركات وضوح الذكية":"Wudooh smart engines","قوة تعديل الصورة":"Photo edit strength",
     "مكتبة فلاتر الأفلام":"Film filter library","جودة تصدير الفيديو":"Video export quality",
     "مقارنة قبل وبعد":"Before / after comparison",
-    "وضوح | Wudooh — العودة لأعلى الصفحة":"Wudooh — back to top"
+    "وضوح | Wudooh — العودة لأعلى الصفحة":"Wudooh — back to top",
+    "تصفية":"Clean","تنقية وحفظ التفاصيل":"Denoise, keep detail",
+    "تصفية الصورة":"Clean the photo","جرّب بفيديو تجريبي":"Try a sample video",
+    "التصفية":"Clean",
+    "تنقّي ضوضاء الألوان والتشويش بقوة محسوبة على حسب المشهد وكمية الضوضاء، وتحفظ الملمس والتفاصيل الدقيقة بدون تنعيم بلاستيكي — وإذا صورتك فيها ضوضاء واضحة بيعلّمها وضوح كمناسبة لك.":"cleans colour noise and grain with strength calculated for the scene and the amount of noise, preserving texture and fine detail with no plastic smoothing — and if your photo has clear noise, Wudooh marks it as best for you.",
+    "تصفية على حسب المشهد — تنقية ضوضاء قوية وحفظ التفاصيل":"Scene-aware cleaning — strong denoise, detail preserved",
+    "قص 9:16 لتيك توك / ستوري":"9:16 crop for TikTok / Stories",
+    "قص مربع 1:1":"Square 1:1 crop","قص عريض 16:9":"Wide 16:9 crop",
+    "تدوير الصورة ٩٠°":"Rotate photo 90°",
+    "ألوان أهدأ بدون تشبع زائد":"Calmer colours, no excess saturation",
+    "حدة أخف بدون حدة مصطنعة":"Gentler sharpness, no artificial edge",
+    "إضاءة أخف بدون حرق":"Lower exposure, no clipping",
+    "تباين أخف وألوان أنعم":"Softer contrast and colour",
+    "تحسين جودة وتصفية على حسب المشهد":"Quality enhancement and scene-aware cleaning",
+    "على حسب المشهد: الغروب والصحراء ياخذون سينمائي دافئ يحافظ على لون الرمل وملمس الأرض بدون ما يقلب الظلال خضراء ويحمي إضاءة الغروب، والليلية تاخذ سينمائي بارد بظلال مزرقة هادية وتبقى ليلية. و":"follows the scene: sunset and desert get a warm cinematic grade that keeps sand colour and ground texture, never turns shadows green, and protects the sunset glow; night scenes get a cool cinematic grade with calm blue shadows and stay night. And",
+    "تنقّي ضوضاء الألوان والتشويش بقوة محسوبة على حسب المشهد وكمية الضوضاء، وتحفظ الملمس والتفاصيل الدقيقة بدون تنعيم بلاستيكي — وإذا صورتك فيها ضوضاء واضحة بيعلّمها وضوح كمناسبة لك. تقدر تختار أي واحد بنفسك، وزر «تحسين ذكي» يطبّق المحدد أو المناسب لصورتك.":"cleans colour noise and grain with strength calculated for the scene and the amount of noise, preserving texture and fine detail with no plastic smoothing — and if your photo has clear noise, Wudooh marks it as best for you. Pick any yourself, or Smart Enhance applies the selected or best-for-you option.",
+    "بدون سينمائية — تعديل طبيعي على حسب المشهد":"No cinematic grade — natural scene edit",
+    "بدون تصفية — ما نقّينا الضوضاء":"No cleaning — noise left as is",
+    "بدون فتح ظلال زيادة":"No extra shadow lift",
+    "بدون تفتيح زيادة":"No extra brightening",
+    "طلب متعاكس — آخر طلبك هو اللي طبّقناه":"Contradictory request — we applied the last one you asked for",
+    "بقوة أكبر":"With stronger intensity",
+    "بلمسة أخف":"With a gentler touch"
   });
 
 
@@ -1222,8 +1259,8 @@
   var denoiseAmount = 0;        // photo noise reduction blend 0..0.4
   var lastAnalysis = null;      // histogram + colour analysis of current photo
   var sceneInfo = null;         // classified scene (night/desert/sunset/people/…)
-  var LEVEL_LABELS = { light:"خفيف", medium:"متوسط", strong:"قوي", cinematic:"سينمائي" };
-  var LEVEL_LABELS_EN = { light:"Light", medium:"Medium", strong:"Strong", cinematic:"Cinematic" };
+  var LEVEL_LABELS = { light:"خفيف", medium:"متوسط", clean:"تصفية", strong:"قوي", cinematic:"سينمائي" };
+  var LEVEL_LABELS_EN = { light:"Light", medium:"Medium", clean:"Clean", strong:"Strong", cinematic:"Cinematic" };
   function levelLabel(l){ return LANG==="en" ? (LEVEL_LABELS_EN[l]||l) : (LEVEL_LABELS[l]||l); }
   var clarityAmount = 0;        // local-contrast (clarity) engine 0..0.6
   var castGuardAmount = 0;      // anti teal/green-cast engine 0..1
@@ -1232,6 +1269,7 @@
   var modeSlots = { photo:null, video:null }; // per-mode edit state, no cross-leak
   var lastMetaItems = null, lastAnalysisView = null, videoErrorInfo = null;
   var lastPromptSummary = "";
+  var activePresetId = null;
   var pendingSmartLevel = null, analyzingVideo = false, exportStats = null;
   function isBlackFrame(a){ return a && a.mean<0.015 && a.detail<1.2; }
   var videoInfo = null; // {codec, ok, duration, fpsEst, motion, shake, cuts} from video engines
@@ -1325,7 +1363,7 @@
     row.className = "slider-row";
     row.innerHTML =
       '<label for="sl-'+cfg.key+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+cfg.icon+'</svg><span class="sl-label" data-ar="'+cfg.label+'" data-en="'+cfg.labelEn+'">'+cfg.label+'</span></label>'+
-      '<input type="range" id="sl-'+cfg.key+'" min="'+cfg.min+'" max="'+cfg.max+'" step="1" value="'+S[cfg.key]+'" disabled>'+
+      '<input type="range" id="sl-'+cfg.key+'" aria-label="'+cfg.label+'" min="'+cfg.min+'" max="'+cfg.max+'" step="1" value="'+S[cfg.key]+'" disabled>'+
       '<output id="out-'+cfg.key+'">'+S[cfg.key]+cfg.unit+'</output>';
     slidersBox.appendChild(row);
     row.querySelector("input").addEventListener("input", function(e){
@@ -1353,6 +1391,16 @@
   }
   function clamp(v,a,b){ return Math.min(b, Math.max(a,v)); }
   function hasMedia(){ return mode==="photo" ? !!img : !!videoURL; }
+  /* Grades are mutated by written requests (strip teal, grain, vignette…),
+     so a preset's grade must never be shared by reference — otherwise one
+     request permanently rewrites the filter for the whole session. */
+  function cloneGrade(g){
+    if(!g) return null;
+    var c=Object.assign({},g);
+    if(g.sh) c.sh=g.sh.slice();
+    if(g.hi) c.hi=g.hi.slice();
+    return c;
+  }
 
   function filterString(st){
     st = st || S;
@@ -1956,6 +2004,11 @@
   function recommendLevel(a, scene){
     var c = classify(a);
     scene = scene || classifyScene(a);
+    if(a.noise>=9.5 || (scene.key==="night" && a.noise>=7.5)){
+      return { level:"clean",
+        reason:"فيه ضوضاء وتشويش واضح"+(scene.key==="night"?" بالظلال الليلية":"")+" — التصفية بتنقّي ضوضاء الألوان بقوة محسوبة على مشهدك ("+scene.label+") وتحفظ الملمس والتفاصيل، بدون تنعيم بلاستيكي.",
+        reasonEn:"There is clear noise"+(scene.key==="night"?" in the night shadows":"")+" — Clean removes colour noise with strength calculated for your scene ("+scene.labelEn+") and preserves texture and detail, with no plastic smoothing." };
+    }
     if(scene.key==="sunset" || scene.key==="desert"){
       if(c.spread > 0.55) return { level:"cinematic",
         reason:"مشهدك "+scene.label+" بتباين حلو — السينمائي الدافئ بيحافظ على لون الرمل وملمس الأرض ويحمي إضاءة الغروب، بدون ما يقلب الظلال خضراء.", reasonEn:"Your scene is "+scene.labelEn+" with lovely contrast — warm Cinematic keeps the sand colour and ground texture and protects the sunset glow, without turning shadows green." };
@@ -2232,7 +2285,7 @@
       toast(P("هذا الفيديو ما يشتغل بهذا المتصفح — شف التنبيه تحت المعاينة",
               "This video cannot play in this browser — see the notice under the preview"));
       return;
-    } else if(mode==="video" && $("videoEl").videoWidth){
+    } else if(mode==="video" && videoURL && $("videoEl").videoWidth){
       /* grade from the multi-frame video analysis, not whatever frame 0 is */
       a = (lastAnalysis && lastAnalysis.videoFrame && !isBlackFrame(lastAnalysis))
         ? lastAnalysis
@@ -2300,7 +2353,34 @@
     if(castGuardAmount>0.5) notes.push(P("حارس الصبغة شغال: أي تيل أو خضرة بالظلال ما يلمس الرمل والأرض الدافئة ولا يلوّن المقدمة الداكنة.",
       "Cast guard is on: any teal or green in the shadows never touches sand, warm ground, or the dark foreground."));
 
-    if(level === "cinematic"){
+    if(level === "clean"){
+      /* تصفية: strong chroma-noise cleaning calculated from the scene and
+         the measured noise, gentle colour so nothing else about the photo
+         changes, and detail is protected (fine texture caps the strength). */
+      var cleanAmt = clamp(0.20 + Math.max(0,(a.noise-4))/55 +
+                           (scene.key==="night"?0.05:0) + (a.darkFrac>0.35?0.03:0), 0.20, 0.38);
+      if(a.detail>14) cleanAmt=Math.min(cleanAmt,0.24);
+      else if(a.detail>10) cleanAmt=Math.min(cleanAmt,0.30);
+      denoiseAmount = cleanAmt;
+      S.brightness = Math.round(clamp(100+(tBright-100)*0.55, 96, c.hiRisk?101:104));
+      S.contrast   = Math.round(clamp(100+(tContrast-100)*0.6, 100, 107));
+      S.saturation = Math.round(clamp(100+(tSat-100)*0.6, 98, 108));
+      S.warmth     = Math.round(clamp(tWarmth*0.7,-14,14));
+      S.shadows    = Math.round(clamp(tShadows*0.8, 0, shadowCap));
+      S.sharpness  = a.detail>14 ? 14 : 22; /* restore edge clarity after cleaning */
+      clarityAmount = 0.10;
+      protectAmount = .9;
+      activeGrade = { curve:.18, fade:.008,
+        sh: scene.warmScene ? [4,2,-2] : [-3,2,5], hi:[7,3,-4],
+        vig:.03, grain:0,
+        green: scene.key==="greenery" ? 5 : 0,
+        blue: scene.key==="sunset"||scene.key==="sky" ? -3 : 0,
+        warm: scene.warmScene ? 5 : 0,
+        skin: scene.key==="people" ? .9 : .75,
+        warmGuard:.97, protect:.9 };
+      notes.unshift(P("تصفية على حسب مشهدك ("+scene.label+"): تنقية ضوضاء ألوان بنسبة "+Math.round(cleanAmt*100)+"٪ محسوبة من كمية الضوضاء المقاسة"+(a.noise>7?" (عالية)":a.noise>4.5?" (متوسطة)":" (خفيفة)")+"، تنظّف بقع الألوان والتشويش بالظلال وتحفظ ملمس التفاصيل الدقيقة — بدون تنعيم بلاستيكي وبدون ما تتغير ألوان المشهد أو إضاءته إلا بلمسة خفيفة.",
+        "Cleaning for your scene ("+scene.labelEn+"): "+Math.round(cleanAmt*100)+"% chroma-noise cleaning calculated from the measured noise"+(a.noise>7?" (high)":a.noise>4.5?" (medium)":" (light)")+", removing colour speckle and shadow grain while preserving fine texture — no plastic smoothing, and the scene colours and light change only gently."));
+    } else if(level === "cinematic"){
       var cine = cinematicFor(a, scene);
       S.brightness = a.mean>0.55 ? Math.min(cine.brightness,99) : cine.brightness;
       S.contrast   = cine.contrast;
@@ -2417,14 +2497,18 @@
     if(a.detail<6) S.sharpness=clamp(S.sharpness+6,0,100);
     else if(a.detail>14) S.sharpness=Math.round(S.sharpness*0.55);
     else if(a.detail>10) S.sharpness=Math.round(S.sharpness*0.75);
-    var sharpCap = level==="light" ? 14 : level==="strong" ? 36 : 22;
+    var sharpCap = level==="light" ? 14 : level==="strong" ? 36 : level==="clean" ? 26 : 22;
     S.sharpness=clamp(S.sharpness,0,sharpCap);
     if(a.detail>14) notes.push(P("تفاصيل مشهدك الدقيقة غنية أصلًا، فخففت الحدة والتنقية عشان ما تطلع هالات ولا تنمسح التفاصيل.",
       "Your scene already has rich fine detail, so I eased sharpness and cleaning so no halos appear and detail is not smeared."));
-    denoiseAmount = scene.key==="night" ? .14 : a.darkFrac>0.35 ? .10 :
-                    level==="strong" ? .08 : level==="cinematic" ? .06 : .04;
-    denoiseAmount=clamp(denoiseAmount+clamp((a.noise-5)/140,0,.08),0,.22);
-    if(a.detail>14 && scene.key!=="night") denoiseAmount=Math.min(denoiseAmount,.05);
+    if(level!=="clean"){
+      denoiseAmount = scene.key==="night" ? .14 : a.darkFrac>0.35 ? .10 :
+                      level==="strong" ? .08 : level==="cinematic" ? .06 : .04;
+      /* measured noise drives extra cleaning in every strength, so a noisy
+         photo is cleaned even when the user picked light/medium/cinematic */
+      denoiseAmount=clamp(denoiseAmount+clamp((a.noise-4)/90,0,.13),0,.30);
+      if(a.detail>14 && scene.key!=="night") denoiseAmount=Math.min(denoiseAmount,.07);
+    }
     notes.push(P("منقّي ضوضاء الألوان اشتغل بنسبة "+Math.round(denoiseAmount*100)+"٪: ينظّف بقع الألوان بالظلال ويحفظ ملمس التفاصيل، مع وضوح محلي "+Math.round(clarityAmount*100)+"٪ يبرز العمق بدون حدة مصطنعة.",
       "Chroma-noise cleaner ran at "+Math.round(denoiseAmount*100)+"%: it cleans colour speckle in shadows and keeps detail texture, with "+Math.round(clarityAmount*100)+"% local clarity for depth without artificial sharpness."));
     notes.push(P("أضفت حدة تناسب قوة «"+LEVEL_LABELS[level]+"»" +
@@ -2449,7 +2533,14 @@
 
   /* ---------------- film filter library ---------------- */
   function clearPresetActive(){
+    activePresetId=null;
     document.querySelectorAll("#presetTools .filter-btn").forEach(function(b){ b.classList.remove("active"); });
+  }
+  function markPresetActive(id){
+    activePresetId=id||null;
+    document.querySelectorAll("#presetTools .filter-btn").forEach(function(b){
+      b.classList.toggle("active", b.dataset.preset===activePresetId);
+    });
   }
   function buildPresetUI(){
     var box = $("presetTools");
@@ -2497,11 +2588,18 @@
   function applyPreset(p, btn, silent){
     S.brightness=p.b; S.contrast=p.c; S.saturation=p.s;
     S.sharpness=p.sharp; S.warmth=p.warm; S.shadows=p.sh;
-    activeGrade = p.grade||null;
+    activeGrade = cloneGrade(p.grade);
     protectAmount = p.grade && p.grade.protect!==undefined ? p.grade.protect : .6;
     editLevel = null;
+    /* a filter must not leave a noisy photo dirty, nor smear fine detail */
     denoiseAmount = .04;
-    clarityAmount = .14;
+    if(lastAnalysis){
+      denoiseAmount = clamp(.04 + clamp((lastAnalysis.noise-4)/90,0,.13) +
+        (sceneInfo&&sceneInfo.key==="night"?.05:0), .02, .28);
+      if(lastAnalysis.detail>14 && !(sceneInfo&&sceneInfo.key==="night"))
+        denoiseAmount=Math.min(denoiseAmount,.07);
+    }
+    clarityAmount = lastAnalysis && lastAnalysis.detail>14 ? .08 : .14;
     castGuardAmount = sceneInfo && sceneInfo.key==="greenery" ? 0.15 : 0.8;
     if(lastAnalysis){
       levelsBlack = clamp(Math.min(lastAnalysis.p1,0.05)*0.5,0,0.03);
@@ -2509,7 +2607,7 @@
     }
     if(lastAnalysis && sceneInfo) updateModules(lastAnalysis, sceneInfo);
     refreshLevelUI();
-    clearPresetActive(); if(btn) btn.classList.add("active");
+    markPresetActive(p.id);
     syncSliders(); scheduleRender();
     if(!silent) toast(P("فلتر «"+p.name+"» "+p.en+" — تقدر تعدّل عليه بالمنزلقات",
       "Filter “"+p.en+"” — fine-tune it with the sliders"));
@@ -2517,7 +2615,7 @@
   /* live thumbnails: every filter previewed on the user's own photo */
   var videoThumbCanvas=null;
   function generateFilterThumbs(){
-    var source=img||videoThumbCanvas;
+    var source = mode==="video" ? videoThumbCanvas : img;
     if(!source) return;
     var TW=144, TH=108;
     var src=document.createElement("canvas"); src.width=TW; src.height=TH;
@@ -2556,15 +2654,15 @@
     if(!text){ toast("اكتب تعديلك أول — مثال: خلها سينمائية دافئة"); return; }
     var t=normalizeEditText(text);
     function has(){ for(var i=0;i<arguments.length;i++) if(t.indexOf(arguments[i])>-1) return true; return false; }
-    var mult = has("مره","جدا","كثير","very","much","super") ? 1.6 :
-               has("شوي","قليل","slight","a bit","little") ? 0.6 : 1;
-    var understood=[], baseDone=false;
+    var mult = has("مره","جدا","كثير","بقوه","اقصى","maximum","extreme","very","much","super") ? 1.6 :
+               has("شوي","قليل","slight","a bit","little","gentle touch") ? 0.6 : 1;
+    var understood=[], baseDone=false, baseThisRequest=false;
     /* Negation first: «بدون صبغة خضراء» / "no teal" must REMOVE the cast,
        and a negated word must never trigger its positive adjustment. */
-    var negPrefix = "(?:بدون|بلا|من غير|ما ابغى|ما ابغا|لا تخلي|لا تحط|no |without |remove |less )";
+    var negPrefix = "(?:بدون|بلا|من غير|ما ابغى|ما ابغا|لا تخلي|لا تحط|لا |no |without |remove |less )";
     function negated(words){
       for(var i=0;i<words.length;i++){
-        if(new RegExp(negPrefix+"[^،,.]{0,14}"+words[i]).test(t)) return true;
+        if(new RegExp(negPrefix+"[^،,.و]{0,14}"+words[i]).test(t)) return true;
       }
       return false;
     }
@@ -2577,6 +2675,43 @@
     var negSat   = negated(["تشبع","الوان قويه","زاهي","saturat","vivid"]);
     var negSharp = negated(["حده","حاد","sharp"]);
     var negFade  = negated(["باهت","مطفي","fade","muted"]);
+    var negCine  = negated(["سينمائي","سينما","cinematic","cinema","film look"]);
+    var negClean = negated(["تصفيه","تنقيه","نظف","clean","denoise"]);
+    var negShadow= negated(["ظلال","shadow"]);
+    var negBrighten = negated(["تفتيح","اضاءه اكثر","brighten","brighter"]);
+    /* contradictory pairs: the LAST thing the user asked for wins */
+    function posOf(words){
+      var best=-1;
+      for(var i=0;i<words.length;i++){
+        var ix=t.indexOf(words[i]);
+        if(ix>-1 && (best<0||ix<best)) best=ix;
+      }
+      return best;
+    }
+    var contradiction=false;
+    function lastWins(aWords,bWords){
+      var pa=posOf(aWords), pb=posOf(bWords);
+      if(pa<0||pb<0) return null;
+      contradiction=true;
+      return pa>pb ? "a" : "b";
+    }
+    /* «خفف الحدة» / «قلل التشبع» / "less sharp" must REDUCE, never increase */
+    function reduced(words){
+      for(var i=0;i<words.length;i++){
+        if(new RegExp("(?:خفف|قلل|نقص|اقل|less |reduce |lower |softer )[^،,.و]{0,14}"+words[i]).test(t)) return true;
+      }
+      return false;
+    }
+    var redSharp = reduced(["حده","حاد","sharp"]);
+    var redSat   = reduced(["تشبع","الوان","saturat","colou?r"]);
+    var redBright= reduced(["اضاءه","نور","bright","exposure","light"]);
+    var redContrast = reduced(["تباين","contrast"]);
+    var redWarm  = reduced(["دفء","دافي","warm"]);
+    /* stacking: a follow-up request builds ON the current edit instead of
+       resetting it to a fresh medium grade */
+    var hasExistingEdit = !!(editLevel || activeGrade ||
+      S.brightness!==100 || S.contrast!==100 || S.saturation!==100 ||
+      S.sharpness>0 || S.warmth!==0 || S.shadows!==0 || denoiseAmount>0.02);
     function stripTeal(){
       if(!activeGrade) activeGrade={curve:.35,fade:.01,hi:[8,4,-5],vig:.07,skin:.75,warmGuard:1,protect:.85};
       activeGrade.sh=[4,2,-2];       /* warm-neutral shadows, zero teal/green */
@@ -2586,18 +2721,27 @@
       if(S.warmth<0) S.warmth=0;
     }
     function base(level,label){
-      smartEnhance(level,{silent:true}); baseDone=true;
+      smartEnhance(level,{silent:true}); baseDone=true; baseThisRequest=true;
       if(label) understood.push(label);
     }
     function preset(id,label){
       var p=presetById(id); if(!p) return;
-      applyPreset(p,null,true); baseDone=true;
+      applyPreset(p,null,true); baseDone=true; baseThisRequest=true;
       understood.push(label||("فلتر "+p.name+" ("+p.en+")"));
     }
     /* ---- base look / intent ---- */
-    var wantCine = has("سينمائي","سينما","فيلم","cinematic","cinema","film look","movie");
+    var wantCine = has("سينمائي","سينما","فيلم","cinematic","cinema","film look","movie") && !negCine;
     var wantWarm = has("دافئ","دافي","دفء","ذهبي","warm","golden") && !negWarm;
     var wantCool = has("بارد","ازرق","cool","blue tone") && !negBlue;
+    if(wantWarm && wantCool){
+      if(lastWins(["دافي","دفء","ذهبي","warm","golden"],["بارد","ازرق","cool","blue"])==="a") wantCool=false;
+      else wantWarm=false;
+    }
+    var hasStrongWord = (/(^|\s)قوي(\s|$)|strong|powerful/.test(t)) && !negated(["قوي","strong","powerful"]);
+    var hasLightWord = has("خفيف","light edit","gentle") && !negated(["خفيف","light","gentle"]);
+    var strengthPick = hasStrongWord&&hasLightWord
+      ? (lastWins(["قوي","strong","powerful"],["خفيف","light edit","gentle"])==="a"?"strong":"light")
+      : hasStrongWord ? "strong" : hasLightWord ? "light" : null;
     if(has("ابيض واسود","ابيض و اسود","black and white","black & white","monochrome","b&w","mono") &&
        !negated(["ابيض واسود","black and white","monochrome","mono"])){
       preset(has("نوار","noir")?"noir":has("لايكا","leica")?"leica-mono":"ilford","أبيض وأسود فيلمي");
@@ -2638,9 +2782,9 @@
         activeGrade=coolGrade.grade; S.warmth=Math.min(S.warmth,-6);
       }
     }
-    else if(has("قوي","strong","powerful")) base("strong","تعديل قوي بدون تفتيح زائد");
+    else if(strengthPick==="strong") base("strong","تعديل قوي بدون تفتيح زائد");
     else if(has("متوسط","medium")) base("medium","تعديل متوسط واضح");
-    else if(has("خفيف","light edit","gentle")) base("light","تعديل خفيف");
+    else if(strengthPick==="light") base("light","تعديل خفيف");
     else if(has("ليلي","ليل","night")) preset("night","أجواء ليلية");
     else if(has("صحراوي","صحرا","رمل","desert","sand")) preset("desert","ألوان صحراوية دافئة");
     else if(has("قمر","نجوم","moon","stars")) preset("moon","قمر ونجوم");
@@ -2648,39 +2792,92 @@
       base("medium","تعديل طبيعي — وضوح ما فيه تعديل وجوه أو تنعيم بشرة");
     else if(has("طبيعي","natural")) preset("natural","مظهر طبيعي");
     else if(has("قديم","سبعينات","vintage","retro")) preset("vintage70","فيلم قديم سبعينات");
+    else if(has("تصفيه","صفي","نظف","تنظيف","ازاله الضوضاء","ازاله التشويش","clean up","remove noise","denoise the","clean the photo","clean it") && !negClean)
+      base("clean","تصفية على حسب المشهد — تنقية ضوضاء قوية وحفظ التفاصيل");
+    else if(has("حسن الجوده","تحسين الجوده","جوده اعلى","جوده افضل","enhance quality","improve quality","higher quality"))
+      base(lastAnalysis&&lastAnalysis.noise>6?"clean":"medium","تحسين جودة وتصفية على حسب المشهد");
+
+    /* ---- request intensity scales the base look ---- */
+    if(baseThisRequest && mult!==1){
+      S.contrast=clamp(Math.round(100+(S.contrast-100)*mult),60,140);
+      S.saturation=clamp(Math.round(100+(S.saturation-100)*mult),40,185);
+      S.sharpness=clamp(Math.round(S.sharpness*mult),0,100);
+      S.warmth=clamp(Math.round(S.warmth*mult),-50,50);
+      S.shadows=clamp(Math.round(S.shadows*mult),-50,80);
+      if(editLevel==="clean") denoiseAmount=clamp(denoiseAmount*mult,0,.42);
+      understood.push(mult>1?"بقوة أكبر":"بلمسة أخف");
+    }
 
     /* ---- adjustments on top ---- */
-    function adj(label, fn){ if(!baseDone){ base("medium"); } fn(); understood.push(label); }
-    if(has("ظلال","shadow")) adj("فتح الظلال وحفظ ملمسها",function(){
+    function adj(label, fn){
+      if(!baseDone && !hasExistingEdit){ base("medium"); }
+      baseDone=true; fn(); understood.push(label);
+    }
+    if(has("ظلال","shadow") && !negShadow) adj("فتح الظلال وحفظ ملمسها",function(){
       S.shadows=clamp(S.shadows+Math.round(22*mult),-50,80); });
-    if(has("فتح الصوره","افتح","فتحها","اضاءه اكثر","نور","brighten","brighter","lighten","exposure up"))
+    var wantBrighten=has("فتح الصوره","افتح","فتحها","اضاءه اكثر","ارفع الاضاءه","زود الاضاءه","نور اكثر","brighten","brighter","lighten","exposure up","more light");
+    var wantDarken=has("غمق","داكن اكثر","اظلم","darken","darker","moody") &&
+                   !negated(["غمق","اظلم","darken","darker"]);
+    if(wantBrighten&&wantDarken){
+      if(lastWins(["فتحها","فتح الصوره","افتح","اضاءه اكثر","ارفع الاضاءه","brighten","brighter","lighten"],["غمق","اظلم","darken","darker","moody"])==="a") wantDarken=false;
+      else wantBrighten=false;
+    }
+    if(wantBrighten && !redBright && !negBrighten)
       adj("تفتيح محسوب بدون حرق الإضاءات",function(){
         S.brightness=clamp(S.brightness+Math.round(8*mult),60,118); protectAmount=Math.max(protectAmount,.9); });
-    if(has("غمق","داكن اكثر","اظلم","darken","darker","moody")) adj("تغميق وأجواء أعمق",function(){
+    if(redBright) adj("إضاءة أخف بدون حرق",function(){
+      S.brightness=clamp(S.brightness-Math.round(7*mult),60,140); });
+    if(wantDarken) adj("تغميق وأجواء أعمق",function(){
       S.brightness=clamp(S.brightness-Math.round(7*mult),60,140); S.contrast=clamp(S.contrast+6,60,160); });
-    if(has("تباين","contrast")) adj("تباين أقوى",function(){
+    if(redContrast) adj("تباين أخف وألوان أنعم",function(){
+      S.contrast=clamp(S.contrast-Math.round(9*mult),60,160);
+      if(activeGrade) activeGrade.curve=Math.max(0,(activeGrade.curve||0)-.12*mult); });
+    if(has("تباين","contrast") && !redContrast) adj("تباين أقوى",function(){
       S.contrast=clamp(S.contrast+Math.round(10*mult),60,160);
       if(activeGrade) activeGrade.curve=(activeGrade.curve||0)+.15*mult; });
-    if(has("الوان اقوى","تشبع","زاهي","حيوي","vivid","saturat","colorful","colourful") && !negSat)
+    var tNoDesat=t.replace(/desatur\w*/g," ");
+    var wantVivid=["الوان اقوى","تشبع","زاهي","حيوي","vivid","saturat","colorful","colourful"]
+      .some(function(w){ return tNoDesat.indexOf(w)>-1; });
+    var wantMuted=has("الوان هاديه","مطفي","باهت","muted","desatur","fade colors","بهت الالوان","اخف الالوان");
+    if(wantVivid&&wantMuted&&!redSat){
+      if(lastWins(["تشبع","زاهي","حيوي","vivid","saturat"],["هاديه","مطفي","باهت","muted","desatur"])==="a") wantMuted=false;
+      else wantVivid=false;
+    }
+    if(redSat && !negSat) adj("ألوان أهدأ بدون تشبع زائد",function(){
+      S.saturation=clamp(S.saturation-Math.round(16*mult),40,190); });
+    if(wantVivid && !negSat && !redSat)
       adj("ألوان أزهى",function(){ S.saturation=clamp(S.saturation+Math.round(18*mult),40,190); });
-    if(has("الوان هاديه","مطفي","باهت","muted","desatur","fade colors") && !negFade)
+    if(wantMuted && !negFade && !redSat)
       adj("ألوان أهدأ",function(){ S.saturation=clamp(S.saturation-Math.round(16*mult),40,190); });
-    if(wantWarm && !wantCine) adj("دفء ذهبي",function(){
+    if(redWarm) adj("بدون دفء أو برتقالي زائد",function(){
+      S.warmth=clamp(S.warmth-Math.round(12*mult),-50,50); });
+    if(wantWarm && !wantCine && !redWarm) adj("دفء ذهبي",function(){
       S.warmth=clamp(S.warmth+Math.round(14*mult),-50,50); });
     if(wantCool && !wantCine) adj("برودة زرقاء هادية",function(){
       S.warmth=clamp(S.warmth-Math.round(14*mult),-50,50); });
-    if(has("حده","حاد","تفاصيل","وضوح اكثر","sharp","detail","crisp") && !negSharp)
+    var wantSharp=has("حده","حاد","تفاصيل","وضوح اكثر","sharp","detail","crisp");
+    var wantSoft=has("ناعم","نعومه","حالم","ملمس ناعم","soft","dreamy","glow","smooth it");
+    var skinSmoothAsk=has("نعم البشره","تنعيم","نعومه بشره","smooth skin","skin smooth");
+    if(wantSharp&&wantSoft&&!redSharp){
+      if(lastWins(["حده","حاد","تفاصيل","sharp","detail"],["ناعم","نعومه","حالم","soft","dreamy"])==="a") wantSoft=false;
+      else wantSharp=false;
+    }
+    if(redSharp && !negSharp) adj("حدة أخف بدون حدة مصطنعة",function(){
+      S.sharpness=clamp(S.sharpness-Math.round(22*mult),0,100);
+      clarityAmount=Math.max(0,clarityAmount-.05); });
+    if(wantSharp && !negSharp && !redSharp)
       adj("حدة وتفاصيل أكثر",function(){ S.sharpness=clamp(S.sharpness+Math.round(30*mult),0,100); });
-    if(has("نعم البشره","تنعيم","نعومه بشره","smooth skin","skin smooth") && !negSmooth)
+    if(skinSmoothAsk && !negSmooth)
       adj("بدون تنعيم بشرة — وضوح ما يعدّل الوجوه، طبّقنا تحسينًا طبيعيًا عامًا",function(){});
     if(has("عيون","eyes","eye detail"))
       adj("حدة تفاصيل عامة بدون تعديل وجوه",function(){
         S.sharpness=clamp(S.sharpness+Math.round(18*mult),0,100); });
-    if(has("ناعم","حالم","soft","dreamy","glow")) adj("نعومة حالمة",function(){
+    if(wantSoft && !negSmooth && !skinSmoothAsk) adj("نعومة حالمة",function(){
       S.sharpness=clamp(S.sharpness-18,0,100); S.shadows=clamp(S.shadows+10,-50,80);
       if(activeGrade) activeGrade.fade=(activeGrade.fade||0)+.05; });
-    if(has("ضوضاء","تشويش","نقي","تنقيه","denoise","noise")) adj("تنقية ضوضاء",function(){
-      denoiseAmount=clamp(denoiseAmount+.16*mult,0,.38); });
+    if(has("ضوضاء","تشويش","نقي","تنقيه","تصفيه","صفي","نظف","denoise","noise","clean") &&
+       !negClean && !(baseThisRequest && editLevel==="clean")) adj("تنقية ضوضاء",function(){
+      denoiseAmount=clamp(Math.max(denoiseAmount,.16)+.14*mult,0,.40); });
     if(has("حبيبات","grain") && !negGrain) adj("حبيبات فيلم",function(){
       if(!activeGrade) activeGrade={curve:.3,protect:.8,warmGuard:.9};
       activeGrade.grain=(activeGrade.grain||0)+Math.round(8*mult); });
@@ -2697,21 +2894,49 @@
       if(!activeGrade) activeGrade={curve:.3,protect:.85,warmGuard:.9};
       activeGrade.warm=(activeGrade.warm||0)+10; });
 
+    /* ---- arrangement intents ---- */
+    if(has("تيك توك","tiktok","ستوري","story","ريلز","reels")){
+      if(mode==="photo"){
+        adj("قص 9:16 لتيك توك / ستوري",function(){
+          cropRatio="9:16"; cropCenter={x:.5,y:.5};
+          document.querySelectorAll(".crop-btn").forEach(function(b){
+            b.classList.toggle("active",b.dataset.crop==="9:16"); });
+        });
+      } else {
+        adj("قص 9:16 لتيك توك / ستوري",function(){
+          videoQuality="tiktok"; updateVideoQualityInfo(); });
+      }
+    } else if(has("مربع","square crop","1:1")){
+      if(mode==="photo") adj("قص مربع 1:1",function(){
+        cropRatio="1:1"; cropCenter={x:.5,y:.5};
+        document.querySelectorAll(".crop-btn").forEach(function(b){
+          b.classList.toggle("active",b.dataset.crop==="1:1"); });
+      });
+    } else if(has("عريض","wide crop","16:9")){
+      if(mode==="photo") adj("قص عريض 16:9",function(){
+        cropRatio="16:9"; cropCenter={x:.5,y:.5};
+        document.querySelectorAll(".crop-btn").forEach(function(b){
+          b.classList.toggle("active",b.dataset.crop==="16:9"); });
+      });
+    }
+    if(has("دور الصوره","تدوير","rotate") && mode==="photo")
+      adj("تدوير الصورة ٩٠°",function(){ rotation90=(rotation90+1)%4; });
+
     /* ---- negations applied on top of whatever base was chosen ---- */
     if(negGreen){
-      if(!baseDone) base("medium");
+      if(!baseDone && !hasExistingEdit) base("medium"); baseDone=true;
       stripTeal();
       understood.push("بدون صبغة خضراء أو تيل — ظلال دافئة محايدة وحارس صبغة كامل");
     }
     if(negBlue){
-      if(!baseDone) base("medium");
+      if(!baseDone && !hasExistingEdit) base("medium"); baseDone=true;
       if(activeGrade){ activeGrade.blue=Math.min(activeGrade.blue||0,-6);
         if(activeGrade.sh && activeGrade.sh[2]>2) activeGrade.sh=[3,2,0]; }
       S.warmth=clamp(Math.max(S.warmth,2),-50,50); castGuardAmount=Math.max(castGuardAmount,.8);
       understood.push("بدون زرقة أو برودة زائدة");
     }
     if(negWarm){
-      if(!baseDone) base("medium");
+      if(!baseDone && !hasExistingEdit) base("medium"); baseDone=true;
       if(activeGrade){ activeGrade.warm=0; if(activeGrade.hi) activeGrade.hi=[2,2,2]; }
       S.warmth=clamp(Math.min(S.warmth,0),-50,50);
       understood.push("بدون دفء أو برتقالي زائد");
@@ -2724,6 +2949,22 @@
     if(negSharp){ S.sharpness=Math.min(S.sharpness,20); clarityAmount=Math.min(clarityAmount,.12);
       understood.push("بدون حدة مصطنعة"); }
     if(negFade && activeGrade){ activeGrade.fade=0; understood.push("بدون بهتان"); }
+    if(negCine){
+      if(!baseDone && !hasExistingEdit) base("medium");
+      baseDone=true;
+      if(activeGrade){ activeGrade.curve=Math.min(activeGrade.curve||0,.15);
+        activeGrade.vig=0; activeGrade.grain=0; }
+      if(editLevel==="cinematic") editLevel="medium";
+      understood.push("بدون سينمائية — تعديل طبيعي على حسب المشهد");
+    }
+    if(negClean){
+      denoiseAmount=0;
+      if(editLevel==="clean") editLevel="medium";
+      understood.push("بدون تصفية — ما نقّينا الضوضاء");
+    }
+    if(negShadow) understood.push("بدون فتح ظلال زيادة");
+    if(negBrighten) understood.push("بدون تفتيح زيادة");
+    if(contradiction) understood.push("طلب متعاكس — آخر طلبك هو اللي طبّقناه");
 
     var a=null, scene=null;
     try{
@@ -2745,8 +2986,9 @@
       toast("ما فهمت الطلب — جرّب مثال من الاقتراحات تحت الصندوق");
       return;
     }
-    clearPresetActive();
+    if(!(baseThisRequest && activePresetId && understood.length===1)) clearPresetActive();
     syncSliders(); scheduleRender();
+    if(mode==="photo" && compareOn) renderPhoto($("beforeCanvas"),960,false);
     if(mode==="photo" && !compareOn) setCompare(true);
     lastPromptSummary=understood[0];
     if(a&&scene) updateModules(a,scene); else updateVideoModules();
@@ -2779,7 +3021,7 @@
       cropCenter = {x:.5,y:.5};
       document.querySelectorAll(".crop-btn").forEach(function(b){ b.classList.toggle("active", b===btn); });
       scheduleRender();
-      if(compareOn) renderPhoto($("beforeCanvas"),1100,false);
+      if(compareOn) renderPhoto($("beforeCanvas"),960,false);
     });
   });
 
@@ -2813,7 +3055,7 @@
     $("thirds").classList.remove("hidden");
     $("thirdsBtn").classList.add("active");
     scheduleRender();
-    if(compareOn) renderPhoto($("beforeCanvas"),1100,false);
+    if(compareOn) renderPhoto($("beforeCanvas"),960,false);
     toast(P("قص ذكي "+cropRatio+" حول أهم منطقة بالصورة — وشبكة الأثلاث شغالة",
       "Smart crop "+cropRatio+" around the key area — thirds grid on"));
   });
@@ -2825,13 +3067,13 @@
   $("rotateBtn").addEventListener("click", function(){
     rotation90=(rotation90+1)%4;
     scheduleRender();
-    if(compareOn) renderPhoto($("beforeCanvas"),1100,false);
+    if(compareOn) renderPhoto($("beforeCanvas"),960,false);
   });
   $("straighten").addEventListener("input", function(e){
     S.straighten=Number(e.target.value);
     $("straightenOut").textContent=S.straighten+"°";
     scheduleRender();
-    if(compareOn) renderPhoto($("beforeCanvas"),1100,false);
+    if(compareOn) renderPhoto($("beforeCanvas"),960,false);
   });
 
   /* ---------------- enhance group buttons ---------------- */
@@ -2861,24 +3103,29 @@
       document.querySelectorAll(".scale-btn").forEach(function(b){b.classList.toggle("active",b===btn);});
     });
   });
+  /* Export target: never below the original size (capped at 6000 for
+     browser memory), 2x only lifts smaller photos up to 4096 / ~18MP.
+     Processing happens at native dimensions first, so detail is never
+     smeared by upscaling before denoise/grade. */
+  function exportTargetLong(r){
+    var longEdge=Math.max(r.w,r.h), shortEdge=Math.min(r.w,r.h);
+    var base=Math.min(longEdge,6000);
+    if(exportScale<=1) return Math.round(base);
+    var desired=Math.max(base, Math.min(longEdge*exportScale,4096));
+    var byPixels=Math.sqrt(18000000*longEdge/Math.max(1,shortEdge));
+    if(desired>byPixels && base<=byPixels) desired=byPixels;
+    return Math.round(desired);
+  }
   function downloadPhoto(format){
     if(!img){ toast("ارفع صورة أول"); return; }
     var r=cropRect();
-    var longEdge=Math.max(r.w,r.h)*exportScale;
-    longEdge=Math.min(longEdge, 6000);
+    var target=exportTargetLong(r);
     var canvas=document.createElement("canvas");
     toast("جاري تجهيز الصورة بجودة عالية…");
     setTimeout(function(){
-      renderPhoto(canvas, longEdge>1100?longEdge:1100, true);
-      // renderPhoto caps at maxDim<=10000 via min(1,...) — for export we need exact scale:
-      if(exportScale>1 || Math.max(r.w,r.h)>1100){
-        var swapped=(rotation90%2===1);
-        var outW=swapped?r.h:r.w, outH=swapped?r.w:r.h;
-        var target=Math.min(Math.max(outW,outH)*exportScale,6000);
-        if(canvas.width!==Math.round(outW*(target/Math.max(outW,outH)))){
-          renderExport(canvas, target);
-        }
-      }
+      try{ renderExport(canvas, target); }
+      catch(e){ toast(P("تعذّر تجهيز الصورة بهذا الحجم — جرّب الحجم الأصلي",
+        "Could not prepare the photo at this size — try Original size")); return; }
       canvas.toBlob(function(blob){
         if(!blob){ toast("تعذّر إنشاء الملف — جرّب JPG"); return; }
         var a=document.createElement("a");
@@ -2886,34 +3133,46 @@
         a.download=imgName.replace(/\.[^.]+$/,"")+"-wudooh."+(format==="image/png"?"png":"jpg");
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
-        toast(P("تم تنزيل الصورة المحسّنة "+canvas.width+"×"+canvas.height,
-          "Enhanced photo downloaded "+canvas.width+"×"+canvas.height));
-      }, format, 0.95);
+        toast(P("تم تنزيل الصورة المحسّنة \u202A"+canvas.width+"×"+canvas.height+"\u202C"+
+                (format==="image/png"?" PNG بدون فقد":" JPG بجودة ٩٧٪"),
+          "Enhanced photo downloaded "+canvas.width+"×"+canvas.height+
+          (format==="image/png"?" lossless PNG":" JPG at 97% quality")));
+      }, format, 0.97);
     },30);
   }
   function renderExport(canvas, targetLongEdge){
     var r=cropRect();
     var swapped=(rotation90%2===1);
     var outW=swapped?r.h:r.w, outH=swapped?r.w:r.h;
-    var scale=targetLongEdge/Math.max(outW,outH);
-    canvas.width=Math.max(2,Math.round(outW*scale));
-    canvas.height=Math.max(2,Math.round(outH*scale));
+    var nativeLong=Math.max(outW,outH);
+    /* stage 1: grade + denoise at native (or capped) dimensions */
+    var stageLong=Math.min(nativeLong,targetLongEdge);
+    var stage=document.createElement("canvas");
+    var ss=stageLong/nativeLong;
+    stage.width=Math.max(2,Math.round(outW*ss));
+    stage.height=Math.max(2,Math.round(outH*ss));
+    var sctx=stage.getContext("2d");
+    sctx.imageSmoothingEnabled=true; sctx.imageSmoothingQuality="high";
+    sctx.fillStyle="#000"; sctx.fillRect(0,0,stage.width,stage.height);
+    sctx.save();
+    sctx.translate(stage.width/2,stage.height/2);
+    sctx.rotate(rotation90*Math.PI/2 + S.straighten*Math.PI/180);
+    var over=1+Math.abs(S.straighten)*0.012;
+    var dw=r.w*ss*over, dh=r.h*ss*over;
+    sctx.drawImage(img,r.x,r.y,r.w,r.h,-dw/2,-dh/2,dw,dh);
+    sctx.restore();
+    if(denoiseAmount>0) applyDenoise(sctx,stage);
+    pixelPass(sctx,stage.width,stage.height);
+    /* stage 2: upscale only if requested, with light output sharpening */
+    var fs=targetLongEdge/nativeLong;
+    canvas.width=Math.max(2,Math.round(outW*fs));
+    canvas.height=Math.max(2,Math.round(outH*fs));
     var ctx=canvas.getContext("2d");
     ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high";
-    ctx.fillStyle="#000"; ctx.fillRect(0,0,canvas.width,canvas.height);
-    ctx.save();
-    ctx.translate(canvas.width/2,canvas.height/2);
-    ctx.rotate(rotation90*Math.PI/2 + S.straighten*Math.PI/180);
-    var over=1+Math.abs(S.straighten)*0.012;
-    var dw=r.w*scale*over, dh=r.h*scale*over;
-    ctx.drawImage(img,r.x,r.y,r.w,r.h,-dw/2,-dh/2,dw,dh);
-    ctx.restore();
-    if(denoiseAmount>0) applyDenoise(ctx,canvas);
-    pixelPass(ctx,canvas.width,canvas.height);
-    /* output sharpening after resizing — this is what keeps the exported
-       file crisp through platform recompression */
-    if(exportScale>1) pixelPass(ctx,canvas.width,canvas.height,
-      {sharpOnly:true,sharpness:12,grade:null,protect:0,clarity:0});
+    ctx.drawImage(stage,0,0,canvas.width,canvas.height);
+    if(targetLongEdge>stageLong*1.05)
+      pixelPass(ctx,canvas.width,canvas.height,
+        {sharpOnly:true,sharpness:10,grade:null,protect:0,clarity:0});
   }
   $("dlPng").addEventListener("click", function(){ downloadPhoto("image/png"); });
   $("dlJpg").addEventListener("click", function(){ downloadPhoto("image/jpeg"); });
@@ -2939,8 +3198,13 @@
     var plan={w:even(v.videoWidth*sc),h:even(v.videoHeight*sc),
       sw:v.videoWidth,sh:v.videoHeight,denoise:adaptiveVideoDenoise(0.10),stab:false,
       rotMode:(videoInfo&&videoInfo.rotMode)||0};
-    if(cv.width!==plan.w||cv.height!==plan.h){ cv.width=plan.w; cv.height=plan.h; }
-    previewDraw=makeGLRenderer(cv,plan,effectiveVideoSettings());
+    var sizeChanged=(cv.width!==plan.w||cv.height!==plan.h);
+    if(sizeChanged){ cv.width=plan.w; cv.height=plan.h; }
+    if(previewDraw && !sizeChanged && previewDraw.update){
+      previewDraw.update(plan,effectiveVideoSettings());
+    } else {
+      previewDraw=makeGLRenderer(cv,plan,effectiveVideoSettings());
+    }
     if(!previewDraw){
       cv.classList.add("hidden");
       v.style.filter=filterString();
@@ -3032,8 +3296,8 @@
     var plan=videoPlan();
     var perMin=(plan.mbps*60/8).toFixed(0);
     box.innerHTML =
-      '<span class="chip">'+L("المصدر:","Source:")+' <b>'+plan.sw+'×'+plan.sh+'</b></span>'+
-      '<span class="chip">'+L("التصدير:","Export:")+' <b>'+plan.w+'×'+plan.h+'</b></span>'+
+      '<span class="chip">'+L("المصدر:","Source:")+' <b dir="ltr">'+plan.sw+'×'+plan.sh+'</b></span>'+
+      '<span class="chip">'+L("التصدير:","Export:")+' <b dir="ltr">'+plan.w+'×'+plan.h+'</b></span>'+
       '<span class="chip">'+L("حتى","Up to")+' <b>'+plan.mbps+' Mbps</b></span>'+
       '<span class="chip">'+L("حتى","Up to")+' <b>'+plan.fps+' fps</b></span>'+
       '<span class="chip">≈ <b>'+perMin+' MB</b> '+L("لكل دقيقة","per minute")+'</span>'+
@@ -3184,6 +3448,30 @@
     gl.uniform4f(gl.getUniformLocation(prog,"fit"),(1-fw)/2,(1-fh)/2,fw,fh);
     uni("temporal",0); uni("flicker",1); uni("rotMode",plan.rotMode||0);
     uni("stabOn",plan.stab?1:0);
+    /* Reuse one program/texture set and only refresh uniforms — recreating
+       the renderer on every slider move leaked GPU programs until the
+       browser killed the WebGL context. */
+    function setUniforms(nPlan,nEff){
+      uni("bright",nEff.brightness); uni("contrast",nEff.contrast); uni("sat",nEff.saturation);
+      uni("warm",nEff.warmth); uni("shadow",nEff.shadows);
+      uni("sharp",nEff.sharpness/100*0.45); uni("denoise",nPlan.denoise);
+      var g2=nEff.grade||{};
+      uni("curve",g2.curve||0); uni("fade",g2.fade||0); uni("bw",g2.bw||0); uni("vig",g2.vig||0);
+      uni("greenSel",g2.green||0); uni("blueSel",g2.blue||0); uni("warmSel",g2.warm||0);
+      uni("protect",g2.protect!==undefined?g2.protect:(nEff.grade?0.7:0));
+      uni("warmGuard",g2.warmGuard||0); uni("skinProt",g2.skin||0);
+      uni("clarity",nEff.clarity||0); uni("castGuard",nEff.castGuard||0);
+      uni("levB",nEff.levelsBlack||0); uni("levW",nEff.levelsWhite!==undefined?nEff.levelsWhite:1);
+      var s2=g2.sh||[0,0,0], h2=g2.hi||[0,0,0];
+      gl.uniform3f(gl.getUniformLocation(prog,"shTint"),s2[0],s2[1],s2[2]);
+      gl.uniform3f(gl.getUniformLocation(prog,"hiTint"),h2[0],h2[1],h2[2]);
+      gl.uniform2f(gl.getUniformLocation(prog,"texel"),1/nPlan.sw,1/nPlan.sh);
+      var sc2=Math.min(canvas.width/nPlan.sw,canvas.height/nPlan.sh);
+      var fw2=nPlan.sw*sc2/canvas.width, fh2=nPlan.sh*sc2/canvas.height;
+      gl.uniform4f(gl.getUniformLocation(prog,"fit"),(1-fw2)/2,(1-fh2)/2,fw2,fh2);
+      uni("rotMode",nPlan.rotMode||0); uni("stabOn",nPlan.stab?1:0);
+      gl.viewport(0,0,canvas.width,canvas.height);
+    }
     var shiftLoc=gl.getUniformLocation(prog,"uvShift");
     gl.uniform2f(shiftLoc,0,0);
     var hasPrev=false;
@@ -3207,6 +3495,13 @@
         } else hasPrev=false;
         return true;
       }catch(e){ return false; }
+    };
+    draw.update=function(nPlan,nEff){ try{ setUniforms(nPlan,nEff); }catch(e){} };
+    draw.dispose=function(){
+      try{
+        var ext=gl.getExtension("WEBGL_lose_context");
+        if(ext) ext.loseContext();
+      }catch(e){}
     };
     draw.finish=function(){
       try{
@@ -3255,6 +3550,7 @@
         var q=quadrantMeans(cx,128,128), err=0;
         for(var i=0;i<4;i++)for(var ch=0;ch<3;ch++) err+=Math.abs(q[i][ch]-refQ[i][ch]);
         if(err<bestErr){ bestErr=err; best=mode; }
+        if(draw.dispose) draw.dispose();
         if(bestErr<60) break;
       }
       return best;
@@ -3294,6 +3590,11 @@
       return;
     }
     if(exportingVideo) return;
+    if(analyzingVideo){
+      toast(P("نحلّل إطارات الفيديو أول — لحظة ثم صدّر",
+              "Analysing video frames first — one moment, then export"));
+      return;
+    }
     if(!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream){
       var st=$("videoStatus");
       st.textContent=L("متصفحك ما يدعم تصدير الفيديو داخل الصفحة. جرّب Chrome أو Edge على اللابتوب أو أندرويد.",
@@ -3336,7 +3637,7 @@
           plan.mbps=clamp(Math.round(plan.w*plan.h*plan.fps*0.28/1000000),8,40);
           canvas.width=plan.w; canvas.height=plan.h;
           glDraw=makeGLRenderer(canvas,plan,eff);
-          adaptedNote=L(" (خفّضنا أبعاد التصدير إلى "+plan.w+"×"+plan.h+" لأن جهازك بطيء بالمعالجة، عشان ما يطلع ملف متقطع)",
+          adaptedNote=L(" (خفّضنا أبعاد التصدير إلى \u202A"+plan.w+"×"+plan.h+"\u202C لأن جهازك بطيء بالمعالجة، عشان ما يطلع ملف متقطع)",
                         " (export size reduced to "+plan.w+"×"+plan.h+" because this device processes slowly, so the file is not choppy)");
           if(glDraw){
             var t1=performance.now();
@@ -3360,9 +3661,11 @@
     }
     exportingVideo=true;
     $("videoPreview").classList.add("hidden");
-    $("dlVideo").disabled=true; $("barDownload").disabled=true;
+    /* lock the controls while recording so a mid-export edit/file/mode
+       change cannot corrupt the file being written */
+    setControlsEnabled(false);
     var status=$("videoStatus"); status.className="status";
-    status.textContent=L("جاري التصدير بجودة «"+vqLabel(videoQuality)+"» "+plan.w+"×"+plan.h+
+    status.textContent=L("جاري التصدير بجودة «"+vqLabel(videoQuality)+"» \u202A"+plan.w+"×"+plan.h+"\u202C"+
       " حتى "+plan.mbps+"Mbps وحتى "+plan.fps+"fps… الفيديو بيشتغل مرة وحدة، لا تغلق الصفحة.",
       "Exporting in “"+vqLabel(videoQuality)+"” "+plan.w+"×"+plan.h+
       " up to "+plan.mbps+" Mbps and up to "+plan.fps+" fps… the video plays through once; do not close the page.")+adaptedNote;
@@ -3404,7 +3707,8 @@
     }catch(e){
       rec=new MediaRecorder(stream,{videoBitsPerSecond:plan.mbps*1000000});
     }
-    var chunks=[], frames=0, cutsSeen=0, startedAt=0, finished=false;
+    var chunks=[], frames=0, distinctFrames=0, cutsSeen=0, startedAt=0, finished=false;
+    var lastVideoTime=-1, lastAdvanceAt=0;
     rec.ondataavailable=function(e){ if(e.data.size) chunks.push(e.data); };
     var rafId=null, rvfcId=null, safetyTimer=null, audioTimer=null;
     var prevThumb=null, stabX=0, stabY=0, flickerGain=1;
@@ -3450,6 +3754,9 @@
     }
     function drawFrame(){
       frames++;
+      if(Math.abs(v.currentTime-lastVideoTime)>0.008){
+        distinctFrames++; lastVideoTime=v.currentTime; lastAdvanceAt=performance.now();
+      }
       if(glDraw){ glDraw(v,frameOpts()); }
       else{
         var scale=Math.min(canvas.width/v.videoWidth,canvas.height/v.videoHeight);
@@ -3467,19 +3774,27 @@
     function loop(){
       if(!exportingVideo || finished) return;
       if(v.ended){ finish(); return; }
+      var durKnown=isFinite(v.duration)&&v.duration>0?v.duration:0;
       if(attempt<3 && startedAt && performance.now()-startedAt>4500 &&
-         frames<Math.max(10,(v.duration||3)*6) && v.currentTime<(v.duration||3)*0.5){
+         distinctFrames<Math.max(10,(durKnown||3)*6) &&
+         (!durKnown || v.currentTime<durKnown*0.5)){
         /* encoder/device far too slow at this size: stop early and
            retry smaller instead of stretching a broken file */
         finish();
         return;
       }
+      if(startedAt && lastAdvanceAt && performance.now()-lastAdvanceAt>3000 &&
+         performance.now()-startedAt>3500){
+        /* playback stalled (autoplay/audio routing): one nudge, then give
+           up honestly via the frame guard instead of recording a freeze */
+        lastAdvanceAt=performance.now();
+        var pr2=v.play(); if(pr2&&pr2.catch) pr2.catch(function(){});
+        if(distinctFrames<8){ finish(); return; }
+      }
       drawFrame();
-      if(v.requestVideoFrameCallback){ rvfcId=v.requestVideoFrameCallback(loop); }
-      else rafId=requestAnimationFrame(loop);
     }
     function cleanup(){
-      if(rafId) cancelAnimationFrame(rafId);
+      if(rafId) clearInterval(rafId);
       if(rvfcId && v.cancelVideoFrameCallback) v.cancelVideoFrameCallback(rvfcId);
       if(safetyTimer) clearTimeout(safetyTimer);
       if(audioTimer) clearInterval(audioTimer);
@@ -3494,9 +3809,9 @@
     }
     rec.onstop=function(){
       exportingVideo=false;
+      setControlsEnabled(hasMedia());
       refreshVideoPreview();
       if(wakeLock && wakeLock.release) wakeLock.release().catch(function(){});
-      $("dlVideo").disabled=false; $("barDownload").disabled=false;
       v.loop=true;
       var wallSec=startedAt?(performance.now()-startedAt)/1000:0;
       var type=isMp4?"video/mp4":"video/webm";
@@ -3504,10 +3819,10 @@
       var dur=isFinite(v.duration)&&v.duration>0?v.duration:wallSec;
       var actualMbps=dur?(blob.size*8/dur/1000000):0;
       /* Export guard: never declare success on an empty/stretched file */
-      var framesOk=frames>=Math.max(10,(dur||0)*8);
+      var framesOk=distinctFrames>=Math.max(24,(isFinite(dur)?dur:wallSec)*10);
       var sizeOk=blob.size>50000;
       if(!framesOk || !sizeOk){
-        exportStats={ok:false,frames:frames,mbps:actualMbps};
+        exportStats={ok:false,frames:distinctFrames,mbps:actualMbps};
         updateVideoModules();
         $("videoProgress").style.width="0%";
         if(attempt<3){
@@ -3517,14 +3832,14 @@
           setTimeout(function(){ exportVideo(attempt+1); },600);
           return;
         }
-        status.textContent=L("تعذّر التصدير على هذا الجهاز: التقطنا "+frames+" إطار بس، فما نزّلنا ملف فاضي أو متقطع. جرّب جودة «عالية» الأصغر، أو كروم على لابتوب، وأغلق التطبيقات الثقيلة ثم أعد المحاولة.",
-          "Export failed on this device: only "+frames+" frames were captured, so we did not download an empty or choppy file. Try the smaller High quality, or Chrome on a laptop, close heavy apps, and retry.");
+        status.textContent=L("تعذّر التصدير على هذا الجهاز: التقطنا "+distinctFrames+" إطار بس، فما نزّلنا ملف فاضي أو متقطع. جرّب جودة «عالية» الأصغر، أو كروم على لابتوب، وأغلق التطبيقات الثقيلة ثم أعد المحاولة.",
+          "Export failed on this device: only "+distinctFrames+" frames were captured, so we did not download an empty or choppy file. Try the smaller High quality, or Chrome on a laptop, close heavy apps, and retry.");
         status.className="status err";
         toast(P("فشل التصدير — ما نزّلنا ملف فاضي","Export failed — no empty file was downloaded"));
         try{ v.pause(); v.currentTime=0; }catch(e){}
         return;
       }
-      exportStats={ok:true,frames:frames,mbps:actualMbps};
+      exportStats={ok:true,frames:distinctFrames,mbps:actualMbps};
       if(videoInfo) videoInfo.cuts=Math.max(videoInfo.cuts||0,cutsSeen);
       updateVideoModules();
       $("videoProgress").style.width="100%";
@@ -3534,11 +3849,11 @@
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){URL.revokeObjectURL(a.href);},6000);
       var lowBitrate=actualMbps<plan.mbps*0.35;
-      status.textContent=L("تم التصدير "+plan.w+"×"+plan.h+" بصيغة "+(isMp4?"MP4":"WebM")+
-        " — "+frames+" إطار، الحجم "+(blob.size/1048576).toFixed(1)+" MB"+
+      status.textContent=L("تم التصدير \u202A"+plan.w+"×"+plan.h+"\u202C بصيغة "+(isMp4?"MP4":"WebM")+
+        " — "+distinctFrames+" إطار، الحجم "+(blob.size/1048576).toFixed(1)+" MB"+
         "، معدل البت الفعلي ≈ "+actualMbps.toFixed(1)+" Mbps (الهدف حتى "+plan.mbps+").",
         "Exported "+plan.w+"×"+plan.h+" as "+(isMp4?"MP4":"WebM")+
-        " — "+frames+" frames, "+(blob.size/1048576).toFixed(1)+" MB"+
+        " — "+distinctFrames+" frames, "+(blob.size/1048576).toFixed(1)+" MB"+
         ", actual bitrate ≈ "+actualMbps.toFixed(1)+" Mbps (target up to "+plan.mbps+").")+
         (lowBitrate
           ? L(" تنبيه صادق: متصفحك وجهازك حدّا معدل البت أقل من الهدف — الملف سليم وكامل الإطارات، ولو تبغى أعلى جرّب كروم على لابتوب أو جودة أصغر أبعادًا.",
@@ -3577,12 +3892,13 @@
           }catch(e){}
         },300);
       }
-      loop();
+      lastAdvanceAt=performance.now();
+      rafId=setInterval(loop, Math.max(16,Math.round(1000/Math.min(plan.fps,30))));
       var pr=v.play();
       if(pr && pr.catch) pr.catch(function(){
         if(!finished){
           finished=true; cleanup(); exportingVideo=false;
-          $("dlVideo").disabled=false; $("barDownload").disabled=false;
+          setControlsEnabled(hasMedia());
           v.loop=true;
           status.textContent=L("المتصفح منع تشغيل الفيديو للتصدير — اضغط تشغيل على الفيديو مرة، ثم أعد التصدير.",
             "The browser blocked playback for export — press play on the video once, then export again.");
@@ -3632,6 +3948,8 @@
   }
   function setMeta(items){ lastMetaItems=items; renderMeta(items); }
   function loadPhotoFile(file){
+    if(exportingVideo){ toast(P("التصدير شغال — انتظر يخلص ثم غيّر الملف",
+      "Export is running — wait for it to finish before changing the file")); return; }
     if(!file || !file.type.startsWith("image/")){ toast("اختر ملف صورة"); return; }
     if(file.size > 60*1048576){ toast(P("الصورة كبيرة جدًا ("+Math.round(file.size/1048576)+"MB) — جرّب نسخة أصغر عشان ما يعلّق المتصفح",
       "Photo is very large ("+Math.round(file.size/1048576)+"MB) — try a smaller copy so the browser does not freeze")); return; }
@@ -3640,14 +3958,19 @@
     var url=URL.createObjectURL(file);
     var image=new Image();
     image.onload=function(){
-      img=image; imgName=file.name||"photo";
+      img=image;
+      if(mode!=="photo"){ /* finished late: keep it for photo mode only */
+        if(modeSlots.photo) modeSlots.photo.imgName=file.name||"photo";
+        return;
+      }
+      imgName=file.name||"photo";
       resetEdits();
       $("afterCanvas").classList.remove("hidden");
       $("videoEl").classList.add("hidden");
       showViewer();
       setMeta([
         P("الملف: <b>"+escapeHtml(imgName)+"</b>","File: <b>"+escapeHtml(imgName)+"</b>"),
-        P("الأبعاد: <b>"+img.naturalWidth+"×"+img.naturalHeight+"</b>",
+        P("الأبعاد: <b dir=\"ltr\">"+img.naturalWidth+"×"+img.naturalHeight+"</b>",
           "Dimensions: <b>"+img.naturalWidth+"×"+img.naturalHeight+"</b>"),
         P("الحجم: <b>"+(file.size/1048576).toFixed(2)+" MB</b>",
           "Size: <b>"+(file.size/1048576).toFixed(2)+" MB</b>")
@@ -3904,6 +4227,8 @@
     }
   }
   function loadVideoFile(file){
+    if(exportingVideo){ toast(P("التصدير شغال — انتظر يخلص ثم غيّر الملف",
+      "Export is running — wait for it to finish before changing the file")); return; }
     if(!file || !file.type.startsWith("video/")){ toast("اختر ملف فيديو"); return; }
     if(file.size > 800*1048576){ toast(P("الفيديو كبير جدًا ("+Math.round(file.size/1048576)+"MB) — قصّه أو خفف حجمه أول",
       "Video is very large ("+Math.round(file.size/1048576)+"MB) — trim it or reduce its size first")); return; }
@@ -3915,10 +4240,11 @@
     videoInfo=null; videoErrorInfo=null; exportStats=null; pendingSmartLevel=null;
     lastAnalysis=null; sceneInfo=null;
     $("videoError").classList.add("hidden");
+    var v=$("videoEl");
+    try{ v.pause(); }catch(e){}
+    v.removeAttribute("src"); v.load();
     resetEdits();
     var tok=mediaToken;
-    var v=$("videoEl");
-    v.removeAttribute("src"); v.load();
     v.src=videoURL;
     v.classList.remove("hidden");
     $("afterCanvas").classList.add("hidden");
@@ -3950,10 +4276,10 @@
       videoInfo=Object.assign(videoInfo||{},{error:false});
       setMeta([
         P("الملف: <b>"+escapeHtml(imgName)+"</b>","File: <b>"+escapeHtml(imgName)+"</b>"),
-        P("الأبعاد: <b>"+v.videoWidth+"×"+v.videoHeight+"</b>",
+        P("الأبعاد: <b dir=\"ltr\">"+v.videoWidth+"×"+v.videoHeight+"</b>",
           "Dimensions: <b>"+v.videoWidth+"×"+v.videoHeight+"</b>"),
-        P("المدة: <b>"+Math.round(v.duration)+" ثانية</b>",
-          "Duration: <b>"+Math.round(v.duration)+"s</b>"),
+        P("المدة: <b>"+(isFinite(v.duration)?Math.round(v.duration)+" ثانية":"—")+"</b>",
+          "Duration: <b>"+(isFinite(v.duration)?Math.round(v.duration)+"s":"—")+"</b>"),
         P("الحجم: <b>"+(file.size/1048576).toFixed(2)+" MB</b>",
           "Size: <b>"+(file.size/1048576).toFixed(2)+" MB</b>")
       ]);
@@ -3978,7 +4304,7 @@
     }
     lastPromptSummary="";
     cropRatio="original"; cropCenter={x:.5,y:.5}; rotation90=0;
-    exportScale=2;
+    exportScale=2; activePresetId=null;
     document.querySelectorAll(".crop-btn").forEach(function(b){b.classList.toggle("active",b.dataset.crop==="original");});
     document.querySelectorAll(".scale-btn").forEach(function(b){b.classList.toggle("active",b.dataset.scale==="2");});
     $("thirds").classList.add("hidden"); $("thirdsBtn").classList.remove("active");
@@ -4009,32 +4335,54 @@
   }
   /* Per-mode edit slots: photo edits and video edits are fully isolated. */
   function snapshotState(){
-    return { S:Object.assign({},S), activeGrade:activeGrade, protectAmount:protectAmount,
+    return { S:Object.assign({},S), activeGrade:cloneGrade(activeGrade), protectAmount:protectAmount,
       denoiseAmount:denoiseAmount, clarityAmount:clarityAmount, castGuardAmount:castGuardAmount,
       levelsBlack:levelsBlack, levelsWhite:levelsWhite,
       editLevel:editLevel,
       recommendedLevel:recommendedLevel, recommendationReason:recommendationReason,
+      recommendationReasonEn:recommendationReasonEn,
       lastAnalysis:lastAnalysis, sceneInfo:sceneInfo,
       cropRatio:cropRatio, cropCenter:{x:cropCenter.x,y:cropCenter.y},
-      rotation90:rotation90, exportScale:exportScale };
+      rotation90:rotation90, exportScale:exportScale,
+      activePresetId:activePresetId, lastPromptSummary:lastPromptSummary,
+      compareOn:compareOn, videoShowBefore:videoShowBefore,
+      thirdsOn:!$("thirds").classList.contains("hidden"),
+      cmpValue:Number($("cmpRange").value), imgName:imgName,
+      videoQuality:videoQuality, lastMetaItems:lastMetaItems,
+      lastAnalysisView:lastAnalysisView };
   }
   function restoreState(st){
     if(!st) st={ S:Object.assign({},DEFAULTS), activeGrade:null, protectAmount:0,
       denoiseAmount:0, clarityAmount:0, castGuardAmount:0, levelsBlack:0, levelsWhite:1,
       editLevel:null, recommendedLevel:null,
       recommendationReason:"", lastAnalysis:null, sceneInfo:null,
-      cropRatio:"original", cropCenter:{x:.5,y:.5}, rotation90:0, exportScale:2 };
-    S=Object.assign({},st.S); activeGrade=st.activeGrade; protectAmount=st.protectAmount;
+      cropRatio:"original", cropCenter:{x:.5,y:.5}, rotation90:0, exportScale:2,
+      activePresetId:null, lastPromptSummary:"", compareOn:false,
+      videoShowBefore:false, thirdsOn:false, cmpValue:50,
+      imgName:mode==="video"?"video":"photo", videoQuality:"ultra",
+      lastMetaItems:null, lastAnalysisView:null };
+    S=Object.assign({},st.S); activeGrade=cloneGrade(st.activeGrade); protectAmount=st.protectAmount;
     denoiseAmount=st.denoiseAmount; clarityAmount=st.clarityAmount;
     castGuardAmount=st.castGuardAmount; levelsBlack=st.levelsBlack; levelsWhite=st.levelsWhite;
     editLevel=st.editLevel;
     recommendedLevel=st.recommendedLevel; recommendationReason=st.recommendationReason;
+    recommendationReasonEn=st.recommendationReasonEn||"";
     lastAnalysis=st.lastAnalysis; sceneInfo=st.sceneInfo;
     cropRatio=st.cropRatio; cropCenter={x:st.cropCenter.x,y:st.cropCenter.y};
     rotation90=st.rotation90; exportScale=st.exportScale;
+    activePresetId=st.activePresetId||null;
+    lastPromptSummary=st.lastPromptSummary||"";
+    compareOn=!!st.compareOn; videoShowBefore=!!st.videoShowBefore;
+    imgName=st.imgName||imgName;
+    videoQuality=st.videoQuality||"ultra";
+    lastMetaItems=st.lastMetaItems||null;
+    lastAnalysisView=st.lastAnalysisView||null;
+    $("cmpRange").value=st.cmpValue!==undefined?st.cmpValue:50;
+    $("thirds").classList.toggle("hidden",!st.thirdsOn);
+    $("thirdsBtn").classList.toggle("active",!!st.thirdsOn);
     document.querySelectorAll(".crop-btn").forEach(function(b){b.classList.toggle("active",b.dataset.crop===cropRatio);});
     document.querySelectorAll(".scale-btn").forEach(function(b){b.classList.toggle("active",Number(b.dataset.scale)===exportScale);});
-    clearPresetActive(); syncSliders(); refreshLevelUI();
+    markPresetActive(activePresetId); syncSliders(); refreshLevelUI();
     updateModules(lastAnalysis,sceneInfo);
   }
   function escapeHtml(s){
@@ -4071,19 +4419,104 @@
     dune(980,60,"#5c4030"); dune(1120,70,"#4a3226"); dune(1280,60,"#38261c");
     // deliberately a bit dull/dark so enhancement is visible
     x.fillStyle="rgba(20,24,48,.28)"; x.fillRect(0,0,1200,1500);
+    // shadow colour noise, like a real night phone shot, so Clean is visible
+    for(var ni=0;ni<15000;ni++){
+      var nx=Math.random()*1200, ny=820+Math.random()*680;
+      x.fillStyle="rgba("+(120+Math.random()*120|0)+","+(60+Math.random()*90|0)+","+(90+Math.random()*130|0)+",0.10)";
+      x.fillRect(nx,ny,2.2,2.2);
+    }
     var image=new Image();
     image.onload=function(){
-      img=image; imgName="sample-desert.png";
+      img=image;
+      if(mode!=="photo") return;
+      imgName="sample-desert.png";
       resetEdits();
       $("afterCanvas").classList.remove("hidden");
       $("videoEl").classList.add("hidden");
       showViewer();
       setMeta([P("صورة تجريبية: <b>صحراء وقمر</b>","Sample photo: <b>desert & moon</b>"),
-               P("الأبعاد: <b>1200×1500</b>","Dimensions: <b>1200×1500</b>")]);
+               P("الأبعاد: <b dir=\"ltr\">1200×1500</b>","Dimensions: <b>1200×1500</b>")]);
       scheduleRender();
       toast("هذي صورة تجريبية — اضغط تحسين ذكي وشوف الفرق");
     };
     image.src=c.toDataURL("image/png");
+  }
+
+  /* sample video: a short animated desert-sunset clip recorded in-browser,
+     so video enhance/filter/export can be tried without a file. Some
+     browsers claim a codec then record nothing, so retry other codecs. */
+  var makingSampleVideo=false;
+  function loadSampleVideo(){
+    if(makingSampleVideo) return;
+    if(!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream){
+      toast(P("متصفحك ما يدعم تجهيز فيديو تجريبي — ارفع فيديو من جهازك",
+              "Your browser cannot create a sample video — upload one from your device"));
+      return;
+    }
+    makingSampleVideo=true;
+    var btn=$("sampleBtn"); btn.disabled=true;
+    btn.textContent=L("جاري تجهيز الفيديو التجريبي…","Preparing the sample video…");
+    var c=document.createElement("canvas"); c.width=540; c.height=960;
+    var x=c.getContext("2d");
+    function drawFrame(t){
+      var sky=x.createLinearGradient(0,0,0,640);
+      sky.addColorStop(0,"#1c2a52"); sky.addColorStop(.55,"#7a4a52"); sky.addColorStop(1,"#e08a44");
+      x.fillStyle=sky; x.fillRect(0,0,540,960);
+      var sunY=560-t*26;
+      var glow=x.createRadialGradient(270,sunY,8,270,sunY,240);
+      glow.addColorStop(0,"rgba(255,220,160,.95)"); glow.addColorStop(1,"rgba(255,180,110,0)");
+      x.fillStyle=glow; x.fillRect(0,120,540,640);
+      x.fillStyle="#f6cf92"; x.beginPath(); x.arc(270,sunY,52,0,7); x.fill();
+      function dune(yBase,amp,color,ph){
+        x.fillStyle=color; x.beginPath(); x.moveTo(0,960);
+        for(var px=0;px<=540;px+=14)
+          x.lineTo(px,yBase+Math.sin(px/120+ph+t*0.35)*amp+Math.sin(px/44+ph)*amp*0.2);
+        x.lineTo(540,960); x.closePath(); x.fill();
+      }
+      dune(620,26,"#6a4630",1); dune(720,30,"#523626",3); dune(830,26,"#3c281c",5);
+      x.fillStyle="rgba(24,20,44,.20)"; x.fillRect(0,0,540,960);
+    }
+    drawFrame(0);
+    var mimes=["video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm",
+               "video/mp4;codecs=avc1","video/mp4",""]
+      .filter(function(m){ return !m || MediaRecorder.isTypeSupported(m); });
+    function attempt(i){
+      if(i>=mimes.length){
+        makingSampleVideo=false; btn.disabled=false; setModeTexts();
+        toast(P("تعذّر تجهيز الفيديو التجريبي بهذا المتصفح — ارفع فيديو من جهازك",
+          "Could not create the sample video in this browser — upload one from your device"));
+        return;
+      }
+      var mime=mimes[i], rec, chunks=[];
+      try{
+        rec=new MediaRecorder(c.captureStream(30),
+          {mimeType:mime||undefined,videoBitsPerSecond:8000000});
+      }catch(e){ attempt(i+1); return; }
+      rec.ondataavailable=function(e){ if(e.data.size) chunks.push(e.data); };
+      rec.onerror=function(){ try{ if(rec.state!=="inactive") rec.stop(); }catch(e){} };
+      var t0=performance.now();
+      var timer=setInterval(function(){
+        var t=(performance.now()-t0)/1000;
+        drawFrame(Math.min(t,2.6));
+        if(t>=2.6){
+          clearInterval(timer);
+          try{ if(rec.state!=="inactive") rec.stop(); }catch(e){}
+        }
+      },33);
+      rec.onstop=function(){
+        clearInterval(timer);
+        var type=(rec.mimeType||mime||"video/webm").split(";")[0];
+        var blob=new Blob(chunks,{type:type});
+        if(blob.size<8000){ attempt(i+1); return; }
+        makingSampleVideo=false; btn.disabled=false; setModeTexts();
+        var file;
+        try{ file=new File([blob],"sample-wudooh."+(type==="video/mp4"?"mp4":"webm"),{type:type}); }
+        catch(e){ file=blob; file.name="sample-wudooh.webm"; }
+        loadVideoFile(file);
+      };
+      try{ rec.start(200); }catch(e){ clearInterval(timer); attempt(i+1); }
+    }
+    attempt(0);
   }
 
   function setModeTexts(){
@@ -4097,18 +4530,23 @@
           "Or pick it from your device. The same filters and sliders apply live, and export happens in the browser.");
     $("pickLabel").textContent = m==="photo" ? L("اختر صورة","Choose a photo")
                                              : L("اختر فيديو","Choose a video");
+    if(!makingSampleVideo)
+      $("sampleBtn").textContent = m==="photo" ? L("جرّب بصورة تجريبية","Try a sample photo")
+                                               : L("جرّب بفيديو تجريبي","Try a sample video");
   }
   /* ---------------- mode switching ---------------- */
   function setMode(m){
+    if(exportingVideo && m!==mode){
+      toast(P("التصدير شغال — انتظر يخلص ثم بدّل","Export is running — wait for it to finish"));
+      return;
+    }
     if(m!==mode){
       if(mode==="video"){ try{ $("videoEl").pause(); }catch(e){} }
       modeSlots[mode]=snapshotState();
       mode=m;
       mediaToken++;
       restoreState(modeSlots[m]);
-      $("analysis").classList.add("hidden");
       $("editReqInput").value="";
-      compareOn=false; videoShowBefore=false;
     }
     $("tabPhoto").classList.toggle("active", m==="photo");
     $("tabVideo").classList.toggle("active", m==="video");
@@ -4116,7 +4554,7 @@
     $("tabVideo").setAttribute("aria-selected", m==="video");
     $("fileInput").accept = m==="photo" ? "image/*" : "video/*";
     setModeTexts();
-    $("sampleBtn").classList.toggle("hidden", m!=="photo");
+    $("sampleBtn").classList.remove("hidden");
     $("cropGroup").classList.toggle("hidden", m!=="photo");
     $("photoDownload").classList.toggle("hidden", m!=="photo");
     $("videoDownload").classList.toggle("hidden", m!=="video");
@@ -4128,16 +4566,21 @@
       $("viewer").classList.remove("hidden");
       $("afterCanvas").classList.toggle("hidden", m!=="photo");
       $("videoEl").classList.toggle("hidden", m!=="video");
-      if(m==="photo") scheduleRender(); else { applyVideoFilter(); updateVideoQualityInfo(); }
+      if(lastMetaItems){ renderMeta(lastMetaItems); $("fileMeta").classList.remove("hidden"); }
+      else $("fileMeta").classList.add("hidden");
+      if(m==="photo"){ scheduleRender(); generateFilterThumbs(); }
+      else { applyVideoFilter(); updateVideoQualityInfo(); if(videoThumbCanvas) generateFilterThumbs(); }
     } else {
       $("dropZone").classList.remove("hidden");
       $("viewer").classList.add("hidden");
       $("fileMeta").classList.add("hidden");
-      $("analysis").classList.add("hidden");
     }
-    setCompare(false);
-    if(m==="video") $("analysis").classList.add("hidden");
-    if(m==="photo"){ $("videoError").classList.add("hidden"); $("videoPreview").classList.add("hidden"); }
+    if(has && lastAnalysisView) renderAnalysisView();
+    else $("analysis").classList.add("hidden");
+    setCompare(has ? compareOn : false);
+    if(m==="video" && videoErrorInfo) renderVideoError();
+    else $("videoError").classList.add("hidden");
+    if(m==="photo") $("videoPreview").classList.add("hidden");
     setControlsEnabled(has && !(m==="video"&&videoInfo&&videoInfo.error));
     if(m==="video"&&videoInfo&&videoInfo.error) $("changeBtn").disabled=false;
     updateVideoModules();
@@ -4148,7 +4591,9 @@
 
   /* ---------------- upload wiring ---------------- */
   $("pickBtn").addEventListener("click", function(){ $("fileInput").click(); });
-  $("sampleBtn").addEventListener("click", loadSample);
+  $("sampleBtn").addEventListener("click", function(){
+    if(mode==="video") loadSampleVideo(); else loadSample();
+  });
   $("fileInput").addEventListener("change", function(e){
     var f=e.target.files[0];
     if(mode==="photo") loadPhotoFile(f); else loadVideoFile(f);
