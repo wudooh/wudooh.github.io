@@ -4,7 +4,21 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<link rel="icon" href="data:," />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101018'/%3E%3Cpath d='M32 10l4.5 12.5L49 27l-12.5 4.5L32 44l-4.5-12.5L15 27l12.5-4.5z' fill='%23e6c98a'/%3E%3Ccircle cx='47' cy='45' r='4' fill='%23c9a45c'/%3E%3C/svg%3E" />
+<meta name="theme-color" content="#0a0a0e" />
+<meta name="author" content="بدر العنزي" />
+<meta name="keywords" content="وضوح, Wudooh, تحسين صور, تعديل صور, فلاتر فوجي, فلاتر أفلام, سينمائي, تحسين فيديو, ذكاء اصطناعي" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="وضوح | Wudooh" />
+<meta property="og:title" content="وضوح | Wudooh — محسّن الصور والفيديو" />
+<meta property="og:description" content="تحسين ذكي يفهم صورتك: سينمائي على حسب المشهد، فلاتر فوجي وكوداك، واكتب تعديلك بالعربي — كل المعالجة على جهازك بدون رفع ملفاتك." />
+<meta property="og:url" content="https://wudooh.github.io/" />
+<meta property="og:image" content="https://wudooh.github.io/assets/og-wudooh.png" />
+<meta property="og:locale" content="ar_SA" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="وضوح | Wudooh — محسّن الصور والفيديو" />
+<meta name="twitter:description" content="تحسين ذكي يفهم صورتك، فلاتر أفلام مشهورة، وخصوصية كاملة — المعالجة على جهازك." />
+<meta name="twitter:image" content="https://wudooh.github.io/assets/og-wudooh.png" />
 <title>وضوح | Wudooh — محسّن الصور والفيديو</title>
 <meta name="description" content="وضوح | Wudooh — تحسين ذكي للصور والفيديو: ألوان وجودة وترتيب داخل متصفحك، بدون رفع ملفاتك لأي خادم.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -370,6 +384,78 @@
     .tool{min-height:82px}
     .tool svg{width:40px;height:40px}
   }
+  /* ---------- film filter library ---------- */
+  .filters-scroll{max-height:560px;overflow-y:auto;padding-inline-end:5px;scrollbar-width:thin;scrollbar-color:rgba(201,164,92,.55) transparent}
+  .filters-scroll::-webkit-scrollbar{width:6px}
+  .filters-scroll::-webkit-scrollbar-thumb{background:rgba(201,164,92,.5);border-radius:99px}
+  .filter-cat{display:flex;align-items:center;gap:9px;margin:16px 0 9px;font-size:13px;font-weight:700;color:var(--muted)}
+  .filter-cat:first-child{margin-top:2px}
+  .filter-cat::after{content:"";flex:1;height:1px;background:var(--line)}
+  .filter-cat .en{direction:ltr;font-family:Georgia,serif;font-style:italic;font-size:12px;color:var(--gold);letter-spacing:.06em}
+  .filter-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .filter-btn{
+    border:1px solid var(--line);background:var(--panel2);color:var(--ink);
+    border-radius:13px;padding:6px 6px 8px;min-height:0;
+    display:flex;flex-direction:column;align-items:stretch;gap:6px;
+    font-size:12px;font-weight:700;line-height:1.3;text-align:center;
+    transition:border-color .15s,background .15s,color .15s,transform .15s;
+  }
+  .filter-btn:hover:not(:disabled){border-color:rgba(201,164,92,.6);transform:translateY(-2px)}
+  .filter-btn.active{border-color:var(--gold);background:linear-gradient(145deg,rgba(201,164,92,.2),rgba(201,164,92,.06));color:var(--gold2);box-shadow:0 0 0 1px rgba(230,201,138,.35)}
+  .filter-btn:disabled{opacity:.45;cursor:not-allowed}
+  .filter-btn .thumb{display:block;width:100%;aspect-ratio:4/3;border-radius:9px;overflow:hidden;background:#222}
+  .filter-btn canvas{width:100%;height:100%;display:block;object-fit:cover}
+  .filter-btn small{display:block;color:var(--muted2);font-size:10px;font-weight:500;direction:ltr;letter-spacing:.02em}
+  .filter-btn.active small{color:var(--gold)}
+  @media(max-width:420px){
+    .filter-grid{grid-template-columns:repeat(3,1fr);gap:7px}
+    .filters-scroll{max-height:480px}
+  }
+  .scene-chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 10px}
+  .scene-chips .chip{border-color:rgba(201,164,92,.45);color:#e8e1cf;background:rgba(201,164,92,.08)}
+
+  /* ---------- write-your-edit box ---------- */
+  .editreq-box{margin-top:16px;border:1px solid rgba(201,164,92,.45);border-radius:15px;
+    background:linear-gradient(145deg,rgba(201,164,92,.10),rgba(90,104,205,.06));padding:13px}
+  .editreq-head{display:flex;align-items:center;gap:9px;font-size:14.5px;font-weight:800;color:var(--gold2);margin-bottom:4px}
+  .editreq-head svg{width:20px;height:20px}
+  .editreq-box p{margin:0 0 11px;font-size:12.5px;color:var(--muted);line-height:1.75}
+  .editreq-row{display:grid;grid-template-columns:1fr auto;gap:8px}
+  .editreq-row input{
+    min-width:0;min-height:52px;border-radius:13px;border:1px solid var(--line);
+    background:rgba(10,10,16,.75);color:var(--ink);padding:10px 14px;
+    font-family:inherit;font-size:15px;outline:none;
+  }
+  .editreq-row input:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(230,201,138,.25)}
+  .editreq-row input::placeholder{color:var(--muted2)}
+  .editreq-row .btn{min-height:52px;padding:10px 18px}
+  .editreq-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+  .editreq-chip{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);
+    border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:600;min-height:38px}
+  .editreq-chip:hover:not(:disabled){border-color:rgba(201,164,92,.6);color:var(--gold2)}
+  .editreq-chip:disabled{opacity:.45;cursor:not-allowed}
+  footer .maker-credit{margin-top:14px;padding-top:16px;border-top:1px solid var(--line);
+    font-size:14px;color:var(--muted);line-height:1.9}
+  footer .maker-credit span{display:block;font-family:"Noto Kufi Arabic",sans-serif;
+    font-size:clamp(26px,6vw,38px);font-weight:800;color:var(--gold2);line-height:1.5}
+
+  /* ---------- AI modules ---------- */
+  .modules{margin-bottom:14px}
+  .modules-head{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:800;color:var(--gold2);margin-bottom:9px}
+  .modules-head::after{content:"";flex:1;height:1px;background:var(--line)}
+  .modules-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+  .module{border:1px solid var(--line);background:rgba(255,255,255,.02);border-radius:13px;
+    padding:9px 5px 8px;text-align:center;transition:border-color .2s,background .2s}
+  .module svg{width:22px;height:22px;color:var(--muted);margin-bottom:4px}
+  .module b{display:block;font-size:11.5px;line-height:1.35}
+  .module small{display:block;font-size:10px;color:var(--muted2);line-height:1.5;margin-top:2px;min-height:15px}
+  .module.on{border-color:rgba(201,164,92,.6);background:linear-gradient(145deg,rgba(201,164,92,.14),rgba(201,164,92,.04))}
+  .module.on svg{color:var(--gold2)}
+  .module.on small{color:var(--gold)}
+  @media(max-width:560px){.modules-grid{grid-template-columns:repeat(3,1fr)}
+    .module:nth-child(4),.module:nth-child(5){grid-column:span 1}}
+  @media(max-width:380px){.modules-grid{grid-template-columns:repeat(2,1fr)}}
+
   /* ---------- Wudooh branding ---------- */
   .watermark{position:fixed;inset:0;z-index:0;display:grid;place-items:center;overflow:hidden;pointer-events:none}
   .watermark span{
@@ -474,8 +560,9 @@
         <div class="analysis hidden" id="analysis">
           <h3>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.6L18 9l-4.3 1.4L12 15l-1.7-4.6L6 9l4.3-1.4z"/></svg>
-            وش سوّى التحسين الذكي؟
+            <span id="analysisTitle">وش سوّى التحسين الذكي؟</span>
           </h3>
+          <div class="scene-chips hidden" id="sceneChips"></div>
           <ul id="analysisList"></ul>
         </div>
       </section>
@@ -493,6 +580,31 @@
       <!-- 1 enhance -->
       <section class="group active-group" data-group="enhance" aria-label="التحسين">
         <h2><span class="gnum">١</span> التحسين</h2>
+        <div class="modules" aria-label="محركات وضوح الذكية">
+          <div class="modules-head">محركات وضوح الذكية — تشتغل مع بعض على جهازك</div>
+          <div class="modules-grid">
+            <div class="module" id="mod-scene">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg>
+              <b>محلل المشهد</b><small>بانتظار صورة</small>
+            </div>
+            <div class="module" id="mod-color">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3" fill="currentColor" stroke="none"/><circle cx="15" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15" r="1.3" fill="currentColor" stroke="none"/></svg>
+              <b>مصحح الألوان</b><small>—</small>
+            </div>
+            <div class="module" id="mod-sharp">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L20 4"/><path d="M14 4h6v6"/><path d="M4 14v6h6"/></svg>
+              <b>معزز الحدة</b><small>—</small>
+            </div>
+            <div class="module" id="mod-denoise">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8c3-2 6-2 9 0s6 2 9 0"/><path d="M3 13c3-2 6-2 9 0s6 2 9 0"/><path d="M3 18c3-2 6-2 9 0s6 2 9 0"/></svg>
+              <b>منقّي الضوضاء</b><small>—</small>
+            </div>
+            <div class="module" id="mod-light">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.5 4.5l1.4 1.4M18.1 18.1l1.4 1.4M19.5 4.5l-1.4 1.4M5.9 18.1l-1.4 1.4"/></svg>
+              <b>موازن الإضاءة</b><small>—</small>
+            </div>
+          </div>
+        </div>
         <div class="tools c3">
           <button class="tool primary wide" id="smartBtn" disabled>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.6L18 9l-4.3 1.4L12 15l-1.7-4.6L6 9l4.3-1.4z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
@@ -542,34 +654,34 @@
             سينمائي<small>أجواء فيلم</small>
           </button>
         </div>
-        <p class="level-hint" id="levelHint" aria-live="polite">ارفع صورة وبيحلّلها وضوح — إضاءتها ليلية أو نهارية وتشبّع ألوانها — ويعلّم لك الخيار المناسب لصورتك.</p>
+        <p class="level-hint" id="levelHint" aria-live="polite">ارفع صورة وبيفهمها وضوح — نوع المشهد وإضاءتها وألوانها الغالبة — ويعلّم لك الخيار المناسب لصورتك.</p>
+        <div class="editreq-box">
+          <div class="editreq-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+            اكتب تعديلك
+          </div>
+          <p>اكتب وش تبغى بالعربي أو الإنجليزي، ووضوح يفهم طلبك وينفّذه على جهازك ويوريك وش فهم.</p>
+          <div class="editreq-row">
+            <input type="text" id="editReqInput" disabled maxlength="140"
+              placeholder="مثال: خلها سينمائية دافئة وفتّح الظلال" aria-label="اكتب تعديلك">
+            <button class="btn gold" id="editReqBtn" disabled>طبّق</button>
+          </div>
+          <div class="editreq-chips" id="editReqChips">
+            <button class="editreq-chip" data-edit="خلها سينمائية دافئة" disabled>سينمائية دافئة</button>
+            <button class="editreq-chip" data-edit="فتّح الظلال وحدة أكثر" disabled>فتّح الظلال + حدة</button>
+            <button class="editreq-chip" data-edit="ألوان فوجي" disabled>ألوان فوجي</button>
+            <button class="editreq-chip" data-edit="أبيض وأسود" disabled>أبيض وأسود</button>
+            <button class="editreq-chip" data-edit="غروب أقوى وألوان زاهية" disabled>غروب أقوى</button>
+            <button class="editreq-chip" data-edit="warm cinematic, more detail" disabled dir="ltr">warm cinematic</button>
+          </div>
+        </div>
       </section>
 
       <!-- 2 presets -->
       <section class="group" data-group="filters" aria-label="الفلاتر">
         <h2><span class="gnum">٢</span> الفلاتر</h2>
-        <div class="tools c5" id="presetTools">
-          <button class="tool" data-preset="cinematic" disabled>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M3 15h18M7 5v14M17 5v14"/></svg>
-            سينمائي
-          </button>
-          <button class="tool" data-preset="natural" disabled>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-5-3.5-8-7.2-8-11a8 8 0 0 1 16 0c0 3.8-3 7.5-8 11z"/><path d="M12 21V11"/></svg>
-            طبيعي
-          </button>
-          <button class="tool" data-preset="night" disabled>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
-            ليلي
-          </button>
-          <button class="tool" data-preset="desert" disabled>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="7" r="3"/><path d="M2 20c4-5 8-7 12-6 3 .8 5 3 8 6"/><path d="M2 20h20"/></svg>
-            صحراوي
-          </button>
-          <button class="tool" data-preset="moon" disabled>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 13.5A7.5 7.5 0 1 1 10.5 5a6 6 0 0 0 8.5 8.5z"/><path d="M18 3l.6 1.7L20.3 5.3l-1.7.6L18 7.6l-.6-1.7L15.7 5.3l1.7-.6z"/></svg>
-            قمر ونجوم
-          </button>
-        </div>
+        <div class="filters-scroll" id="presetTools" role="group" aria-label="مكتبة فلاتر الأفلام"></div>
+        <p class="note">فلاتر أفلام مشهورة — فوجي وكوداك وسينمائي وأبيض وأسود — والمعاينة على صورتك نفسها بعد رفعها. اضغط أي فلتر ثم عدّل قوته بالمنزلقات.</p>
       </section>
 
       <!-- 3 sliders -->
@@ -675,7 +787,7 @@
           </button>
           <div class="progress hidden" id="videoProgressWrap"><i id="videoProgress"></i></div>
           <p class="status" id="videoStatus"></p>
-          <p class="note">كل إطار يمر بتنقية ضوضاء وحدة وألوان على كرت الشاشة، والتصدير بأعلى معدل بت يدعمه متصفحك (حتى 40Mbps) وبصيغة MP4 إن دعمها وإلا WebM. التصدير يتم أثناء تشغيل الفيديو مرة وحدة، فلا تغلق الصفحة. تنبيه صادق: تيك توك يعيد ضغط أي فيديو عند الرفع، فالتصدير العالي يقلل الخسارة ولا يلغيها — وفعّل «رفع بجودة عالية» من إعدادات تيك توك. التكبير لـ4K لا يخترع تفاصيل غير موجودة أصلًا.</p>
+          <p class="note">نفس محركات وضوح والفلاتر وطلبك المكتوب تنطبق على الفيديو: كل إطار يمر بمحلل المشهد ومصحح الألوان والتدرّج السينمائي أو الفلتر المختار وتنقية ضوضاء وحدة وحماية إضاءات على كرت الشاشة عند التصدير (المعاينة تقريبية، والتصدير هو التدرّج الكامل)، والتصدير بأعلى معدل بت يدعمه متصفحك (حتى 40Mbps) وبصيغة MP4 إن دعمها وإلا WebM. التصدير يتم أثناء تشغيل الفيديو مرة وحدة، فلا تغلق الصفحة. تنبيه صادق: تيك توك يعيد ضغط أي فيديو عند الرفع، فالتصدير العالي يقلل الخسارة ولا يلغيها — وفعّل «رفع بجودة عالية» من إعدادات تيك توك. التكبير لـ4K لا يخترع تفاصيل غير موجودة أصلًا.</p>
         </div>
       </section>
     </div>
@@ -699,12 +811,22 @@
 
     <details>
       <summary>وش يسوي «التحسين الذكي» بالضبط؟<span class="plus" aria-hidden="true">+</span></summary>
-      <p class="answer">يحلّل صورتك أول: الإضاءة، الظلال، تشبّع الألوان، والميلان اللوني (مثل الازرقاق البارد أو الاصفرار الدافئ)، ثم يضبط الإضاءة والتباين والألوان والحرارة والحدة على حسب صورتك أنت، ويعرض لك قائمة باللي سوّاه. بعدها تقدر تعدّل أي قيمة بنفسك بالمنزلقات.</p>
+      <p class="answer">يفهم صورتك أول: نوع المشهد (غروب على رمل، ليلية، بورتريه، طبيعة خضراء…) من ألوانها الغالبة وتوزيع الإضاءة فيها (الهستوغرام)، وين الإضاءات العالية المهددة بالحرق ووين الظلال العميقة وملمسها. ثم يضبط الإضاءة والتباين والألوان والحرارة والحدة على حسب مشهدك أنت، ويعرض لك وش فهم ووش سوّى. بعدها تقدر تعدّل أي قيمة بنفسك بالمنزلقات.</p>
     </details>
 
     <details>
       <summary>وش الفرق بين خفيف ومتوسط وقوي وسينمائي؟ ووش المناسب لصورتي؟<span class="plus" aria-hidden="true">+</span></summary>
-      <p class="answer">أول ما ترفع صورتك يحلّلها وضوح: هل هي داكنة أو ليلية أو فاتحة، وتشبّع ألوانها وتباينها، ثم يعلّم الخيار الأنسب بشارة <b>«مناسب لصورتك»</b> ويشرح السبب تحت الخيارات. <b>الخفيف</b> لمسة بسيطة تحافظ على طبيعة الصورة، و<b>المتوسط</b> توازن واضح يناسب أغلب الصور، و<b>القوي</b> دفعة أكبر لإنقاذ الصور الداكنة أو الباهتة، و<b>السينمائي</b> تدرّج فيلمي: تباين أعمق وألوان أهدأ وظلال مائلة للأزرق المخضر مع إضاءات دافئة وتعتيم خفيف للأطراف. وكل خيار يتكيّف مع صورتك نفسها، فالقوي على صورة ليلية غير القوي على صورة نهارية. تقدر تختار أي واحد بنفسك، وزر «تحسين ذكي» يطبّق الخيار المحدد أو المناسب لصورتك.</p>
+      <p class="answer">أول ما ترفع صورتك يفهمها وضوح — نوع المشهد وإضاءتها وألوانها الغالبة — ويعلّم الخيار الأنسب بشارة <b>«مناسب لصورتك»</b> ويشرح السبب. <b>الخفيف</b> لمسة بسيطة تحافظ على طبيعة الصورة، و<b>المتوسط</b> توازن واضح يناسب أغلب الصور، و<b>القوي</b> دفعة أكبر بالتباين والألوان والحدة وفتح الظلال — بس ما يفتّح الصورة زيادة: رفع الإضاءة له حد محسوب على صورتك، والإضاءات العالية محمية من الحرق. و<b>السينمائي</b> على حسب المشهد: الغروب والصحراء ياخذون سينمائي دافئ يحافظ على لون الرمل وملمس الأرض بدون ما يقلب الظلال خضراء ويحمي إضاءة الغروب، والليلية تاخذ سينمائي بارد بظلال مزرقة هادية وتبقى ليلية، والبورتريه يحمي لون البشرة. تقدر تختار أي واحد بنفسك، وزر «تحسين ذكي» يطبّق المحدد أو المناسب لصورتك.</p>
+    </details>
+
+    <details>
+      <summary>وش الفلاتر الموجودة؟ فوجي وكوداك؟<span class="plus" aria-hidden="true">+</span></summary>
+      <p class="answer">مكتبة أفلام كاملة مرتبة: <b>فوجي فيلم</b> (كلاسيك كروم، فيلفيا، بروفيا، أستيا، إتيرنا)، <b>كوداك</b> (بورترا ٤٠٠، قولد ٢٠٠، إكتار)، <b>سينمائي</b> (سيني ستيل، تيل وبرتقالي، هوليوود، سبعينات)، <b>أبيض وأسود</b> (أكروس، تراي إكس، إلفورد، لايكا مونو، نوار)، وفلاتر <b>مشهورة</b> (لايكا، آيفون زاهي، كلارندون، فسكو A6، لارك) وفلاتر وضوح. بعد رفع صورتك تشوف معاينة كل فلتر على صورتك نفسها قبل ما تختاره، وكل فلتر له منحنى فيلم وتدرّج ظلال وإضاءات وحبيبات وحماية للإضاءات العالية — وتقدر تعدّل عليه بالمنزلقات بعد تطبيقه.</p>
+    </details>
+
+    <details>
+      <summary>وش «اكتب تعديلك»؟ ووش محركات وضوح الذكية؟<span class="plus" aria-hidden="true">+</span></summary>
+      <p class="answer">اكتب طلبك بالعربي أو الإنجليزي — مثل «خلها سينمائية دافئة»، «فتّح الظلال وحدة أكثر»، «ألوان فوجي»، «warm cinematic» — ووضوح يفهم قصدك وينفّذه ويعرض لك وش فهم بالضبط. وورا الكواليس خمسة محركات تشتغل مع بعض على جهازك: <b>محلل المشهد</b> يعرف نوع صورتك، <b>مصحح الألوان</b> يوازن الميلان والتشبّع، <b>معزز الحدة</b> يبرز التفاصيل، <b>منقّي الضوضاء</b> يخفف التشويش بدون مسح الملمس، و<b>موازن الإضاءة</b> يحمي الإضاءات العالية ويفتح الظلال بلطف. نفس المحركات والفلاتر وطلبك المكتوب تنطبق على الفيديو عند التصدير بجودة فائقة.</p>
     </details>
 
     <details>
@@ -752,6 +874,7 @@
     <div class="wudooh-foot"><a href="#top" style="padding:0;color:inherit">وضوح | <span dir="ltr">Wudooh</span></a> — من <span class="br" dir="ltr">BR Alanzi</span></div>
     تحسين ذكي داخل المتصفح — بدون رفع ملفاتك لأي خادم<br>
     <a href="https://www.tiktok.com/@baader.alanazi" target="_blank" rel="noopener">تيك توك @baader.alanazi</a>
+    <div class="maker-credit">صنع بواسطة<span>بدر العنزي</span></div>
   </footer>
 </div>
 
@@ -793,19 +916,79 @@
   var editLevel = null;         // light | medium | strong | cinematic
   var recommendedLevel = null;  // from smart analysis of the loaded photo
   var recommendationReason = "";
-  var cineAmount = 0;           // 1 = cinematic split-tone/vignette pixel grade
+  var activeGrade = null;       // film grade (split-tone/curve/fade/grain) for pixel pass
+  var protectAmount = 0;        // highlight rolloff strength 0..1
+  var denoiseAmount = 0;        // photo noise reduction blend 0..0.4
+  var lastAnalysis = null;      // histogram + colour analysis of current photo
+  var sceneInfo = null;         // classified scene (night/desert/sunset/portrait/…)
   var LEVEL_LABELS = { light:"خفيف", medium:"متوسط", strong:"قوي", cinematic:"سينمائي" };
 
   var DEFAULTS = { brightness:100, contrast:100, saturation:100, sharpness:0, warmth:0, shadows:0, straighten:0 };
   var S = Object.assign({}, DEFAULTS);
 
-  var PRESETS = {
-    cinematic:{ brightness:102, contrast:118, saturation:88,  sharpness:30, warmth:-8,  shadows:-12, label:"سينمائي" },
-    natural:  { brightness:104, contrast:106, saturation:112, sharpness:22, warmth:2,   shadows:10,  label:"طبيعي" },
-    night:    { brightness:112, contrast:112, saturation:108, sharpness:35, warmth:-14, shadows:34,  label:"ليلي" },
-    desert:   { brightness:105, contrast:110, saturation:122, sharpness:26, warmth:20,  shadows:6,   label:"صحراوي" },
-    moon:     { brightness:108, contrast:122, saturation:104, sharpness:42, warmth:-20, shadows:22,  label:"قمر ونجوم" }
-  };
+  /* Film filter library. grade: curve(S-curve) fade(lifted blacks) sh/hi(split-tone tints)
+     vig(vignette) grain bw(grayscale mix) green/blue/warm(selective colour) skin(skin protection)
+     warmGuard(keep teal off warm sand/skin) protect(highlight rolloff) */
+  var PRESETS = [
+    /* ---- Fujifilm ---- */
+    {id:"classic-chrome", cat:"فوجي فيلم", catEn:"Fujifilm", name:"كلاسيك كروم", en:"Classic Chrome", grad:"linear-gradient(135deg,#3d4a4a,#8a7a5c 55%,#c8b490)",
+     b:100,c:110,s:82,sharp:30,warm:4,sh:4, grade:{curve:.55,fade:.045,sh:[-5,4,6],hi:[7,3,-5],vig:.18,grain:4,green:-8,blue:-6,skin:.7,warmGuard:.8,protect:.7}},
+    {id:"velvia", cat:"فوجي فيلم", catEn:"Fujifilm", name:"فيلفيا", en:"Velvia", grad:"linear-gradient(135deg,#123a6e,#1d7a4a 55%,#e0a83c)",
+     b:101,c:116,s:138,sharp:36,warm:2,sh:0, grade:{curve:.6,fade:0,sh:[-4,2,8],hi:[6,2,-4],vig:.14,grain:2,green:16,blue:14,warm:8,skin:.55,warmGuard:.6,protect:.75}},
+    {id:"provia", cat:"فوجي فيلم", catEn:"Fujifilm", name:"بروفيا", en:"Provia", grad:"linear-gradient(135deg,#5a7a9e,#a8b8a0 55%,#e8dcc0)",
+     b:102,c:107,s:112,sharp:30,warm:0,sh:6, grade:{curve:.35,fade:.015,sh:[-2,2,5],hi:[4,2,-3],vig:.08,grain:2,green:6,blue:6,skin:.7,warmGuard:.8,protect:.7}},
+    {id:"astia", cat:"فوجي فيلم", catEn:"Fujifilm", name:"أستيا", en:"Astia", grad:"linear-gradient(135deg,#c9a68e,#e8cdb4 55%,#f4e8d8)",
+     b:103,c:100,s:96,sharp:22,warm:8,sh:12, grade:{curve:.22,fade:.05,sh:[4,1,-2],hi:[8,4,-4],vig:.1,grain:3,skin:.9,warmGuard:.9,protect:.8}},
+    {id:"eterna", cat:"فوجي فيلم", catEn:"Fujifilm", name:"إتيرنا", en:"Eterna", grad:"linear-gradient(135deg,#2c3a3e,#5c6a62 55%,#a89a7e)",
+     b:100,c:104,s:80,sharp:26,warm:-2,sh:8, grade:{curve:.42,fade:.06,sh:[-6,5,7],hi:[5,2,-4],vig:.2,grain:5,green:-6,skin:.75,warmGuard:.85,protect:.8}},
+    /* ---- Kodak ---- */
+    {id:"portra", cat:"كوداك", catEn:"Kodak", name:"بورترا ٤٠٠", en:"Portra 400", grad:"linear-gradient(135deg,#b98a6a,#e3c3a3 55%,#f2e4cc)",
+     b:102,c:102,s:98,sharp:24,warm:10,sh:12, grade:{curve:.3,fade:.055,sh:[5,2,-3],hi:[10,5,-6],vig:.1,grain:6,green:-5,skin:.95,warmGuard:.95,protect:.85}},
+    {id:"gold", cat:"كوداك", catEn:"Kodak", name:"قولد ٢٠٠", en:"Gold 200", grad:"linear-gradient(135deg,#8a5a2c,#d99a44 55%,#f0cd8a)",
+     b:103,c:106,s:118,sharp:26,warm:18,sh:8, grade:{curve:.38,fade:.04,sh:[6,2,-4],hi:[12,6,-8],vig:.12,grain:7,warm:10,skin:.8,warmGuard:.95,protect:.75}},
+    {id:"ektar", cat:"كوداك", catEn:"Kodak", name:"إكتار ١٠٠", en:"Ektar 100", grad:"linear-gradient(135deg,#1c4a7a,#2c8a6a 50%,#d96a3c)",
+     b:101,c:114,s:132,sharp:38,warm:4,sh:2, grade:{curve:.55,fade:.01,sh:[-3,2,6],hi:[6,2,-4],vig:.12,grain:2,green:12,blue:12,warm:8,skin:.5,warmGuard:.6,protect:.75}},
+    /* ---- cinematic ---- */
+    {id:"cinestill", cat:"سينمائي وأفلام", catEn:"Cinema", name:"سيني ستيل", en:"CineStill 800T", grad:"linear-gradient(135deg,#14243e,#3c5a6e 50%,#e08a4c)",
+     b:101,c:110,s:102,sharp:30,warm:-10,sh:10, grade:{curve:.5,fade:.05,sh:[-8,6,14],hi:[12,5,-8],vig:.24,grain:8,blue:8,skin:.65,warmGuard:.75,protect:.8}},
+    {id:"teal-orange", cat:"سينمائي وأفلام", catEn:"Cinema", name:"تيل وبرتقالي", en:"Teal & Orange", grad:"linear-gradient(135deg,#0e3a42,#1d6a72 48%,#e07a34)",
+     b:101,c:112,s:108,sharp:32,warm:4,sh:4, grade:{curve:.6,fade:.02,sh:[-10,8,13],hi:[14,6,-10],vig:.2,grain:3,warm:12,blue:8,skin:.7,warmGuard:.45,protect:.8}},
+    {id:"hollywood", cat:"سينمائي وأفلام", catEn:"Cinema", name:"هوليوود", en:"Hollywood", grad:"linear-gradient(135deg,#1c2c44,#6a5a44 55%,#d9b878)",
+     b:100,c:112,s:94,sharp:34,warm:2,sh:2, grade:{curve:.65,fade:.025,sh:[-6,4,9],hi:[11,5,-7],vig:.26,grain:3,skin:.75,warmGuard:.8,protect:.85}},
+    {id:"vintage70", cat:"سينمائي وأفلام", catEn:"Cinema", name:"سبعينات", en:"Vintage 70s", grad:"linear-gradient(135deg,#7a5a3c,#c09a62 55%,#e8d3a8)",
+     b:102,c:98,s:88,sharp:18,warm:16,sh:14, grade:{curve:.28,fade:.11,sh:[7,3,-4],hi:[10,5,-7],vig:.3,grain:10,green:-8,blue:-8,skin:.8,warmGuard:.9,protect:.8}},
+    /* ---- black & white ---- */
+    {id:"acros", cat:"أبيض وأسود", catEn:"B&W Film", name:"أكروس", en:"Acros", grad:"linear-gradient(135deg,#141414,#5c5c5c 55%,#d8d8d8)",
+     b:101,c:112,s:100,sharp:36,warm:0,sh:6, grade:{curve:.55,fade:.02,vig:.16,grain:6,bw:1,protect:.8}},
+    {id:"trix", cat:"أبيض وأسود", catEn:"B&W Film", name:"تراي إكس", en:"Tri-X 400", grad:"linear-gradient(135deg,#0c0c0c,#4a4a4a 55%,#c8c8c8)",
+     b:100,c:120,s:100,sharp:34,warm:0,sh:2, grade:{curve:.7,fade:.03,vig:.22,grain:12,bw:1,protect:.75}},
+    {id:"ilford", cat:"أبيض وأسود", catEn:"B&W Film", name:"إلفورد", en:"Ilford HP5", grad:"linear-gradient(135deg,#1c1c20,#6a6a72 55%,#e2e2e6)",
+     b:102,c:106,s:100,sharp:30,warm:0,sh:10, grade:{curve:.45,fade:.05,vig:.14,grain:9,bw:1,protect:.85}},
+    {id:"leica-mono", cat:"أبيض وأسود", catEn:"B&W Film", name:"لايكا مونو", en:"Leica Monochrom", grad:"linear-gradient(135deg,#080808,#3c3c3c 50%,#f0f0f0)",
+     b:100,c:124,s:100,sharp:44,warm:0,sh:0, grade:{curve:.8,fade:0,vig:.24,grain:3,bw:1,protect:.85}},
+    {id:"noir", cat:"أبيض وأسود", catEn:"B&W Film", name:"نوار", en:"Noir", grad:"linear-gradient(135deg,#050507,#2c2c34 55%,#9a9aa4)",
+     b:97,c:130,s:100,sharp:38,warm:0,sh:-14, grade:{curve:.9,fade:0,vig:.42,grain:6,bw:1,protect:.8}},
+    /* ---- famous ---- */
+    {id:"leica-look", cat:"مشهورة", catEn:"Famous", name:"لايكا", en:"Leica Look", grad:"linear-gradient(135deg,#26303c,#7a6a52 55%,#d9c49a)",
+     b:100,c:116,s:104,sharp:42,warm:4,sh:0, grade:{curve:.62,fade:.015,sh:[-4,3,6],hi:[8,4,-5],vig:.2,grain:2,skin:.7,warmGuard:.8,protect:.85}},
+    {id:"iphone-vivid", cat:"مشهورة", catEn:"Famous", name:"آيفون زاهي", en:"iPhone Vivid", grad:"linear-gradient(135deg,#2c6ad9,#34b87a 52%,#f0b84c)",
+     b:104,c:110,s:128,sharp:40,warm:2,sh:12, grade:{curve:.4,fade:0,sh:[-2,2,5],hi:[5,2,-3],vig:.05,grain:0,green:8,blue:8,skin:.65,warmGuard:.7,protect:.8}},
+    {id:"clarendon", cat:"مشهورة", catEn:"Famous", name:"كلارندون", en:"Clarendon", grad:"linear-gradient(135deg,#1d5a7a,#4a9ab8 52%,#e8c88a)",
+     b:102,c:118,s:122,sharp:34,warm:-6,sh:6, grade:{curve:.55,fade:.02,sh:[-7,5,11],hi:[7,3,-5],vig:.16,grain:2,blue:10,skin:.6,warmGuard:.65,protect:.75}},
+    {id:"vsco-a6", cat:"مشهورة", catEn:"Famous", name:"فسكو A6", en:"VSCO A6", grad:"linear-gradient(135deg,#5c6a66,#a8a894 55%,#e6ddc8)",
+     b:102,c:100,s:86,sharp:24,warm:6,sh:14, grade:{curve:.3,fade:.1,sh:[3,3,2],hi:[7,4,-4],vig:.18,grain:6,green:-6,skin:.8,warmGuard:.9,protect:.85}},
+    {id:"lark", cat:"مشهورة", catEn:"Famous", name:"لارك", en:"Lark", grad:"linear-gradient(135deg,#7ab8d9,#b8d9a8 55%,#f2e8c8)",
+     b:106,c:102,s:110,sharp:28,warm:-4,sh:16, grade:{curve:.28,fade:.04,sh:[-3,3,7],hi:[4,2,-3],vig:.06,grain:1,green:10,blue:6,skin:.75,warmGuard:.8,protect:.85}},
+    /* ---- Wudooh ---- */
+    {id:"natural", cat:"وضوح", catEn:"Wudooh", name:"طبيعي", en:"Natural", grad:"linear-gradient(135deg,#4a7a5c,#9ab87a 55%,#e8dfbc)",
+     b:103,c:106,s:112,sharp:26,warm:2,sh:10, grade:{curve:.3,fade:.01,sh:[-2,2,4],hi:[5,2,-3],vig:.06,grain:0,skin:.8,warmGuard:.9,protect:.8}},
+    {id:"night", cat:"وضوح", catEn:"Wudooh", name:"ليلي", en:"Night", grad:"linear-gradient(135deg,#0c142e,#2c3a62 55%,#8a94c2)",
+     b:106,c:112,s:106,sharp:38,warm:-12,sh:26, grade:{curve:.5,fade:.03,sh:[-7,5,13],hi:[7,3,-5],vig:.24,grain:4,blue:8,skin:.6,warmGuard:.7,protect:.85}},
+    {id:"desert", cat:"وضوح", catEn:"Wudooh", name:"صحراوي", en:"Desert", grad:"linear-gradient(135deg,#8a5a30,#d19a52 55%,#f0d49a)",
+     b:102,c:108,s:118,sharp:34,warm:16,sh:8, grade:{curve:.42,fade:.01,sh:[5,2,-3],hi:[12,6,-8],vig:.14,grain:2,warm:12,blue:-6,skin:.7,warmGuard:.95,protect:.85}},
+    {id:"moon", cat:"وضوح", catEn:"Wudooh", name:"قمر ونجوم", en:"Moon & Stars", grad:"linear-gradient(135deg,#101a3a,#3a4a7e 55%,#d9c99a)",
+     b:104,c:118,s:102,sharp:44,warm:-16,sh:18, grade:{curve:.6,fade:.02,sh:[-8,5,14],hi:[8,4,-6],vig:.3,grain:3,blue:8,skin:.6,warmGuard:.7,protect:.9}}
+  ];
 
   var SLIDERS = [
     {key:"brightness", label:"الإضاءة", min:50,  max:150, unit:"%",
@@ -858,20 +1041,21 @@
   function clamp(v,a,b){ return Math.min(b, Math.max(a,v)); }
   function hasMedia(){ return mode==="photo" ? !!img : !!videoURL; }
 
-  function filterString(){
-    var sepia = S.warmth > 0 ? (S.warmth/50*0.35) : 0;
-    var hue = S.warmth < 0 ? (S.warmth/50*10) : (S.warmth/50*-6);
-    return "brightness("+(S.brightness/100)+") contrast("+(S.contrast/100)+
-           ") saturate("+(S.saturation/100)+") sepia("+sepia.toFixed(3)+
+  function filterString(st){
+    st = st || S;
+    var sepia = st.warmth > 0 ? (st.warmth/50*0.35) : 0;
+    var hue = st.warmth < 0 ? (st.warmth/50*10) : (st.warmth/50*-6);
+    return "brightness("+(st.brightness/100)+") contrast("+(st.contrast/100)+
+           ") saturate("+(st.saturation/100)+") sepia("+sepia.toFixed(3)+
            ") hue-rotate("+hue.toFixed(1)+"deg)";
   }
 
   function setControlsEnabled(on){
     ["smartBtn","compareBtn","resetBtn","changeBtn","sharpenBtn","smartCropBtn","thirdsBtn","rotateBtn",
-     "dlJpg","dlPng","dlVideo","barSmart","barCompare","barDownload","straighten"].forEach(function(id){
+     "dlJpg","dlPng","dlVideo","barSmart","barCompare","barDownload","straighten","editReqInput","editReqBtn"].forEach(function(id){
       $(id).disabled = !on;
     });
-    document.querySelectorAll("#presetTools .tool, .crop-btn, .scale-btn, .vq-btn, .level-btn").forEach(function(b){ b.disabled = !on; });
+    document.querySelectorAll("#presetTools .filter-btn, .crop-btn, .scale-btn, .vq-btn, .level-btn, .editreq-chip").forEach(function(b){ b.disabled = !on; });
     SLIDERS.forEach(function(cfg){ $("sl-"+cfg.key).disabled = !on; });
   }
 
@@ -915,37 +1099,126 @@
     ctx.drawImage(img, r.x, r.y, r.w, r.h, -dw/2, -dh/2, dw, dh);
     ctx.restore();
     ctx.filter = "none";
+    if(enhanced && denoiseAmount>0) applyDenoise(ctx, canvas);
     if(enhanced) pixelPass(ctx, canvas.width, canvas.height);
   }
+  /* gentle noise reduction: blend a lightly blurred copy under the detail */
+  function applyDenoise(ctx, canvas){
+    try{
+      var tmp=document.createElement("canvas");
+      tmp.width=canvas.width; tmp.height=canvas.height;
+      tmp.getContext("2d").drawImage(canvas,0,0);
+      ctx.save();
+      ctx.globalAlpha=clamp(denoiseAmount,0,0.4);
+      ctx.filter="blur(1.4px)";
+      ctx.drawImage(tmp,0,0);
+      ctx.restore();
+      ctx.filter="none"; ctx.globalAlpha=1;
+    }catch(e){}
+  }
 
-  function pixelPass(ctx, w, h){
-    var warmth = S.warmth, shadows = S.shadows, sharp = S.sharpness, cine = cineAmount;
-    if(!warmth && !shadows && !sharp && !cine) return;
+  /* Film-grade pixel pass. opts overrides current settings (used for filter thumbnails). */
+  function pixelPass(ctx, w, h, opts){
+    opts = opts || {};
+    var warmth = opts.warmth!==undefined ? opts.warmth : S.warmth;
+    var shadows = opts.shadows!==undefined ? opts.shadows : S.shadows;
+    var sharp = opts.sharpness!==undefined ? opts.sharpness : S.sharpness;
+    var g = opts.grade!==undefined ? opts.grade : activeGrade;
+    var protect = opts.protect!==undefined ? opts.protect : protectAmount;
+    if(g && g.protect!==undefined) protect = Math.max(protect, g.protect);
+    if(!warmth && !shadows && !sharp && !g && !protect) return;
     var imageData;
     try{ imageData = ctx.getImageData(0,0,w,h); }catch(e){ return; }
     var d = imageData.data;
-    if(warmth || shadows || cine){
-      var wr = warmth*0.55, wb = warmth*0.55;
+    if(warmth || shadows || g || protect){
+      var curve = g ? (g.curve||0) : 0;
+      var fade = g ? (g.fade||0) : 0;
+      var vig = g ? (g.vig||0) : 0;
+      var grain = g ? (g.grain||0) : 0;
+      var bw = g ? (g.bw||0) : 0;
+      var shT = g && g.sh ? g.sh : null;
+      var hiT = g && g.hi ? g.hi : null;
+      var greenSel = g ? (g.green||0) : 0;
+      var blueSel = g ? (g.blue||0) : 0;
+      var warmSel = g ? (g.warm||0) : 0;
+      var skinProt = g ? (g.skin||0) : 0;
+      var warmGuard = g ? (g.warmGuard||0) : 0;
+      var px=0, py=0;
       for(var i=0;i<d.length;i+=4){
         var R=d[i], G=d[i+1], B=d[i+2];
         var lum = (0.299*R+0.587*G+0.114*B)/255;
+        /* skin detection: protect faces from heavy colour shifts */
+        var isSkin = skinProt>0 && R>90 && R<245 && G>38 && B>18 && R>G && G>B &&
+                     (R-G)>14 && (R-G)<95 && (G-B)>6 && (G-B)<80;
+        var skinF = isSkin ? (1-skinProt*0.65) : 1;
+        /* warm-pixel guard: teal shadows must never wash warm sand/ground/skin */
+        var warmDom = clamp((R-B-18)/90, 0, 1);
+        var tintF = skinF * (1 - warmGuard*warmDom*0.92);
         if(shadows){
-          var lift = shadows * Math.pow(1-lum,2) * 0.9;
+          var lift = shadows * Math.pow(1-lum,2) * 0.85;
           R+=lift; G+=lift; B+=lift;
         }
-        if(warmth){ R+=wr; B-=wb; G+=warmth*0.12; }
-        if(cine){
-          // filmic fade + teal shadows / warm highlights + soft vignette
-          R=R*0.93+13; G=G*0.93+13; B=B*0.93+15;
-          var shW=Math.pow(1-lum,2), hiW=lum*lum;
-          R+=hiW*11 - shW*7; G+=hiW*4 + shW*8; B+=shW*14 - hiW*9;
-          var px=(i/4)%w, py=((i/4)/w)|0;
-          var dx=(px/w-0.5)*2, dy=(py/h-0.5)*2;
-          var dist=Math.sqrt(dx*dx+dy*dy);
-          var vig=1 - 0.30*cine*Math.max(0,dist-0.55);
-          R*=vig; G*=vig; B*=vig;
+        if(warmth){
+          var wf = warmth*skinF*(warmth<0 ? (1-warmGuard*warmDom*0.8) : 1);
+          R+=wf*0.5; B-=wf*0.5; G+=wf*0.1;
+        }
+        if(g){
+          if(greenSel){
+            var gd = clamp((G-(R+B)/2)/110,0,1);
+            G+=greenSel*gd; R-=greenSel*0.25*gd;
+          }
+          if(blueSel){
+            var bd = clamp((B-(R+G)/2)/110,0,1);
+            B+=blueSel*bd; R-=blueSel*0.3*bd; G-=blueSel*0.12*bd;
+          }
+          if(warmSel){
+            var wd = clamp((R-(G+B)/2)/110,0,1);
+            R+=warmSel*wd*skinF; B-=warmSel*0.45*wd*skinF;
+          }
+          if(bw){
+            var gray = 0.299*R+0.587*G+0.114*B;
+            R+=(gray-R)*bw; G+=(gray-G)*bw; B+=(gray-B)*bw;
+          }
+          if(curve){
+            var cf = curve*skinF;
+            var xr=R/255, xg=G/255, xb=B/255;
+            R=(xr + cf*xr*(1-xr)*(xr-0.5))*255;
+            G=(xg + cf*xg*(1-xg)*(xg-0.5))*255;
+            B=(xb + cf*xb*(1-xb)*(xb-0.5))*255;
+          }
+          if(fade){
+            var ff = fade*(1-warmGuard*warmDom*0.55);
+            R=R*(1-ff)+ff*235; G=G*(1-ff)+ff*235; B=B*(1-ff)+ff*238;
+          }
+          if(shT || hiT){
+            var shW=Math.pow(1-lum,2), hiW=lum*lum;
+            if(shT){ R+=shT[0]*shW*tintF; G+=shT[1]*shW*tintF; B+=shT[2]*shW*tintF; }
+            if(hiT){ R+=hiT[0]*hiW*skinF; G+=hiT[1]*hiW*skinF; B+=hiT[2]*hiW*skinF; }
+          }
+          if(vig){
+            var dx=(px/w-0.5)*2, dy=(py/h-0.5)*2;
+            var dist=Math.sqrt(dx*dx+dy*dy);
+            var vf=1 - vig*0.42*Math.max(0,dist-0.62);
+            R*=vf; G*=vf; B*=vf;
+          }
+          if(grain){
+            var hsh=((px*374761393 + py*668265263) ^ ((px+py)*2246822519))|0;
+            var nz=(((hsh>>13)&1023)/1023-0.5)*grain*(0.35+0.65*(1-lum));
+            R+=nz; G+=nz; B+=nz;
+          }
+        }
+        if(protect){
+          /* soft highlight shoulder: compress near-whites, keep hue, never clip harder */
+          var lum2=(0.299*R+0.587*G+0.114*B)/255;
+          if(lum2>0.76){
+            var over=lum2-0.76;
+            var target=lum2 - protect*0.55*over*over*2.2;
+            var scaleF=target/Math.max(lum2,0.001);
+            R*=scaleF; G*=scaleF; B*=scaleF;
+          }
         }
         d[i]=clamp(R,0,255); d[i+1]=clamp(G,0,255); d[i+2]=clamp(B,0,255);
+        px++; if(px>=w){ px=0; py++; }
       }
     }
     if(sharp > 0){
@@ -972,8 +1245,8 @@
     renderQueued = true;
     requestAnimationFrame(function(){
       renderQueued = false;
-      renderPhoto($("afterCanvas"), 1100, true);
-      if(compareOn) renderPhoto($("beforeCanvas"), 1100, false);
+      renderPhoto($("afterCanvas"), 960, true);
+      if(compareOn) renderPhoto($("beforeCanvas"), 960, false);
     });
   }
 
@@ -1015,16 +1288,39 @@
     var ctx = c.getContext("2d");
     ctx.drawImage(source, 0, 0, c.width, c.height);
     var d = ctx.getImageData(0,0,c.width,c.height).data;
+    var W=c.width, H=c.height;
     var n = d.length/4, sumL=0, sumR=0, sumG=0, sumB=0, sumSat=0, dark=0, bright=0;
+    var clipHi=0, clipLo=0, blueDom=0, greenDom=0, warmDom=0, skin=0, orange=0;
+    var topBlue=0, topOrange=0, topN=0, botWarm=0, botWarmish=0, botDark=0, botN=0, brightSpots=0;
+    var topL=0, botL=0, detailSum=0, detailN=0, prevL=null;
     var hist = new Array(256).fill(0);
-    for(var i=0;i<d.length;i+=4){
+    for(var i=0,px=0;i<d.length;i+=4,px++){
       var R=d[i],G=d[i+1],B=d[i+2];
+      var x=px%W, y=(px/W)|0;
       var L=0.299*R+0.587*G+0.114*B;
       sumL+=L; sumR+=R; sumG+=G; sumB+=B;
       var mx=Math.max(R,G,B), mn=Math.min(R,G,B);
-      sumSat += mx===0?0:(mx-mn)/mx;
+      var sat = mx===0?0:(mx-mn)/mx;
+      sumSat += sat;
       if(L<45) dark++; if(L>215) bright++;
-      hist[Math.round(L)]++;
+      if(L>248) clipHi++; if(L<8) clipLo++;
+      if(L>225) brightSpots++;
+      var isBlue = B>R+16 && B>=G-4;
+      var isGreen = G>R+12 && G>B+8;
+      var isWarm = R>B+34 && R>G+10;
+      var isOrange = R>140 && G>55 && G<185 && B<R-55 && R>G+25;
+      var isSkin = R>90 && R<245 && G>38 && B>18 && R>G && G>B &&
+                   (R-G)>14 && (R-G)<95 && (G-B)>6 && (G-B)<80 && sat>0.12 && sat<0.62;
+      if(isBlue) blueDom++;
+      if(isGreen) greenDom++;
+      if(isWarm) warmDom++;
+      if(isOrange) orange++;
+      if(isSkin) skin++;
+      if(y < H/3){ topN++; topL+=L; if(isBlue) topBlue++; if(isOrange) topOrange++; }
+      if(y >= H*2/3){ botN++; botL+=L; if(isWarm||isOrange) botWarm++; if(R>B+10 && R>=G) botWarmish++; if(L<60) botDark++; }
+      if(x>0 && prevL!==null){ detailSum+=Math.abs(L-prevL); detailN++; }
+      prevL=L;
+      hist[Math.round(clamp(L,0,255))]++;
     }
     function pct(p){
       var need=n*p, acc=0;
@@ -1032,13 +1328,21 @@
       return 255;
     }
     return {
-      mean: sumL/n/255, p5: pct(.05)/255, p95: pct(.95)/255,
+      mean: sumL/n/255, p1: pct(.01)/255, p5: pct(.05)/255, p50: pct(.5)/255,
+      p95: pct(.95)/255, p99: pct(.99)/255,
       avgR: sumR/n, avgG: sumG/n, avgB: sumB/n,
-      sat: sumSat/n, darkFrac: dark/n, brightFrac: bright/n
+      sat: sumSat/n, darkFrac: dark/n, brightFrac: bright/n,
+      clipHiFrac: clipHi/n, clipLoFrac: clipLo/n,
+      blueFrac: blueDom/n, greenFrac: greenDom/n, warmFrac: warmDom/n,
+      skinFrac: skin/n, orangeFrac: orange/n, brightSpotFrac: brightSpots/n,
+      topBlueFrac: topN?topBlue/topN:0, topOrangeFrac: topN?topOrange/topN:0,
+      botWarmFrac: botN?botWarm/botN:0, botWarmishFrac: botN?botWarmish/botN:0, botDarkFrac: botN?botDark/botN:0,
+      topMean: topN?topL/topN/255:0, botMean: botN?botL/botN/255:0,
+      detail: detailN?detailSum/detailN:0
     };
   }
 
-  /* classify the photo so the edit strength suits it */
+  /* basic light/colour facts */
   function classify(a){
     var spread = a.p95 - a.p5;
     return {
@@ -1048,26 +1352,135 @@
       bright: a.mean > 0.62,
       lowSat: a.sat < 0.20,
       highSat: a.sat > 0.42,
-      flat: spread < 0.50
+      flat: spread < 0.50,
+      hiRisk: a.brightFrac > 0.16 || a.clipHiFrac > 0.03 || a.p99 > 0.97
     };
   }
-  function recommendLevel(a){
+
+  /* scene understanding: what is this photo, so the grade can respect it */
+  function classifyScene(a){
     var c = classify(a);
-    if(a.mean >= 0.30 && a.mean <= 0.45 && c.spread > 0.62 && a.sat >= 0.16 && a.sat <= 0.46){
+    var sunsetSky = (a.topBlueFrac > 0.28 && (a.orangeFrac > 0.004 || a.topOrangeFrac > 0.01)) ||
+                    a.orangeFrac > 0.10 ||
+                    (a.topBlueFrac > 0.35 && a.botDarkFrac > 0.40 &&
+                     a.topMean - a.botMean > 0.25 && a.orangeFrac > 0.002);
+    var warmGround = a.botWarmFrac > 0.30 || a.botWarmishFrac > 0.45 ||
+                     (a.warmFrac > 0.30 && a.greenFrac < 0.10);
+    var key, label;
+    if(sunsetSky && (warmGround || a.botDarkFrac > 0.35)){
+      key="sunset"; label="غروب / شروق على أرض دافئة";
+    } else if(a.skinFrac > 0.16 && a.warmFrac < 0.55){
+      key="portrait"; label="بورتريه / أشخاص";
+    } else if(a.mean < 0.30 || a.darkFrac > 0.45){
+      key="night"; label = a.brightSpotFrac > 0.008 ? "ليلية بإضاءات أو قمر" : "ليلية";
+    } else if(warmGround && a.greenFrac < 0.12){
+      key="desert"; label="صحراء / أرض رملية";
+    } else if(sunsetSky){
+      key="sunset"; label="سماء غروب";
+    } else if(a.greenFrac > 0.26){
+      key="greenery"; label="طبيعة خضراء";
+    } else if(a.topBlueFrac > 0.42){
+      key="sky"; label="سماء واسعة";
+    } else if(a.mean > 0.66 && a.brightFrac > 0.32){
+      key="bright"; label="فاتحة جدًا / نهار ساطع";
+    } else if(a.avgR - a.avgB > 34 && a.topBlueFrac < 0.12){
+      key="indoor"; label="إضاءة دافئة (داخلية غالبًا)";
+    } else {
+      key="day"; label="نهارية";
+    }
+    var colors=[];
+    if(a.topBlueFrac>0.25 || a.blueFrac>0.22) colors.push("زرقة سماء");
+    if(a.orangeFrac>0.02) colors.push("برتقالي غروب");
+    if(a.warmFrac>0.22) colors.push("درجات رملية دافئة");
+    if(a.greenFrac>0.16) colors.push("خضرة");
+    if(a.skinFrac>0.10) colors.push("درجات بشرة");
+    if(a.darkFrac>0.4) colors.push("ظلال عميقة");
+    if(!colors.length) colors.push("ألوان متوازنة");
+    var light = c.veryDark ? "إضاءة منخفضة" : c.dark ? "إضاءة هادية/داكنة" :
+                c.bright ? "إضاءة عالية" : "إضاءة متوازنة";
+    return { key:key, label:label, colors:colors, light:light,
+             warmScene: key==="sunset"||key==="desert"||key==="indoor"||a.warmFrac>0.34 };
+  }
+
+  function recommendLevel(a, scene){
+    var c = classify(a);
+    scene = scene || classifyScene(a);
+    if(scene.key==="sunset" || scene.key==="desert"){
+      if(c.spread > 0.55) return { level:"cinematic",
+        reason:"مشهدك "+scene.label+" بتباين حلو — السينمائي الدافئ بيحافظ على لون الرمل وملمس الأرض ويحمي إضاءة الغروب، بدون ما يقلب الظلال خضراء." };
+      return { level:"medium",
+        reason:"مشهدك "+scene.label+" — المتوسط بيبرز دفء الرمل والسماء بدون ما يفتّح الصورة زيادة أو يحرق الغروب." };
+    }
+    if(scene.key==="night" && c.spread > 0.58 && a.sat >= 0.13){
       return { level:"cinematic",
-        reason:"صورتك داكنة بتباين حلو — أجواء ليلية تناسبها لمسة سينمائية تعطيها طابع فيلم بدون ما تخرب تفاصيلها." };
+        reason:"صورتك ليلية بتباين حلو — السينمائي البارد بيناسبها: ظلال مزرقة هادية وإضاءات محفوظة، وتبقى ليلية ما تنقلب نهار." };
+    }
+    if(scene.key==="portrait"){
+      if(c.veryDark) return { level:"medium",
+        reason:"فيها درجات بشرة وإضاءتها منخفضة — المتوسط بيرفعها بلطف ويحمي لون البشرة، والقوي ممكن يبالغ عليها." };
+      return { level:"light",
+        reason:"فيها درجات بشرة واضحة — الخفيف بيحسّنها ويحافظ على لون البشرة طبيعي بدون مبالغة." };
     }
     if(c.veryDark || (c.flat && c.lowSat) || (c.dark && c.lowSat)){
       return { level:"strong",
-        reason:"صورتك تحتاج دفعة واضحة — إضاءتها منخفضة أو ألوانها باهتة — فالتعديل القوي بينقذها ويبرز تفاصيلها." };
+        reason:"صورتك تحتاج دفعة واضحة — إضاءتها منخفضة أو ألوانها باهتة — فالقوي بينقذها بالتباين والحدة والألوان، بدون ما يفتّحها زيادة أو يحرق إضاءاتها." };
     }
-    if(c.bright || c.highSat){
+    if(c.bright || c.highSat || scene.key==="bright"){
       return { level:"light",
-        reason:"إضاءة صورتك وألوانها زينة أصلًا — التعديل الخفيف بيحافظ على طبيعتها بدون مبالغة أو حرق للإضاءات." };
+        reason:"إضاءة صورتك وألوانها زينة أصلًا — الخفيف بيحافظ على طبيعتها ويحمي الإضاءات العالية من الحرق." };
     }
     return { level:"medium",
-      reason:"صورتك متوازنة وتحتاج تحسين واضح بدون مبالغة — التعديل المتوسط هو الأنسب لها." };
+      reason:"صورتك "+scene.label+" ومتوازنة — المتوسط بيعطيها تحسين واضح بدون مبالغة." };
   }
+
+  function sceneChips(a, scene){
+    var c = classify(a);
+    var chips = ["المشهد: "+scene.label, scene.light,
+                 "الألوان الغالبة: "+scene.colors.join("، ")];
+    chips.push(c.hiRisk ? "إضاءات عالية تحتاج حماية" : "الإضاءات العالية سليمة");
+    chips.push(a.darkFrac>0.35 ? "ظلال عميقة — بنحافظ على ملمسها" : "الظلال فيها تفاصيل");
+    chips.push(c.flat ? "تباين منخفض" : "تباين جيد");
+    return chips;
+  }
+  function showAnalysis(title, lines, a, scene){
+    $("analysisTitle").textContent = title;
+    var chipBox = $("sceneChips");
+    chipBox.innerHTML = "";
+    if(a && scene){
+      sceneChips(a, scene).forEach(function(t){
+        var s=document.createElement("span"); s.className="chip"; s.textContent=t; chipBox.appendChild(s);
+      });
+      chipBox.classList.remove("hidden");
+    } else chipBox.classList.add("hidden");
+    var list = $("analysisList");
+    list.innerHTML = "";
+    lines.forEach(function(t){
+      var li=document.createElement("li"); li.textContent=t; list.appendChild(li);
+    });
+    $("analysis").classList.remove("hidden");
+  }
+
+  function setModule(id, on, status){
+    var el=$(id); if(!el) return;
+    el.classList.toggle("on", !!on);
+    var sm=el.querySelector("small"); if(sm) sm.textContent=status;
+  }
+  function updateModules(a, scene){
+    if(!a || !scene){
+      setModule("mod-scene",false,"بانتظار صورة");
+      ["mod-color","mod-sharp","mod-denoise","mod-light"].forEach(function(id){ setModule(id,false,"—"); });
+      return;
+    }
+    var cast=a.avgB-a.avgR;
+    setModule("mod-scene",true,scene.label);
+    setModule("mod-color",true,
+      (cast>16?"صحّح ميلان أزرق":cast<-20?"وازن دفء زائد":"ألوان متوازنة")+" · تشبّع "+S.saturation+"٪");
+    setModule("mod-sharp",S.sharpness>0,"حدة "+S.sharpness);
+    setModule("mod-denoise",true, mode==="video" ? "لكل إطار عند التصدير" :
+      "تنقية "+Math.round(denoiseAmount*100)+"٪");
+    setModule("mod-light",true,"إضاءة "+S.brightness+"٪ · حماية "+Math.round(protectAmount*100)+"٪");
+  }
+
   function refreshLevelUI(){
     document.querySelectorAll(".level-btn").forEach(function(b){
       var isRec = mode==="photo" && recommendedLevel && b.dataset.level===recommendedLevel;
@@ -1084,16 +1497,26 @@
     } else if(mode==="video"){
       hint.textContent = "اختر قوة التعديل للفيديو، أو اضغط «تحسين ذكي» وبيضبطها على إضاءة المشهد وألوانه.";
     } else {
-      hint.textContent = "ارفع صورة وبيحلّلها وضوح — إضاءتها ليلية أو نهارية وتشبّع ألوانها — ويعلّم لك الخيار المناسب لصورتك.";
+      hint.textContent = "ارفع صورة وبيفهمها وضوح — نوع المشهد وإضاءتها وألوانها الغالبة — ويعلّم لك الخيار المناسب لصورتك.";
     }
   }
-  function updateRecommendation(){
+  function updateRecommendation(showScene){
     if(mode!=="photo" || !img){ refreshLevelUI(); return; }
     try{
-      var rec = recommendLevel(analyze(img, img.naturalWidth, img.naturalHeight));
+      lastAnalysis = analyze(img, img.naturalWidth, img.naturalHeight);
+      sceneInfo = classifyScene(lastAnalysis);
+      var rec = recommendLevel(lastAnalysis, sceneInfo);
       recommendedLevel = rec.level;
       recommendationReason = rec.reason;
       editLevel = rec.level;
+      updateModules(lastAnalysis, sceneInfo);
+      if(showScene){
+        showAnalysis("وش فهم وضوح من صورتك؟", [
+          "مشهدك: "+sceneInfo.label+" — والألوان الغالبة: "+sceneInfo.colors.join("، ")+".",
+          recommendationReason,
+          "اضغط «تحسين ذكي» لتطبيق المناسب، أو اختر قوة ثانية أو فلتر من مكتبة الأفلام — وكلها تتكيّف مع مشهدك وتحمي إضاءاته وملمس ظلاله."
+        ], lastAnalysis, sceneInfo);
+      }
     }catch(e){ recommendedLevel = "medium"; recommendationReason = ""; editLevel = "medium"; }
     refreshLevelUI();
   }
@@ -1101,95 +1524,426 @@
     btn.addEventListener("click", function(){ smartEnhance(btn.dataset.level); });
   });
 
-  function smartEnhance(level){
+  /* Cinematic grade chosen BY the scene — warm scenes stay warm, night stays cool. */
+  function cinematicFor(a, scene){
+    var c = classify(a);
+    var satBase = c.highSat ? 92 : c.lowSat ? 104 : 98;
+    switch(scene.key){
+      case "sunset": case "desert":
+        return { name:"سينمائي دافئ",
+          note:"لأن مشهدك "+scene.label+": حافظت على لون الرمل الطبيعي وملمس الأرض، وما حطيت أي تيل أخضر على الظلال الدافئة، وخففت زرقة السماء شوي وحميت إضاءة الغروب من الحرق — تباين فيلم خفيف بس.",
+          brightness: c.hiRisk?100:103, contrast:107, saturation:Math.max(satBase,100),
+          warmth:5, shadows:16, sharpness:42,
+          grade:{curve:.38,fade:.012,sh:[5,2,-3],hi:[13,6,-8],vig:.13,grain:3,
+                 warm:9,blue:-7,skin:.75,warmGuard:1,protect:.92} };
+      case "night":
+        return { name:"سينمائي ليلي بارد",
+          note:"لأن صورتك ليلية: ظلال مزرقة هادية وإضاءات دافئة محفوظة، وخلّيتها ليلية بأجوائها بدون ما أفتّحها لنهار.",
+          brightness:104, contrast:110, saturation:Math.min(satBase,98),
+          warmth:-6, shadows:14, sharpness:40,
+          grade:{curve:.5,fade:.035,sh:[-7,5,13],hi:[9,4,-6],vig:.26,grain:5,
+                 blue:6,skin:.65,warmGuard:.85,protect:.9} };
+      case "portrait":
+        return { name:"سينمائي بورتريه",
+          note:"لأن فيها درجات بشرة: تباين ناعم وألوان هادية وحماية قوية للون البشرة، وتعتيم أطراف خفيف يركّز العين على الوجه.",
+          brightness:102, contrast:105, saturation:94,
+          warmth:3, shadows:10, sharpness:30,
+          grade:{curve:.42,fade:.03,sh:[-3,3,7],hi:[9,4,-4],vig:.18,grain:3,
+                 skin:.92,warmGuard:.9,protect:.88} };
+      case "greenery":
+        return { name:"سينمائي طبيعة",
+          note:"لأن الخضرة غالبة: عمّقت الأخضر بدون ما يصير صارخ، وظلال باردة خفيفة وإضاءات دافئة.",
+          brightness:101, contrast:108, saturation:Math.max(satBase,98),
+          warmth:0, shadows:10, sharpness:38,
+          grade:{curve:.48,fade:.02,sh:[-6,6,8],hi:[9,5,-6],vig:.18,grain:3,
+                 green:13,skin:.7,warmGuard:.85,protect:.88} };
+      case "sky":
+        return { name:"سينمائي سماء",
+          note:"لأن السماء واسعة: حافظت على تدرّجها وحميت أفتح مناطقها، وخففت الزرقة الزايدة عشان تبقى طبيعية.",
+          brightness:c.hiRisk?99:102, contrast:108, saturation:Math.min(satBase,100),
+          warmth:-2, shadows:10, sharpness:36,
+          grade:{curve:.45,fade:.015,sh:[-5,4,9],hi:[10,5,-7],vig:.15,grain:3,
+                 blue:-4,skin:.7,warmGuard:.9,protect:.92} };
+      case "bright":
+        return { name:"سينمائي نهاري",
+          note:"لأن صورتك فاتحة: نزّلت الإضاءة شوي وحميت الإضاءات العالية، وتباين فيلم يعطيها عمق بدون حرق.",
+          brightness:97, contrast:109, saturation:Math.min(satBase,96),
+          warmth:0, shadows:4, sharpness:36,
+          grade:{curve:.55,fade:.02,sh:[-5,4,9],hi:[10,5,-7],vig:.16,grain:3,
+                 skin:.75,warmGuard:.9,protect:.94} };
+      case "indoor":
+        return { name:"سينمائي دافئ داخلي",
+          note:"لأن إضاءتك دافئة: وازنت الاصفرار بدون ما أبرّد المشهد، وحافظت على أجوائه وحميت البشرة والإضاءات.",
+          brightness:101, contrast:107, saturation:94,
+          warmth:-8, shadows:12, sharpness:34,
+          grade:{curve:.45,fade:.03,sh:[3,2,2],hi:[8,4,-5],vig:.18,grain:4,
+                 skin:.9,warmGuard:.95,protect:.88} };
+      default:
+        return { name:"سينمائي متوازن",
+          note:"تدرّج فيلم متوازن على حسب ألوان صورتك: ظلال باردة خفيفة ما تلمس الدرجات الدافئة، وإضاءات دافئة محفوظة.",
+          brightness:101, contrast:108, saturation:satBase,
+          warmth:-2, shadows:10, sharpness:36,
+          grade:{curve:.5,fade:.025,sh:[-6,4,9],hi:[10,5,-7],vig:.18,grain:3,
+                 skin:.75,warmGuard:.92,protect:.9} };
+    }
+  }
+
+  function smartEnhance(level, opts){
     var a, notes = [];
     if(mode==="photo" && img){
       a = analyze(img, img.naturalWidth, img.naturalHeight);
+      lastAnalysis = a;
     } else if(mode==="video" && $("videoEl").videoWidth){
       a = analyze($("videoEl"), $("videoEl").videoWidth, $("videoEl").videoHeight);
     } else { toast("ارفع ملف أول"); return; }
-    level = level || editLevel || recommendedLevel || "medium";
+    var scene = classifyScene(a);
+    if(mode==="photo") sceneInfo = scene;
+    if(!LEVEL_LABELS[level]) level = editLevel || recommendedLevel || "medium";
     editLevel = level;
     var c = classify(a);
 
-    // ideal targets for THIS photo (before intensity scaling)
-    var targetMean = 0.47;
-    var tBright = clamp(100 * (1 + (targetMean - a.mean)*0.85), 88, 138);
-    var tContrast = clamp(100 + (0.72 - c.spread)*55, 96, 128);
-    var tSat = clamp(100 + (0.34 - a.sat)*90, 100, 140);
+    /* scene-aware targets: night stays night, sunset keeps its glow */
+    var targetMean = {night:.40, sunset:.44, desert:.48, portrait:.48, greenery:.47,
+                      sky:.48, bright:.55, indoor:.47, day:.48}[scene.key] || .47;
+    var tBright = 100 * (1 + (targetMean - a.mean)*0.8);
+    var tContrast = clamp(100 + (0.72 - c.spread)*48, 98, 120);
+    var satTarget = scene.key==="portrait" ? 0.30 : scene.warmScene ? 0.36 : 0.34;
+    var tSat = clamp(100 + (satTarget - a.sat)*85, 98, 138);
+    if(scene.key==="portrait") tSat = Math.min(tSat, 118);
     var cast = a.avgB - a.avgR; // positive = too blue/cold
-    var tWarmth = clamp(Math.round(cast*0.45), -28, 28);
-    var tShadows = a.darkFrac > 0.28 ? 34 : (a.darkFrac > 0.15 ? 20 : 8);
+    var tWarmth = clamp(Math.round(cast*0.4), -24, 24);
+    if(scene.warmScene) tWarmth = clamp(tWarmth, -4, 18);   // never cool a warm scene
+    if(scene.key==="night") tWarmth = clamp(tWarmth, -16, 10); // keep some night blue
+    var tShadows = a.darkFrac > 0.35 ? 26 : a.darkFrac > 0.18 ? 18 : a.darkFrac > 0.08 ? 10 : 4;
 
-    // diagnostics (wording follows the photo, strength follows the choice)
-    if(c.dark) notes.push("الصورة داكنة/ليلية — رفعت الإضاءة وفتحت الظلال بما يناسبها.");
-    else if(c.bright) notes.push("الصورة فاتحة زيادة — خففت الإضاءة وحافظت على الإضاءات العالية.");
-    else notes.push("الإضاءة متوازنة — ضبطتها بما يناسب المشهد.");
-    if(c.flat) notes.push("التباين منخفض والألوان باهتة — زدت التباين عشان تبرز التفاصيل.");
-    if(c.lowSat) notes.push("تشبّع الألوان منخفض — قوّيت الألوان.");
+    notes.push("فهمها وضوح: "+scene.label+" — ألوان غالبة: "+scene.colors.join("، ")+"، و"+scene.light+".");
+    if(c.hiRisk) notes.push("فيه إضاءات عالية قريبة من الحرق — حميتها بتدرّج ناعم وما رفعت الإضاءة فوقها.");
+    if(a.darkFrac > 0.35) notes.push("الظلال عميقة — فتحتها بلطف عشان يبقى ملمسها وتفاصيلها، بدون ما تنقلب رمادية باهتة.");
+    if(c.flat) notes.push("التباين منخفض — زدته بمنحنى فيلم ناعم يبرز التفاصيل بدون حرق.");
+    if(c.lowSat) notes.push("الألوان باهتة — قوّيتها بما يناسب المشهد.");
     else if(c.highSat) notes.push("الألوان مشبّعة أصلًا — ما زدتها عشان ما تصير صارخة.");
-    if(cast > 14) notes.push("فيه ميلان أزرق بارد — دفّيت الألوان لتوازن طبيعي.");
-    else if(cast < -16) notes.push("فيه ميلان أصفر دافئ — برّدت الألوان شوي.");
-    if(a.darkFrac > 0.28) notes.push("الظلال غامقة — فتحتها عشان تبين التفاصيل.");
-    if(a.brightFrac > 0.2) notes.push("فيه مناطق ساطعة كثيرة — حافظت عليها بدون حرق.");
+    if(cast > 16 && !scene.warmScene) notes.push("فيه ميلان أزرق بارد — دفّيت الألوان لتوازن طبيعي.");
+    else if(cast < -20 && scene.key!=="sunset" && scene.key!=="desert") notes.push("فيه ميلان أصفر دافئ — برّدته شوي بدون ما أقتل أجواء المشهد.");
 
-    var f = { light:0.45, medium:0.85, strong:1.30 }[level];
-    cineAmount = 0;
     if(level === "cinematic"){
-      cineAmount = (mode==="photo") ? 1 : 0;
-      S.brightness = Math.round(clamp(100 + (tBright-100)*0.70 - 2, 90, 130));
-      S.contrast   = Math.round(clamp(112 + (tContrast-100)*0.80, 108, 132));
-      S.saturation = Math.round(clamp(100 + (tSat-100)*0.35 - 12, 78, 108));
-      S.warmth     = Math.round(clamp(tWarmth*0.5 - 8, -26, 14));
-      S.shadows    = Math.round(clamp(tShadows*0.55, 0, 26));
-      S.sharpness  = mode==="video" ? 50 : 36;
-      notes.unshift("تعديل سينمائي متكيّف مع صورتك: تباين أعمق وألوان أهدأ، ظلال مائلة للأزرق المخضر وإضاءات دافئة، مع تعتيم خفيف لأطراف الصورة.");
+      var cine = cinematicFor(a, scene);
+      S.brightness = cine.brightness;
+      S.contrast   = cine.contrast;
+      S.saturation = cine.saturation;
+      S.warmth     = cine.warmth;
+      S.shadows    = cine.shadows;
+      S.sharpness  = cine.sharpness + (mode==="video" ? 12 : 0);
+      activeGrade  = cine.grade;
+      protectAmount = cine.grade.protect;
+      notes.unshift(cine.name+" على حسب صورتك. "+cine.note);
     } else {
-      S.brightness = Math.round(clamp(100 + (tBright-100)*f, 84, 145));
-      S.contrast   = Math.round(clamp(100 + (tContrast-100)*f, 94, 142));
-      S.saturation = Math.round(clamp(100 + (tSat-100)*f, 92, 158));
-      S.warmth     = Math.round(clamp(tWarmth*f, -36, 36));
-      S.shadows    = Math.round(clamp(tShadows*f, 0, 55));
-      S.sharpness  = { light:16, medium:30, strong:52 }[level] + (mode==="video" ? 15 : 0);
+      var f = { light:0.55, medium:1.0, strong:1.3 }[level];
+      /* brightness caps: strong gets its power from contrast/colour/sharpness,
+         NOT from washing the photo out — and highlights are protected */
+      var capBright = { light:108, medium:114, strong:112 }[level];
+      if(c.hiRisk) capBright -= 6;
+      if(a.mean > 0.55) capBright = Math.min(capBright, 102);
+      if(scene.key==="portrait") capBright = Math.min(capBright, 110);
+      if(scene.key==="night") capBright = Math.min(capBright, 110);
+      S.brightness = Math.round(clamp(100 + (tBright-100)*f, 90, capBright));
+      S.contrast   = Math.round(clamp(100 + (tContrast-100)*f, 96, level==="strong"?116:118));
+      S.saturation = Math.round(clamp(100 + (tSat-100)*f, 94, level==="strong"?146:140));
+      S.warmth     = Math.round(clamp(tWarmth*f, -30, 30));
+      S.shadows    = Math.round(clamp(tShadows*f, 0, level==="strong"?30:36));
+      S.sharpness  = { light:24, medium:40, strong:58 }[level] + (mode==="video" ? 14 : 0);
+      /* clearly visible grade (Lightroom-style), still natural: floors that
+         respect highlight risk, skin and already-saturated photos */
+      if(level==="medium"){
+        if(a.mean<0.58) S.brightness=Math.max(S.brightness, c.hiRisk?102:106);
+        S.contrast=Math.max(S.contrast,109);
+        if(!c.highSat) S.saturation=Math.max(S.saturation, scene.key==="portrait"?110:116);
+        S.shadows=Math.max(S.shadows,12);
+      } else if(level==="light"){
+        if(a.mean<0.55 && !c.hiRisk) S.brightness=Math.max(S.brightness,103);
+        S.contrast=Math.max(S.contrast,105);
+        if(!c.highSat) S.saturation=Math.max(S.saturation,108);
+        S.shadows=Math.max(S.shadows,8);
+      } else if(level==="strong"){
+        S.contrast=Math.max(S.contrast,113);
+        if(!c.highSat) S.saturation=Math.max(S.saturation, scene.key==="portrait"?116:124);
+        S.shadows=Math.max(S.shadows,16);
+      }
+      S.brightness=Math.min(S.brightness,capBright);
+      protectAmount = { light:.55, medium:.7, strong:.9 }[level];
+      activeGrade = {
+        curve: { light:.22, medium:.42, strong:.58 }[level],
+        fade: level==="strong" ? .008 : .015,
+        sh: scene.warmScene ? [4,2,-2] : [-4,3,7],
+        hi: [8,4,-5],
+        vig: level==="strong" ? .12 : .07,
+        grain: 0,
+        green: scene.key==="greenery" ? 14 : 0,
+        blue: scene.key==="sunset"||scene.key==="sky" ? -5 : 0,
+        warm: scene.warmScene ? 10 : 0,
+        skin: scene.key==="portrait" ? .9 : .7,
+        warmGuard: .95,
+        protect: protectAmount
+      };
       notes.unshift(
-        level==="light" ? "تعديل خفيف متكيّف مع صورتك — لمسة بسيطة تحافظ على شكلها الأصلي." :
-        level==="strong" ? "تعديل قوي متكيّف مع صورتك — دفعة واضحة بالإضاءة والألوان والحدة." :
-        "تعديل متوسط متكيّف مع صورتك — تحسين واضح ومتوازن بدون مبالغة.");
+        level==="light" ? "تعديل خفيف على حسب مشهدك — لمسة بسيطة تحافظ على شكلها الأصلي وألوانها الطبيعية." :
+        level==="strong" ? "تعديل قوي على حسب مشهدك — قوته بالتباين والألوان والحدة وفتح الظلال، وحدّيت رفع الإضاءة عند "+capBright+"٪ عشان ما يفتّح صورتك زيادة ولا يحرق إضاءاتها." :
+        "تعديل متوسط على حسب مشهدك — تفتيح واضح وحدة وألوان أبرز بلمسة احترافية، والإضاءة محسوبة على هستوغرام صورتك عشان تبقى طبيعية.");
     }
-    notes.push("أضفت حدة تناسب قوة «"+LEVEL_LABELS[level]+"» المختارة" +
-      (mode==="video" ? " مع تنقية ضوضاء لكل إطار، والتصدير على «جودة فائقة» افتراضيًا." : " لوضوح أعلى عند النشر."));
+    denoiseAmount = scene.key==="night" ? .22 : a.darkFrac>0.35 ? .16 :
+                    level==="strong" ? .14 : level==="cinematic" ? .12 : .07;
+    notes.push("منقّي الضوضاء اشتغل بنسبة "+Math.round(denoiseAmount*100)+"٪ على حسب إضاءة مشهدك، بدون ما يمسح التفاصيل.");
+    notes.push("أضفت حدة تناسب قوة «"+LEVEL_LABELS[level]+"»" +
+      (mode==="video" ? " مع تنقية ضوضاء لكل إطار، والتصدير على «جودة فائقة» افتراضيًا." : " عشان يبقى الملمس واضح عند النشر."));
 
     clearPresetActive();
     refreshLevelUI();
     syncSliders();
     scheduleRender();
-    var list = $("analysisList");
-    list.innerHTML = "";
-    notes.forEach(function(t){
-      var li = document.createElement("li"); li.textContent = t; list.appendChild(li);
-    });
-    $("analysis").classList.remove("hidden");
+    updateModules(a, scene);
+    if(opts && opts.silent) return notes;
+    showAnalysis("وش سوّى التحسين الذكي؟", notes, a, scene);
     if(mode==="photo" && !compareOn) setCompare(true);
     toast(mode==="video"
       ? "تم التعديل «"+LEVEL_LABELS[level]+"» بما يناسب مشهد الفيديو"
-      : "تم التعديل «"+LEVEL_LABELS[level]+"» بما يناسب صورتك — حرّك مؤشر المقارنة وشوف الفرق");
+      : "تم التعديل «"+LEVEL_LABELS[level]+"» بما يناسب مشهدك — حرّك مؤشر المقارنة وشوف الفرق");
   }
 
-  /* ---------------- presets ---------------- */
+  /* ---------------- film filter library ---------------- */
   function clearPresetActive(){
-    document.querySelectorAll("#presetTools .tool").forEach(function(b){ b.classList.remove("active"); });
+    document.querySelectorAll("#presetTools .filter-btn").forEach(function(b){ b.classList.remove("active"); });
   }
-  document.querySelectorAll("#presetTools .tool").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      var p = PRESETS[btn.dataset.preset];
-      if(!p) return;
-      ["brightness","contrast","saturation","sharpness","warmth","shadows"].forEach(function(k){ S[k]=p[k]; });
-      cineAmount = (btn.dataset.preset==="cinematic" && mode==="photo") ? 1 : 0;
-      editLevel = btn.dataset.preset==="cinematic" ? "cinematic" : null;
-      refreshLevelUI();
-      clearPresetActive(); btn.classList.add("active");
-      syncSliders(); scheduleRender();
-      toast("فلتر «"+p.label+"» — تقدر تعدّل عليه بالمنزلقات");
+  function buildPresetUI(){
+    var box = $("presetTools");
+    box.innerHTML = "";
+    var lastCat = null, grid = null;
+    PRESETS.forEach(function(p){
+      if(p.cat !== lastCat){
+        lastCat = p.cat;
+        var head = document.createElement("div");
+        head.className = "filter-cat";
+        head.innerHTML = "";
+        var t = document.createElement("span"); t.textContent = p.cat;
+        var en = document.createElement("span"); en.className="en"; en.textContent = p.catEn;
+        head.appendChild(t); head.appendChild(en);
+        box.appendChild(head);
+        grid = document.createElement("div");
+        grid.className = "filter-grid";
+        box.appendChild(grid);
+      }
+      var btn = document.createElement("button");
+      btn.className = "filter-btn";
+      btn.dataset.preset = p.id;
+      btn.disabled = true;
+      btn.setAttribute("aria-label", "فلتر "+p.name+" "+p.en);
+      var thumb = document.createElement("span");
+      thumb.className = "thumb";
+      thumb.style.background = p.grad;
+      var cv = document.createElement("canvas");
+      cv.width = 144; cv.height = 108;
+      cv.dataset.thumbFor = p.id;
+      thumb.appendChild(cv);
+      var nm = document.createElement("span"); nm.textContent = p.name;
+      var sm = document.createElement("small"); sm.textContent = p.en;
+      btn.appendChild(thumb); btn.appendChild(nm); btn.appendChild(sm);
+      btn.addEventListener("click", function(){ applyPreset(p, btn); });
+      grid.appendChild(btn);
+    });
+  }
+  function applyPreset(p, btn, silent){
+    S.brightness=p.b; S.contrast=p.c; S.saturation=p.s;
+    S.sharpness=p.sharp; S.warmth=p.warm; S.shadows=p.sh;
+    activeGrade = p.grade||null;
+    protectAmount = p.grade && p.grade.protect!==undefined ? p.grade.protect : .6;
+    editLevel = null;
+    denoiseAmount = Math.max(denoiseAmount, .07);
+    if(lastAnalysis && sceneInfo) updateModules(lastAnalysis, sceneInfo);
+    refreshLevelUI();
+    clearPresetActive(); if(btn) btn.classList.add("active");
+    syncSliders(); scheduleRender();
+    if(!silent) toast("فلتر «"+p.name+"» "+p.en+" — تقدر تعدّل عليه بالمنزلقات");
+  }
+  /* live thumbnails: every filter previewed on the user's own photo */
+  function generateFilterThumbs(){
+    if(!img) return;
+    var TW=144, TH=108;
+    var src=document.createElement("canvas"); src.width=TW; src.height=TH;
+    var sctx=src.getContext("2d");
+    var target=TW/TH, iw=img.naturalWidth, ih=img.naturalHeight, sw, sh;
+    if(iw/ih>target){ sh=ih; sw=ih*target; } else { sw=iw; sh=iw/target; }
+    sctx.drawImage(img,(iw-sw)/2,(ih-sh)/2,sw,sh,0,0,TW,TH);
+    PRESETS.forEach(function(p){
+      var cv=document.querySelector('canvas[data-thumb-for="'+p.id+'"]');
+      if(!cv) return;
+      var ctx=cv.getContext("2d");
+      ctx.filter=filterString({brightness:p.b,contrast:p.c,saturation:p.s,warmth:p.warm});
+      ctx.drawImage(src,0,0);
+      ctx.filter="none";
+      pixelPass(ctx,TW,TH,{warmth:p.warm,shadows:p.sh,sharpness:0,grade:p.grade||null,
+                           protect:p.grade&&p.grade.protect!==undefined?p.grade.protect:.6});
+    });
+  }
+  buildPresetUI();
+
+  /* ---------------- «اكتب تعديلك» (on-device intent parsing) ---------------- */
+  function normalizeEditText(t){
+    return (t||"").toLowerCase()
+      .replace(/[\u064B-\u0652\u0640]/g,"")
+      .replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي")
+      .replace(/\s+/g," ").trim();
+  }
+  function presetById(id){
+    for(var i=0;i<PRESETS.length;i++) if(PRESETS[i].id===id) return PRESETS[i];
+    return null;
+  }
+  function runEditRequest(raw){
+    if(!hasMedia()){ toast("ارفع صورة أو فيديو أول"); return; }
+    var text=(raw||"").trim();
+    if(!text){ toast("اكتب تعديلك أول — مثال: خلها سينمائية دافئة"); return; }
+    var t=normalizeEditText(text);
+    function has(){ for(var i=0;i<arguments.length;i++) if(t.indexOf(arguments[i])>-1) return true; return false; }
+    var mult = has("مره","جدا","كثير","very","much","super") ? 1.6 :
+               has("شوي","قليل","slight","a bit","little") ? 0.6 : 1;
+    var understood=[], baseDone=false;
+    function base(level,label){
+      smartEnhance(level,{silent:true}); baseDone=true;
+      if(label) understood.push(label);
+    }
+    function preset(id,label){
+      var p=presetById(id); if(!p) return;
+      applyPreset(p,null,true); baseDone=true;
+      understood.push(label||("فلتر "+p.name+" ("+p.en+")"));
+    }
+    /* ---- base look / intent ---- */
+    var wantCine = has("سينمائي","سينما","فيلم","cinematic","cinema","film look","movie");
+    var wantWarm = has("دافئ","دافي","دفء","ذهبي","warm","golden");
+    var wantCool = has("بارد","ازرق","cool","blue tone");
+    if(has("ابيض واسود","ابيض و اسود","black and white","black & white","monochrome","b&w","mono")){
+      preset(has("نوار","noir")?"noir":has("لايكا","leica")?"leica-mono":"ilford","أبيض وأسود فيلمي");
+    } else if(has("فيلفيا","velvia")) preset("velvia");
+    else if(has("كلاسيك كروم","classic chrome")) preset("classic-chrome");
+    else if(has("بروفيا","provia")) preset("provia");
+    else if(has("استيا","astia")) preset("astia");
+    else if(has("اتيرنا","eterna")) preset("eterna");
+    else if(has("بورترا","portra")) preset("portra");
+    else if(has("قولد","جولد","gold 200","kodak gold")) preset("gold");
+    else if(has("اكتار","ektar")) preset("ektar");
+    else if(has("سيني ستيل","cinestill")) preset("cinestill");
+    else if(has("تيل","teal")) preset("teal-orange");
+    else if(has("كلارندون","clarendon")) preset("clarendon");
+    else if(has("فسكو","vsco")) preset("vsco-a6");
+    else if(has("لايكا","leica")) preset("leica-look");
+    else if(has("ايفون","iphone")) preset("iphone-vivid");
+    else if(has("فوجي","fuji","fujifilm")) preset(wantWarm?"astia":"classic-chrome","ألوان فوجي فيلم");
+    else if(has("كوداك","kodak")) preset(wantWarm?"gold":"portra","ألوان كوداك");
+    else if(has("غروب","شروق","sunset","sunrise")){
+      base("cinematic","سينمائي دافئ للغروب");
+      activeGrade=cinematicFor(lastAnalysis||{sat:.3,brightFrac:0,clipHiFrac:0,p99:.9,darkFrac:.3},
+        {key:"sunset",label:"غروب",warmScene:true}).grade;
+      S.warmth=clamp(S.warmth+8,-40,45); S.saturation=clamp(S.saturation+8,60,170);
+      protectAmount=.95;
+    }
+    else if(wantCine){
+      base("cinematic", wantWarm?"سينمائية دافئة":wantCool?"سينمائية باردة":"سينمائية على حسب المشهد");
+      if(wantWarm){
+        var warmGrade=cinematicFor(lastAnalysis||{sat:.3,brightFrac:0,clipHiFrac:0,p99:.9,darkFrac:.3},
+          {key:"sunset",label:"دافئ",warmScene:true});
+        activeGrade=warmGrade.grade; S.warmth=Math.max(S.warmth,6);
+        S.saturation=Math.max(S.saturation,100);
+      }
+      if(wantCool){
+        var coolGrade=cinematicFor(lastAnalysis||{sat:.3,brightFrac:0,clipHiFrac:0,p99:.9,darkFrac:.3},
+          {key:"night",label:"بارد",warmScene:false});
+        activeGrade=coolGrade.grade; S.warmth=Math.min(S.warmth,-6);
+      }
+    }
+    else if(has("قوي","strong","powerful")) base("strong","تعديل قوي بدون تفتيح زائد");
+    else if(has("متوسط","medium")) base("medium","تعديل متوسط واضح");
+    else if(has("خفيف","light edit","gentle")) base("light","تعديل خفيف");
+    else if(has("ليلي","ليل","night")) preset("night","أجواء ليلية");
+    else if(has("صحراوي","صحرا","رمل","desert","sand")) preset("desert","ألوان صحراوية دافئة");
+    else if(has("قمر","نجوم","moon","stars")) preset("moon","قمر ونجوم");
+    else if(has("بورتريه","بشره","وجه","portrait","skin")) preset("astia","بورتريه يحمي لون البشرة");
+    else if(has("طبيعي","natural")) preset("natural","مظهر طبيعي");
+    else if(has("قديم","سبعينات","vintage","retro")) preset("vintage70","فيلم قديم سبعينات");
+
+    /* ---- adjustments on top ---- */
+    function adj(label, fn){ if(!baseDone){ base("medium"); } fn(); understood.push(label); }
+    if(has("ظلال","shadow")) adj("فتح الظلال وحفظ ملمسها",function(){
+      S.shadows=clamp(S.shadows+Math.round(22*mult),-50,80); });
+    if(has("فتح الصوره","افتح","فتحها","اضاءه اكثر","نور","brighten","brighter","lighten","exposure up"))
+      adj("تفتيح محسوب بدون حرق الإضاءات",function(){
+        S.brightness=clamp(S.brightness+Math.round(8*mult),60,118); protectAmount=Math.max(protectAmount,.9); });
+    if(has("غمق","داكن اكثر","اظلم","darken","darker","moody")) adj("تغميق وأجواء أعمق",function(){
+      S.brightness=clamp(S.brightness-Math.round(7*mult),60,140); S.contrast=clamp(S.contrast+6,60,160); });
+    if(has("تباين","contrast")) adj("تباين أقوى",function(){
+      S.contrast=clamp(S.contrast+Math.round(10*mult),60,160);
+      if(activeGrade) activeGrade.curve=(activeGrade.curve||0)+.15*mult; });
+    if(has("الوان اقوى","تشبع","زاهي","حيوي","vivid","saturat","colorful","colourful"))
+      adj("ألوان أزهى",function(){ S.saturation=clamp(S.saturation+Math.round(18*mult),40,190); });
+    if(has("الوان هاديه","مطفي","باهت","muted","desatur","fade colors"))
+      adj("ألوان أهدأ",function(){ S.saturation=clamp(S.saturation-Math.round(16*mult),40,190); });
+    if(wantWarm && !wantCine) adj("دفء ذهبي",function(){
+      S.warmth=clamp(S.warmth+Math.round(14*mult),-50,50); });
+    if(wantCool && !wantCine) adj("برودة زرقاء هادية",function(){
+      S.warmth=clamp(S.warmth-Math.round(14*mult),-50,50); });
+    if(has("حده","حاد","تفاصيل","وضوح اكثر","sharp","detail","crisp"))
+      adj("حدة وتفاصيل أكثر",function(){ S.sharpness=clamp(S.sharpness+Math.round(30*mult),0,100); });
+    if(has("ناعم","حالم","soft","dreamy","glow")) adj("نعومة حالمة",function(){
+      S.sharpness=clamp(S.sharpness-18,0,100); S.shadows=clamp(S.shadows+10,-50,80);
+      if(activeGrade) activeGrade.fade=(activeGrade.fade||0)+.05; });
+    if(has("ضوضاء","تشويش","نقي","تنقيه","denoise","noise")) adj("تنقية ضوضاء",function(){
+      denoiseAmount=clamp(denoiseAmount+.16*mult,0,.38); });
+    if(has("حبيبات","grain")) adj("حبيبات فيلم",function(){
+      if(!activeGrade) activeGrade={curve:.3,protect:.8,warmGuard:.9};
+      activeGrade.grain=(activeGrade.grain||0)+Math.round(8*mult); });
+    if(has("تعتيم","اطراف","vignette")) adj("تعتيم أطراف يركّز العين",function(){
+      if(!activeGrade) activeGrade={curve:.3,protect:.8,warmGuard:.9};
+      activeGrade.vig=(activeGrade.vig||0)+.18*mult; });
+    if(has("سماء","sky")) adj("سماء أنقى وإضاءات محمية",function(){
+      if(!activeGrade) activeGrade={curve:.35,protect:.9,warmGuard:.9};
+      activeGrade.blue=(activeGrade.blue||0)+8; protectAmount=.92; });
+    if(has("خضره","طبيعه","green","nature")) adj("خضرة أعمق",function(){
+      if(!activeGrade) activeGrade={curve:.35,protect:.85,warmGuard:.85};
+      activeGrade.green=(activeGrade.green||0)+14; S.saturation=clamp(S.saturation+8,40,190); });
+    if(has("احمر","red")) adj("إبراز الأحمر",function(){
+      if(!activeGrade) activeGrade={curve:.3,protect:.85,warmGuard:.9};
+      activeGrade.warm=(activeGrade.warm||0)+10; });
+
+    var a=null, scene=null;
+    try{
+      if(mode==="photo" && img){ a=lastAnalysis||analyze(img,img.naturalWidth,img.naturalHeight); scene=sceneInfo||classifyScene(a); }
+      else if(mode==="video" && $("videoEl").videoWidth){
+        a=analyze($("videoEl"),$("videoEl").videoWidth,$("videoEl").videoHeight); scene=classifyScene(a);
+      }
+    }catch(e){}
+    if(!understood.length){
+      showAnalysis("وش فهم وضوح من طلبك؟",[
+        "طلبك: «"+text+"»",
+        "ما فهمت منه تعديل واضح بعد — جرّب كلمات مثل: سينمائية دافئة، فتّح الظلال، ألوان فوجي، كوداك، أبيض وأسود، حدة أكثر، غروب أقوى، ألوان زاهية، أو بالإنجليزي: warm cinematic, more detail.",
+        "الفهم والتنفيذ يتمّان على جهازك، وطلبك ما ينرسل لأي مكان."
+      ],a,scene);
+      toast("ما فهمت الطلب — جرّب مثال من الاقتراحات تحت الصندوق");
+      return;
+    }
+    clearPresetActive();
+    syncSliders(); scheduleRender();
+    if(mode==="photo" && !compareOn) setCompare(true);
+    showAnalysis("وش فهم وضوح من طلبك؟",[
+      "طلبك: «"+text+"»",
+      "فهمته: "+understood.join(" + ")+".",
+      (scene?("وطبّقته على حسب مشهدك ("+scene.label+") مع حماية الإضاءات وملمس الظلال. "):"وطبّقته مع حماية الإضاءات. ")+
+      "تقدر تزوّد طلب ثاني فوقه، أو تعدّل بالمنزلقات، أو ترجع بـ«إعادة تعيين»."
+    ],a,scene);
+    toast("تم تنفيذ طلبك: "+understood[0]);
+  }
+  $("editReqBtn").addEventListener("click", function(){ runEditRequest($("editReqInput").value); });
+  $("editReqInput").addEventListener("keydown", function(e){
+    if(e.key==="Enter"){ e.preventDefault(); runEditRequest(this.value); }
+  });
+  document.querySelectorAll(".editreq-chip").forEach(function(chip){
+    chip.addEventListener("click", function(){
+      $("editReqInput").value=chip.dataset.edit;
+      runEditRequest(chip.dataset.edit);
     });
   });
 
@@ -1255,8 +2009,8 @@
   });
 
   /* ---------------- enhance group buttons ---------------- */
-  $("smartBtn").addEventListener("click", smartEnhance);
-  $("barSmart").addEventListener("click", smartEnhance);
+  $("smartBtn").addEventListener("click", function(){ smartEnhance(); });
+  $("barSmart").addEventListener("click", function(){ smartEnhance(); });
   function toggleCompare(){ if(!hasMedia()){toast("ارفع ملف أول");return;} setCompare(!compareOn); }
   $("compareBtn").addEventListener("click", toggleCompare);
   $("barCompare").addEventListener("click", toggleCompare);
@@ -1266,11 +2020,10 @@
   });
   $("resetBtn").addEventListener("click", function(){
     S=Object.assign({},DEFAULTS);
-    cineAmount=0; updateRecommendation();
+    activeGrade=null; protectAmount=0; denoiseAmount=0; updateRecommendation(true);
     cropRatio="original"; cropCenter={x:.5,y:.5}; rotation90=0;
     document.querySelectorAll(".crop-btn").forEach(function(b){b.classList.toggle("active",b.dataset.crop==="original");});
     clearPresetActive(); syncSliders();
-    $("analysis").classList.add("hidden");
     setCompare(false); scheduleRender();
     toast("رجعنا للأصلية");
   });
@@ -1330,6 +2083,7 @@
     var dw=r.w*scale*over, dh=r.h*scale*over;
     ctx.drawImage(img,r.x,r.y,r.w,r.h,-dw/2,-dh/2,dw,dh);
     ctx.restore(); ctx.filter="none";
+    if(denoiseAmount>0) applyDenoise(ctx,canvas);
     pixelPass(ctx,canvas.width,canvas.height);
   }
   $("dlPng").addEventListener("click", function(){ downloadPhoto("image/png"); });
@@ -1373,7 +2127,8 @@
       contrast:Math.max(S.contrast, floor?106:0)/100,
       saturation:Math.max(S.saturation, floor?108:0)/100,
       sharpness:Math.max(S.sharpness, floor?45:25),
-      warmth:S.warmth, shadows:S.shadows
+      warmth:S.warmth, shadows:S.shadows,
+      grade: activeGrade || {curve:.3,fade:.01,sh:[-4,3,7],hi:[8,4,-5],vig:.08,skin:.7,warmGuard:.9,protect:protectAmount||.7}
     };
   }
   function updateVideoQualityInfo(){
@@ -1413,6 +2168,8 @@
     var fsrc=[
       "precision highp float;varying vec2 uv;uniform sampler2D tex;",
       "uniform vec2 texel;uniform float bright,contrast,sat,warm,shadow,sharp,denoise;",
+      "uniform float curve,fade,bw,vig,greenSel,blueSel,warmSel,protect,warmGuard,skinProt;",
+      "uniform vec3 shTint,hiTint;",
       "uniform vec4 fit;", // xy: uv offset, zw: uv scale (letterbox for TikTok)
       "float lum(vec3 c){return dot(c,vec3(.299,.587,.114));}",
       "void main(){",
@@ -1436,6 +2193,23 @@
       " float lift=shadow*pow(1.-clamp(lum(col),0.,1.),2.)*0.0035;",
       " col+=lift;",
       " col.r+=warm*0.0022;col.b-=warm*0.0022;col.g+=warm*0.0005;",
+      " float lum0=lum(col);",
+      " float warmDom=clamp((col.r-col.b-0.07)/0.35,0.,1.);",
+      " float skinF=1.;",
+      " if(skinProt>0. && col.r>0.35 && col.r>col.g && col.g>col.b && col.r-col.g>0.05 && col.r-col.g<0.37 && col.g-col.b>0.02 && col.g-col.b<0.31) skinF=1.-skinProt*0.65;",
+      " float tintF=skinF*(1.-warmGuard*warmDom*0.92);",
+      " float gd=clamp((col.g-(col.r+col.b)*0.5)/0.43,0.,1.); col.g+=greenSel*gd/255.; col.r-=greenSel*0.25*gd/255.;",
+      " float bd=clamp((col.b-(col.r+col.g)*0.5)/0.43,0.,1.); col.b+=blueSel*bd/255.; col.r-=blueSel*0.3*bd/255.;",
+      " float wd=clamp((col.r-(col.g+col.b)*0.5)/0.43,0.,1.); col.r+=warmSel*wd*skinF/255.; col.b-=warmSel*0.45*wd*skinF/255.;",
+      " col=mix(col,vec3(lum(col)),bw);",
+      " col+=curve*skinF*col*(1.-col)*(col-0.5);",
+      " float ff=fade*(1.-warmGuard*warmDom*0.55); col=col*(1.-ff)+ff*0.93;",
+      " float shW=pow(1.-lum0,2.); float hiW=lum0*lum0;",
+      " col+=shTint*shW*tintF/255. + hiTint*hiW*skinF/255.;",
+      " float lum2=lum(col);",
+      " if(protect>0. && lum2>0.76){ float over=lum2-0.76; float target=lum2-protect*0.55*over*over*2.2; col*=target/max(lum2,0.001); }",
+      " vec2 dxy=(uv-0.5)*2.; float dist=length(dxy);",
+      " col*=1.-vig*0.42*max(0.,dist-0.62);",
       " gl_FragColor=vec4(clamp(col,0.,1.),1.);",
       "}"
     ].join("\n");
@@ -1466,6 +2240,14 @@
     uni("bright",eff.brightness); uni("contrast",eff.contrast); uni("sat",eff.saturation);
     uni("warm",eff.warmth); uni("shadow",eff.shadows);
     uni("sharp",eff.sharpness/100*0.9); uni("denoise",plan.denoise);
+    var gr=eff.grade||{};
+    uni("curve",gr.curve||0); uni("fade",gr.fade||0); uni("bw",gr.bw||0); uni("vig",gr.vig||0);
+    uni("greenSel",gr.green||0); uni("blueSel",gr.blue||0); uni("warmSel",gr.warm||0);
+    uni("protect",gr.protect!==undefined?gr.protect:0.7);
+    uni("warmGuard",gr.warmGuard||0); uni("skinProt",gr.skin||0);
+    var shT=gr.sh||[0,0,0], hiT=gr.hi||[0,0,0];
+    gl.uniform3f(gl.getUniformLocation(prog,"shTint"),shT[0],shT[1],shT[2]);
+    gl.uniform3f(gl.getUniformLocation(prog,"hiTint"),hiT[0],hiT[1],hiT[2]);
     gl.uniform2f(gl.getUniformLocation(prog,"texel"),1/plan.sw,1/plan.sh);
     // fit: contain source inside canvas (identity unless TikTok letterbox)
     var scale=Math.min(canvas.width/plan.sw,canvas.height/plan.sh);
@@ -1621,6 +2403,8 @@
   }
   function loadPhotoFile(file){
     if(!file || !file.type.startsWith("image/")){ toast("اختر ملف صورة"); return; }
+    if(file.size > 60*1048576){ toast("الصورة كبيرة جدًا ("+Math.round(file.size/1048576)+"MB) — جرّب نسخة أصغر عشان ما يعلّق المتصفح"); return; }
+    if(file.size > 25*1048576) toast("صورة كبيرة — التحميل والمعالجة ممكن تاخذ وقت على جهازك");
     var url=URL.createObjectURL(file);
     var image=new Image();
     image.onload=function(){
@@ -1637,11 +2421,13 @@
       scheduleRender();
       toast("تم تحميل الصورة — اضغط تحسين ذكي");
     };
-    image.onerror=function(){ toast("تعذّر فتح الصورة"); };
+    image.onerror=function(){ toast("تعذّر فتح الصورة — تأكد إنها JPG أو PNG أو WebP سليمة"); };
     image.src=url;
   }
   function loadVideoFile(file){
     if(!file || !file.type.startsWith("video/")){ toast("اختر ملف فيديو"); return; }
+    if(file.size > 800*1048576){ toast("الفيديو كبير جدًا ("+Math.round(file.size/1048576)+"MB) — قصّه أو خفف حجمه أول"); return; }
+    if(file.size > 300*1048576) toast("فيديو كبير — التصدير بياخذ وقت ومساحة، خلك قريب من جهازك");
     if(videoURL) URL.revokeObjectURL(videoURL);
     videoURL=URL.createObjectURL(file);
     imgName=file.name||"video";
@@ -1666,7 +2452,7 @@
   }
   function resetEdits(){
     S=Object.assign({},DEFAULTS);
-    cineAmount=0;
+    activeGrade=null; protectAmount=0; denoiseAmount=0;
     cropRatio="original"; cropCenter={x:.5,y:.5}; rotation90=0;
     document.querySelectorAll(".crop-btn").forEach(function(b){b.classList.toggle("active",b.dataset.crop==="original");});
     clearPresetActive(); syncSliders();
@@ -1674,7 +2460,11 @@
     compareOn=false; videoShowBefore=false;
     setCompare(false);
     $("thirds").classList.add("hidden"); $("thirdsBtn").classList.remove("active");
-    updateRecommendation();
+    updateRecommendation(mode==="photo");
+    if(mode==="photo" && img){
+      if(window.requestIdleCallback) requestIdleCallback(generateFilterThumbs,{timeout:1200});
+      else setTimeout(generateFilterThumbs,60);
+    }
   }
   function escapeHtml(s){
     return s.replace(/[&<>"']/g,function(c){
@@ -1757,6 +2547,7 @@
       $("analysis").classList.add("hidden");
     }
     setCompare(false);
+    if(m==="video") $("analysis").classList.add("hidden");
     setControlsEnabled(has);
     refreshLevelUI();
   }
