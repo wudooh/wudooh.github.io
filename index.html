@@ -351,6 +351,31 @@
 
   /* ---------- dashboard layout: side by side, not stacked ---------- */
   .toolnav{display:none}
+  .history-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+  .history-list li{display:flex;justify-content:space-between;gap:10px;padding:8px 11px;
+    border:1px solid var(--line);border-radius:11px;color:var(--muted);font-size:12.5px;background:rgba(255,255,255,.02)}
+  .history-list li b{color:var(--text);font-weight:600}
+  .kbd-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .kbd-row span{border:1px solid var(--line);border-bottom-width:2px;border-radius:8px;
+    padding:4px 8px;font-size:11.5px;color:var(--muted);background:rgba(255,255,255,.03)}
+  .templates{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+  @media(max-width:560px){.templates{grid-template-columns:repeat(2,1fr)}}
+  .template-btn{border:1px solid var(--line);border-radius:14px;padding:10px 8px;cursor:pointer;
+    background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.015));color:var(--text);
+    font:inherit;font-size:12.5px;font-weight:700;text-align:center;transition:border-color .18s,transform .18s}
+  .template-btn small{display:block;color:var(--muted);font-weight:500;font-size:11px;margin-top:3px;line-height:1.5}
+  .template-btn:hover{border-color:rgba(230,201,138,.65)}
+  .template-btn:active{transform:scale(.98)}
+  .template-btn .swatch{display:block;height:26px;border-radius:9px;margin-bottom:7px}
+  .cmp-modes{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+  .cmp-modes button{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);
+    border-radius:999px;padding:7px 13px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+  .cmp-modes button.active{color:var(--gold2);border-color:rgba(230,201,138,.7);
+    background:rgba(201,164,92,.12)}
+  .scene-tips{margin-top:10px;border:1px solid rgba(201,164,92,.35);border-radius:13px;
+    padding:11px 13px;background:rgba(201,164,92,.06)}
+  .scene-tips h4{margin:0 0 6px;font-size:13.5px;color:var(--gold2)}
+  .scene-tips ul{margin:0;padding-inline-start:18px;color:var(--muted);font-size:13px;line-height:1.85}
   @media(min-width:920px){
     .layout{grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;align-items:start}
     .controls{display:contents}
@@ -361,6 +386,7 @@
     .group[data-group="sliders"]{grid-column:1/5;grid-row:3}
     .group[data-group="crop"]{grid-column:5/9;grid-row:3}
     .group[data-group="download"]{grid-column:9/13;grid-row:3}
+    .group[data-group="history"]{grid-column:1/13;grid-row:4}
     .group[data-group="crop"] .tools{grid-template-columns:repeat(4,1fr)}
     .drop{padding:56px 22px}
     .viewer canvas{max-height:66vh;object-fit:contain}
@@ -377,7 +403,7 @@
     .drop .dic svg{width:26px;height:26px}
     .drop h2{font-size:17px}.drop p{font-size:13px;margin-bottom:12px}
     .viewer canvas,.viewer video{max-height:44vh;object-fit:contain}
-    .toolnav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:rgba(21,21,31,.92);
+    .toolnav{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;background:rgba(21,21,31,.92);
       border:1px solid var(--line);border-radius:15px;padding:6px;backdrop-filter:blur(10px)}
     .toolnav button{border:0;background:transparent;color:var(--muted);border-radius:11px;min-height:52px;
       padding:6px 2px;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
@@ -597,6 +623,7 @@
             <button class="editreq-chip" data-edit="خلها سينمائية دافئة" disabled>سينمائية دافئة</button>
             <button class="editreq-chip" data-edit="فتّح الظلال وحدة أكثر" disabled>فتّح الظلال + حدة</button>
             <button class="editreq-chip" data-edit="ألوان طبيعية" disabled>ألوان طبيعية</button>
+            <button class="editreq-chip" data-edit="وضّح النص والاسم" disabled>وضّح النص والاسم</button>
             <button class="editreq-chip" data-edit="ألوان فوجي" disabled>ألوان فوجي</button>
             <button class="editreq-chip" data-edit="أبيض وأسود" disabled>أبيض وأسود</button>
             <button class="editreq-chip" data-edit="غروب أقوى وألوان زاهية" disabled>غروب أقوى</button>
@@ -635,8 +662,15 @@
           <span class="tag after-tag hidden" id="tagAfter">بعد</span>
           <div class="cmp-line hidden" id="cmpLine"></div>
           <div class="cmp-knob hidden" id="cmpKnob" aria-hidden="true">⇔</div>
+          <canvas id="diffCanvas" class="before hidden" aria-hidden="true"></canvas>
         </div>
         <input type="range" class="cmp-range hidden" id="cmpRange" min="0" max="100" value="50" aria-label="مقارنة قبل وبعد">
+        <div class="cmp-modes hidden" id="cmpModes" role="group" aria-label="طريقة المقارنة الذكية">
+          <button type="button" data-cmp="slider" class="active">منزلق</button>
+          <button type="button" data-cmp="side">جنبًا إلى جنب</button>
+          <button type="button" data-cmp="diff">إبراز الفرق</button>
+          <button type="button" data-cmp="hold">اضغط مطوّلًا للأصلية</button>
+        </div>
         <div class="filemeta hidden" id="fileMeta"></div>
         <div class="video-error hidden" id="videoError" role="alert">
           <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L2.5 20h19z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r=".7" fill="currentColor" stroke="none"/></svg><span id="videoErrorTitle">هذا الفيديو ما يشتغل بهذا المتصفح</span></h3>
@@ -651,6 +685,10 @@
           </h3>
           <div class="scene-chips hidden" id="sceneChips"></div>
           <ul id="analysisList"></ul>
+          <div class="scene-tips hidden" id="sceneTips">
+            <h4 id="sceneTipsTitle">نصائح لمشهدك</h4>
+            <ul id="sceneTipsList"></ul>
+          </div>
         </div>
       </section>
     </div>
@@ -663,6 +701,7 @@
         <button type="button" data-target="sliders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.5 4.5l1.4 1.4M18.1 18.1l1.4 1.4M19.5 4.5l-1.4 1.4M5.9 18.1l-1.4 1.4"/></svg>تعديل</button>
         <button type="button" data-target="crop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>قص</button>
         <button type="button" data-target="download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M6.5 10.5L12 16l5.5-5.5"/><path d="M4 19h16"/></svg>تنزيل</button>
+        <button type="button" data-target="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7v5l3.5 2"/></svg>سجل</button>
       </nav>
       <!-- 1 enhance -->
       <section class="group active-group" data-group="enhance" aria-label="التحسين">
@@ -722,6 +761,20 @@
           </button>
         </div>
         <p class="level-hint" id="levelHint" aria-live="polite">ارفع صورة وبيفهمها وضوح — نوع المشهد وإضاءتها وألوانها الغالبة — ويعلّم لك الخيار المناسب لصورتك.</p>
+        <div class="level-head">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+          قوالب جاهزة — ضغطة وحدة على حسب مشهدك
+        </div>
+        <div class="templates" id="templateTools" role="group" aria-label="قوالب جاهزة">
+          <button class="template-btn" data-template="night-tiktok" disabled><span class="swatch" style="background:linear-gradient(135deg,#0c142e,#3a4a7e 55%,#e08a4c)"></span>ليلي تيك توك<small>سينمائي ليلي + قص 9:16</small></button>
+          <button class="template-btn" data-template="sunset-cine" disabled><span class="swatch" style="background:linear-gradient(135deg,#2c3a62,#c96a3c 60%,#f0c98a)"></span>غروب سينمائي<small>دفء محفوظ وإضاءة محمية</small></button>
+          <button class="template-btn" data-template="portrait" disabled><span class="swatch" style="background:linear-gradient(135deg,#c9a68e,#e8cdb4 60%,#f4e8d8)"></span>بورتريه طبيعي<small>ألوان هادية بدون تنعيم</small></button>
+          <button class="template-btn" data-template="product" disabled><span class="swatch" style="background:linear-gradient(135deg,#e8e8ec,#b8c4cc 60%,#7a8a94)"></span>منتج نظيف<small>تصفية ووضوح وقص مربع</small></button>
+          <button class="template-btn" data-template="travel" disabled><span class="swatch" style="background:linear-gradient(135deg,#1d7a9e,#34b87a 55%,#f0b84c)"></span>سفر حيوي<small>ألوان غنية بدون صراخ</small></button>
+          <button class="template-btn" data-template="desert" disabled><span class="swatch" style="background:linear-gradient(135deg,#8a5a30,#d19a52 60%,#f0d49a)"></span>صحراء ذهبية<small>رمل وملمس أرض</small></button>
+          <button class="template-btn" data-template="moon" disabled><span class="swatch" style="background:linear-gradient(135deg,#101a3a,#3a4a7e 55%,#d9c99a)"></span>قمر ونجوم<small>سواد عميق وقمر محمي</small></button>
+          <button class="template-btn" data-template="mono" disabled><span class="swatch" style="background:linear-gradient(135deg,#0c0c0c,#5c5c5c 55%,#e2e2e6)"></span>أبيض وأسود فني<small>تباين فيلم وملمس</small></button>
+        </div>
       </section>
 
       <!-- 2 presets -->
@@ -834,7 +887,53 @@
           </button>
           <div class="progress hidden" id="videoProgressWrap"><i id="videoProgress"></i></div>
           <p class="status" id="videoStatus"></p>
+          <div id="videoSaveWrap" class="hidden" style="margin-top:9px">
+            <button class="btn gold" id="videoSaveBtn" type="button" style="width:100%">حفظ الفيديو المصدّر</button>
+          </div>
+          <p class="note">على آيفون وسفاري يشتغل التصدير بوضع متوافق مع الجهاز: حتى 1080p و30fps وكودك MP4 وزر حفظ مباشر بعد التصدير، عشان ما يطلع ملف فاضي أو إطار واحد.</p>
           <p class="note">نفس محركات وضوح والفلاتر وطلبك المكتوب تنطبق على الفيديو: كل إطار يمر بمحلل المشهد ومصحح الألوان والتدرّج السينمائي أو الفلتر المختار وتنقية ضوضاء وحدة وحماية إضاءات على كرت الشاشة عند التصدير (المعاينة تقريبية، والتصدير هو التدرّج الكامل)، والتصدير بأعلى معدل بت يدعمه متصفحك (حتى 40Mbps) وبصيغة MP4 إن دعمها وإلا WebM. التصدير يتم أثناء تشغيل الفيديو مرة وحدة، فلا تغلق الصفحة. تنبيه صادق: تيك توك يعيد ضغط أي فيديو عند الرفع، فالتصدير العالي يقلل الخسارة ولا يلغيها — وفعّل «رفع بجودة عالية» من إعدادات تيك توك. التكبير لـ4K لا يخترع تفاصيل غير موجودة أصلًا.</p>
+        </div>
+        <div class="row" style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px">
+          <button class="btn gold" id="shareBtn" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></svg>
+            <span id="shareLabel">مشاركة مباشرة</span>
+          </button>
+          <button class="btn ghost" id="rememberBtn" type="button" aria-pressed="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+            <span id="rememberLabel">تذكّر إعداداتي: شغال</span>
+          </button>
+        </div>
+        <p class="note">المشاركة ترسل ملفك المحسّن مباشرة من جهازك، والمعاينة سريعة أثناء تحريك المنزلقات ثم ترجع كاملة الجودة عند الإفلات. «تذكّر إعداداتي» يحفظ جودة التصدير وقوة التعديل المفضلة على جهازك فقط للزيارة اللي بعدها — بدون حفظ أي صورة أو فيديو — والتعديلات نفسها تتصفّر نظيف لكل ملف جديد.</p>
+        <button class="btn ghost" id="anotherBtn" disabled style="width:100%;margin-top:12px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+          <span id="anotherLabel">تعديل صورة أو فيديو ثاني</span>
+        </button>
+        <p class="note">خلصت؟ اضغط «تعديل صورة أو فيديو ثاني» وبيبدأ الملف الجديد من الصفر: كل التعديلات والفلاتر والقص والطلب المكتوب تتصفّر، بدون ما يتسرّب أي شي من الملف اللي قبله.</p>
+      </section>
+
+      <!-- 6 history / undo / shortcuts -->
+      <section class="group" data-group="history" aria-label="سجل التعديلات">
+        <h2><span class="gnum">٦</span> السجل والتراجع</h2>
+        <div class="tools c3">
+          <button class="tool" id="undoBtn" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
+            تراجع<small>Ctrl+Z</small>
+          </button>
+          <button class="tool" id="redoBtn" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg>
+            إعادة<small>Ctrl+Shift+Z</small>
+          </button>
+          <button class="tool" id="tipsBtn" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
+            نصائح المشهد
+          </button>
+        </div>
+        <ul class="history-list" id="historyList" aria-live="polite"></ul>
+        <p class="note" id="historyEmpty">سجل تعديلاتك بيظهر هنا، وتقدر تتراجع عن أي خطوة وترجع لها.</p>
+        <div class="kbd-row" aria-label="اختصارات لوحة المفاتيح">
+          <span>Ctrl+Z تراجع</span><span>Ctrl+Shift+Z إعادة</span>
+          <span>E تحسين ذكي</span><span>C قبل/بعد</span><span>D تنزيل</span>
+          <span>1–5 قوة التعديل</span><span>R إعادة تعيين</span>
         </div>
       </section>
     </div>
@@ -853,7 +952,7 @@
 
     <details open>
       <summary>هل صوري وفيديوهاتي تنرفع لأي خادم؟<span class="plus" aria-hidden="true">+</span></summary>
-      <p class="answer">لا. المعالجة كلها تتم <b>داخل متصفح جهازك نفسه</b>، وملفك ما يغادر جهازك ولا ينحفظ عندنا. أول ما تقفل الصفحة يختفي كل شي، وترجع ترفع ملفك من جديد إذا احتجته.</p>
+      <p class="answer">لا. المعالجة كلها تتم <b>داخل متصفح جهازك نفسه</b>، وملفك ما يغادر جهازك ولا ينحفظ عندنا. أول ما تقفل الصفحة يختفي ملفك وتعديلاتك، وترجع ترفعه من جديد إذا احتجته. الشي الوحيد اللي ممكن ينحفظ على جهازك هو إعداداتك المفضلة (جودة التصدير وقوة التعديل) إذا فعّلت «تذكّر إعداداتي»، وتقدر تطفيه أي وقت.</p>
     </details>
 
     <details>
@@ -874,7 +973,7 @@
 
     <details>
       <summary>وش «اكتب تعديلك»؟ ووش محركات وضوح الذكية؟<span class="plus" aria-hidden="true">+</span></summary>
-      <p class="answer">اكتب طلبك بالعربي أو الإنجليزي — مثل «خلها سينمائية دافئة»، «فتّح الظلال وحدة أكثر»، «ألوان فوجي»، «سينمائية بدون صبغة خضراء»، «warm cinematic, no teal» — ووضوح يفهم قصدك وحتى نفيك، وينفّذه ويعرض لك وش فهم بالضبط. وورا الكواليس <b>٣٣ محرك ذكي</b> يشتغلون مع بعض على جهازك ويفهمون صورتك وفيديوك كاملة، مرتبين بأربع مجموعات: <b>فهم الصورة</b> (المشهد، السماء، الأرض، التكوين، الهستوغرام، محلل الأفق والغروب، ومحرك «اكتب تعديلك» اللي يفهم طلبك ونفيك بالعربي والإنجليزي)، <b>الألوان والإضاءة</b> (مصحح الألوان، موازن الأبيض، التشبع الانتقائي، موازن الإضاءة، الظلال، حامي الإضاءات، كاشف الإضاءة الخلفية، النطاق الديناميكي، نقطتا السواد والبياض، حارس الصبغة اللي يمنع الخضرة والتيل عن الرمل والظلال الدافئة)، و<b>التفاصيل والجودة</b> (الحدة، منقّي الضوضاء، كاشف الملمس، كاشف الضوضاء، محلل الجودة، محاكاة الأفلام، الوضوح المحلي، منقّي ضوضاء الألوان) — والمحركات تشتغل بالخلفية بدون ما تزحم الصفحة. و<b>محركات الفيديو</b> (كاشف الكودك، تحليل متعدد الإطارات يرفض الإطارات السوداء، مثبّت الاهتزاز، تنقية زمنية، حارس الوميض، كاشف قطع المشهد، موازن الصوت، وحارس التصدير اللي يتحقق من الإطارات ومعدل البت الفعلي قبل ما يقول «تم»). نفس المحركات والفلاتر وطلبك المكتوب تنطبق على الفيديو عند التصدير بجودة فائقة.</p>
+      <p class="answer">اكتب طلبك بالعربي أو الإنجليزي — مثل «خلها سينمائية دافئة»، «فتّح الظلال وحدة أكثر»، «ألوان فوجي»، «سينمائية بدون صبغة خضراء»، «warm cinematic, no teal» — ووضوح يفهم قصدك وحتى نفيك، وينفّذه ويعرض لك وش فهم بالضبط. وورا الكواليس <b>٣٥ محرك ذكي</b> يشتغلون مع بعض على جهازك ويفهمون صورتك وفيديوك كاملة، مرتبين بأربع مجموعات: <b>فهم الصورة</b> (المشهد، السماء، الأرض، التكوين، الهستوغرام، محلل الأفق والغروب، ومحرك «اكتب تعديلك» اللي يفهم طلبك ونفيك بالعربي والإنجليزي)، <b>الألوان والإضاءة</b> (مصحح الألوان، موازن الأبيض، التشبع الانتقائي، موازن الإضاءة، الظلال، حامي الإضاءات، كاشف الإضاءة الخلفية، النطاق الديناميكي، نقطتا السواد والبياض، حارس الصبغة اللي يمنع الخضرة والتيل عن الرمل والظلال الدافئة)، و<b>التفاصيل والجودة</b> (الحدة، منقّي الضوضاء، كاشف الملمس، كاشف الضوضاء، محلل الجودة، محاكاة الأفلام، الوضوح المحلي، منقّي ضوضاء الألوان، حدة النصوص والأسماء واللوحات، وتناغم الألوان على حسب كل صورة) — والمحركات تشتغل بالخلفية بدون ما تزحم الصفحة. و<b>محركات الفيديو</b> (كاشف الكودك، تحليل متعدد الإطارات يرفض الإطارات السوداء، مثبّت الاهتزاز، تنقية زمنية، حارس الوميض، كاشف قطع المشهد، موازن الصوت، وحارس التصدير اللي يتحقق من الإطارات ومعدل البت الفعلي قبل ما يقول «تم»). نفس المحركات والفلاتر وطلبك المكتوب تنطبق على الفيديو عند التصدير بجودة فائقة.</p>
     </details>
 
     <details>
@@ -884,7 +983,7 @@
 
     <details>
       <summary>هل يشتغل على الجوال واللابتوب وكل الأجهزة؟<span class="plus" aria-hidden="true">+</span></summary>
-      <p class="answer">إي، الموقع مصمم يشتغل على الجوال والتابلت واللابتوب من المتصفح مباشرة، بدون تثبيت أي تطبيق. الصور تشتغل على كل المتصفحات، أما تصدير الفيديو فيعمل أفضل على <b>Chrome وEdge وأندرويد</b>، وسفاري على آيفون قد لا يدعمه.</p>
+      <p class="answer">إي، الموقع مصمم يشتغل على الجوال والتابلت واللابتوب من المتصفح مباشرة، بدون تثبيت أي تطبيق. الصور تشتغل على كل المتصفحات، أما تصدير الفيديو فيعمل أفضل على <b>Chrome وEdge وأندرويد</b>، وسفاري على آيفون يصدّر بوضع متوافق مع الجهاز (حتى 1080p و30fps) مع زر حفظ مباشر بعد التصدير.</p>
     </details>
 
     <details>
@@ -976,7 +1075,7 @@
     "قبل":"Before","بعد":"After","هذا الفيديو ما يشتغل بهذا المتصفح":"This video can't play in this browser",
     "اختر ملف ثاني":"Choose another file","وش سوّى التحسين الذكي؟":"What did Smart Enhance do?",
     "تحسين":"Enhance","فلاتر":"Filters","تعديل":"Adjust","قص":"Crop","تنزيل":"Download",
-    "التحسين":"Enhance","٣٣ محرك ذكي يفهم صورتك وفيديوك كاملة — يشتغلون مع بعض على جهازك":"33 smart engines that understand your photo and video — all working together on your device",
+    "التحسين":"Enhance","٣٥ محرك ذكي يفهم صورتك وفيديوك كاملة — يشتغلون مع بعض على جهازك":"35 smart engines that understand your photo and video — all working together on your device",
     "فهم الصورة":"Scene understanding","7 محركات":"7 engines","10 محركات":"10 engines","8 محركات":"8 engines",
     "محلل المشهد":"Scene analyser","بانتظار صورة":"Waiting for a photo","محلل السماء":"Sky analyser","محلل الأرض":"Ground analyser","محلل التكوين":"Composition analyser",
     "محلل الهستوغرام":"Histogram analyser","محلل الأفق والغروب":"Horizon & sunset analyser","محرك «اكتب تعديلك»":"“Write your edit” engine",
@@ -1011,6 +1110,10 @@
     "عالية":"High","الأصلية حتى 1080p":"Original, up to 1080p","جودة فائقة":"Ultra quality",
     "الأقوى — الافتراضية":"Strongest — default","تيك توك":"TikTok","أقصى حجم — أثقل":"Max size — heavier",
     "تصدير الفيديو بجودة فائقة":"Export video in ultra quality",
+    "تعديل صورة ثانية":"Edit another photo","تعديل فيديو ثاني":"Edit another video",
+    "حفظ الفيديو المصدّر":"Save the exported video",
+    "خلصت؟ اضغط «تعديل صورة أو فيديو ثاني» وبيبدأ الملف الجديد من الصفر: كل التعديلات والفلاتر والقص والطلب المكتوب تتصفّر، بدون ما يتسرّب أي شي من الملف اللي قبله.":"Done? Tap “Edit another file” and the new file starts from zero: every edit, filter, crop and typed request resets, with nothing leaking from the previous file.",
+    "على آيفون وسفاري يشتغل التصدير بوضع متوافق مع الجهاز: حتى 1080p و30fps وكودك MP4 وزر حفظ مباشر بعد التصدير، عشان ما يطلع ملف فاضي أو إطار واحد.":"On iPhone and Safari, export runs in a device-compatible mode: up to 1080p and 30 fps, MP4 codec, and a direct save button after export — so you never get an empty or one-frame file.",
     "نفس محركات وضوح والفلاتر وطلبك المكتوب تنطبق على الفيديو: كل إطار يمر بمحلل المشهد ومصحح الألوان والتدرّج السينمائي أو الفلتر المختار وتنقية ضوضاء وحدة وحماية إضاءات على كرت الشاشة عند التصدير (المعاينة تقريبية، والتصدير هو التدرّج الكامل)، والتصدير بأعلى معدل بت يدعمه متصفحك (حتى 40Mbps) وبصيغة MP4 إن دعمها وإلا WebM. التصدير يتم أثناء تشغيل الفيديو مرة وحدة، فلا تغلق الصفحة. تنبيه صادق: تيك توك يعيد ضغط أي فيديو عند الرفع، فالتصدير العالي يقلل الخسارة ولا يلغيها — وفعّل «رفع بجودة عالية» من إعدادات تيك توك. التكبير لـ4K لا يخترع تفاصيل غير موجودة أصلًا.":"The same Wudooh engines, filters and written requests apply to video: every frame passes through scene analysis, colour correction, the cinematic grade or chosen filter, denoise, sharpening and highlight protection on your GPU at export (the preview is approximate; export is the full grade), at the highest bitrate your browser supports (up to 40 Mbps), as MP4 if supported, otherwise WebM. Export plays the video through once, so don't close the page. Honest note: TikTok recompresses every upload — a high-quality export loses less, it doesn't prevent compression — and enable “upload in high quality” in TikTok settings. 4K upscaling doesn't invent detail that wasn't there.",
     "الأسئلة الشائعة":"Frequently asked questions","كل اللي تحتاج تعرفه قبل ما تحسّن صورتك أو فيديوك.":"Everything you need to know before enhancing your photo or video.",
     "هل صوري وفيديوهاتي تنرفع لأي خادم؟":"Are my photos and videos uploaded to a server?",
@@ -1038,11 +1141,11 @@
     "(لايكا، آيفون زاهي، كلارندون، فسكو A6، لارك) وفلاتر وضوح. بعد رفع صورتك تشوف معاينة كل فلتر على صورتك نفسها قبل ما تختاره، وكل فلتر له منحنى فيلم وتدرّج ظلال وإضاءات وحبيبات وحماية للإضاءات العالية — وتقدر تعدّل عليه بالمنزلقات بعد تطبيقه.":"(Leica Look, iPhone Vivid, Clarendon, VSCO A6, Lark) and Wudooh's own. After uploading you preview every filter on your own photo before choosing; each has a film curve, shadow/highlight tinting, grain and highlight protection — and you can fine-tune with sliders after applying.",
     "وش «اكتب تعديلك»؟ ووش محركات وضوح الذكية؟":"What is “Write your edit”? And what are Wudooh's smart engines?",
     "اكتب طلبك بالعربي أو الإنجليزي — مثل «خلها سينمائية دافئة»، «فتّح الظلال وحدة أكثر»، «ألوان فوجي»، «سينمائية بدون صبغة خضراء»، «warm cinematic, no teal» — ووضوح يفهم قصدك وحتى نفيك، وينفّذه ويعرض لك وش فهم بالضبط. وورا الكواليس":"Write your request in Arabic or English — like “warm cinematic”, “lift the shadows, more detail”, “Fujifilm colours”, “cinematic with no green cast”, «خلها سينمائية دافئة» — and Wudooh understands your intent, even your negations, applies it, and shows exactly what it understood. Behind the scenes,",
-    "٣٣ محرك ذكي":"33 smart engines",
+    "٣٥ محرك ذكي":"35 smart engines",
     "يشتغلون مع بعض على جهازك ويفهمون صورتك وفيديوك كاملة، مرتبين بأربع مجموعات:":"work together on your device and understand your photo and video completely, in four groups:",
     "(المشهد، السماء، الأرض، التكوين، الهستوغرام، محلل الأفق والغروب، ومحرك «اكتب تعديلك» اللي يفهم طلبك ونفيك بالعربي والإنجليزي)":"(scene, face & skin, sky, ground, composition, histogram, real-face detector, horizon & sunset analyser, and the “Write your edit” engine that understands your requests and negations in Arabic and English)",
     "(مصحح الألوان، موازن الأبيض، التشبع الانتقائي، موازن الإضاءة، الظلال، حامي الإضاءات، كاشف الإضاءة الخلفية، النطاق الديناميكي، نقطتا السواد والبياض، حارس الصبغة اللي يمنع الخضرة والتيل عن الرمل والظلال الدافئة)، و":"(colour corrector, white balance, selective saturation, exposure, shadows, highlight protector, backlight detector, dynamic range, black & white points, and the cast guard that keeps green/teal off sand and warm shadows),",
-    "(الحدة، منقّي الضوضاء، كاشف الملمس، كاشف الضوضاء، محلل الجودة، محاكاة الأفلام، الوضوح المحلي، منقّي ضوضاء الألوان) — والمحركات تشتغل بالخلفية بدون ما تزحم الصفحة.":"(sharpness, noise reducer, texture detector, noise detector, quality analyser, film simulation, local clarity, chroma-noise cleaner) — the engines run in the background without cluttering the page.",
+    "(الحدة، منقّي الضوضاء، كاشف الملمس، كاشف الضوضاء، محلل الجودة، محاكاة الأفلام، الوضوح المحلي، منقّي ضوضاء الألوان، حدة النصوص والأسماء واللوحات، وتناغم الألوان على حسب كل صورة) — والمحركات تشتغل بالخلفية بدون ما تزحم الصفحة.":"(sharpness, noise reducer, texture detector, noise detector, quality analyser, film simulation, local clarity, chroma-noise cleaner, text/name/plate sharpening, and per-photo colour harmony) — the engines run in the background without cluttering the page.",
     "و":"and",
     "محركات الفيديو":"video engines",
     "(كاشف الكودك، تحليل متعدد الإطارات يرفض الإطارات السوداء، مثبّت الاهتزاز، تنقية زمنية، حارس الوميض، كاشف قطع المشهد، موازن الصوت، وحارس التصدير اللي يتحقق من الإطارات ومعدل البت الفعلي قبل ما يقول «تم»). نفس المحركات والفلاتر وطلبك المكتوب تنطبق على الفيديو عند التصدير بجودة فائقة.":"(codec detector, multi-frame analysis that rejects black frames, shake stabiliser, temporal denoise, flicker guard, scene-cut detector, audio balancer, and the export guard that verifies frames and actual bitrate before saying “done”). The same engines, filters and written requests apply to video at ultra-quality export.",
@@ -1191,7 +1294,7 @@
     "دفعة أكبر بالتباين والألوان والحدة وفتح الظلال — بس ما يفتّح الصورة زيادة: رفع الإضاءة له حد محسوب على صورتك، والإضاءات العالية محمية من الحرق.":"pushes contrast, colour, sharpness and shadow lift harder — but never over-brightens: exposure lift is capped for your photo and highlights are protected from clipping.",
     "على حسب المشهد: الغروب والصحراء ياخذون سينمائي دافئ يحافظ على لون الرمل وملمس الأرض بدون ما يقلب الظلال خضراء ويحمي إضاءة الغروب، والليلية تاخذ سينمائي بارد بظلال مزرقة هادية وتبقى ليلية. تقدر تختار أي واحد بنفسك، وزر «تحسين ذكي» يطبّق المحدد أو المناسب لصورتك.":"follows the scene: sunset and desert get a warm cinematic grade that keeps sand colour and ground texture, never turns shadows green, and protects the sunset glow; night scenes get a cool cinematic grade with calm blue shadows and stay night. Pick any yourself, or Smart Enhance applies the selected or best-for-you option.",
     "اكتب طلبك بالعربي أو الإنجليزي — مثل «خلها سينمائية دافئة»، «فتّح الظلال وحدة أكثر»، «ألوان فوجي»، «سينمائية بدون صبغة خضراء»، «warm cinematic, no teal» — ووضوح يفهم قصدك وحتى نفيك، وينفّذه ويعرض لك وش فهم بالضبط. وورا الكواليس":"Write your request in Arabic or English — like “warm cinematic”, “lift the shadows”, “Fuji colours”, “cinematic with no green cast”, “warm cinematic, no teal” — and Wudooh understands your intent, even your negations, applies it, and shows exactly what it understood. Behind the scenes,",
-    "٣٣ محرك ذكي":"33 smart engines",
+    "٣٥ محرك ذكي":"35 smart engines",
     "يشتغلون مع بعض على جهازك ويفهمون صورتك وفيديوك كاملة، مرتبين بأربع مجموعات:":"work together on your device and understand your whole photo and video, in four groups:",
     "(المشهد، السماء، الأرض، التكوين، الهستوغرام، محلل الأفق والغروب، ومحرك «اكتب تعديلك» اللي يفهم طلبك ونفيك بالعربي والإنجليزي)،":"(scene, sky, ground, composition, histogram, horizon & sunset analyser, and the “Write your edit” engine that understands your request and negations in Arabic and English),",
     "(مصحح الألوان، موازن الأبيض، التشبع الانتقائي، موازن الإضاءة، الظلال، حامي الإضاءات، كاشف الإضاءة الخلفية، النطاق الديناميكي، نقطتا السواد والبياض، حارس الصبغة اللي يمنع الخضرة والتيل عن الرمل والظلال الدافئة)، و":"(colour corrector, white balance, selective saturation, exposure balancer, shadows, highlight guard, backlight detector, dynamic range, black & white points, and the cast guard that keeps green/teal off sand and warm shadows), and",
@@ -1271,6 +1374,31 @@
   var lastPromptSummary = "";
   var activePresetId = null;
   var pendingSmartLevel = null, analyzingVideo = false, exportStats = null;
+  var rememberSettings = true;      // keep quality/preferred level locally on this device
+  var preferredLevel = null, previewMax = 960; // fast preview while dragging
+  /* settings only (never media): export quality, photo size, preferred
+     strength — stored on the user's own device, restored on next visit */
+  function saveSettings(){
+    try{
+      if(!rememberSettings){ localStorage.removeItem("wudooh-settings"); return; }
+      localStorage.setItem("wudooh-settings",JSON.stringify({
+        videoQuality:videoQuality, exportScale:exportScale,
+        preferredLevel:preferredLevel, remember:true
+      }));
+    }catch(e){}
+  }
+  (function restoreSettings(){
+    try{
+      var raw=localStorage.getItem("wudooh-settings");
+      if(!raw) return;
+      var st=JSON.parse(raw);
+      if(st.remember===false){ rememberSettings=false; return; }
+      if(["high","ultra","tiktok","uhd"].indexOf(st.videoQuality)>-1)
+        videoQuality=st.videoQuality;
+      if(st.exportScale===1||st.exportScale===2) exportScale=st.exportScale;
+      if(LEVEL_LABELS[st.preferredLevel]) preferredLevel=st.preferredLevel;
+    }catch(e){}
+  })();
   function isBlackFrame(a){ return a && a.mean<0.015 && a.detail<1.2; }
   var videoInfo = null; // {codec, ok, duration, fpsEst, motion, shake, cuts} from video engines
 
@@ -1334,11 +1462,11 @@
     {id:"natural", cat:"وضوح", catEn:"Wudooh", name:"طبيعي", en:"Natural", grad:"linear-gradient(135deg,#4a7a5c,#9ab87a 55%,#e8dfbc)",
      b:103,c:106,s:112,sharp:26,warm:2,sh:10, grade:{curve:.3,fade:.01,sh:[-2,2,4],hi:[5,2,-3],vig:.06,grain:0,skin:.8,warmGuard:.9,protect:.8}},
     {id:"night", cat:"وضوح", catEn:"Wudooh", name:"ليلي", en:"Night", grad:"linear-gradient(135deg,#0c142e,#2c3a62 55%,#8a94c2)",
-     b:106,c:112,s:106,sharp:38,warm:-12,sh:26, grade:{curve:.5,fade:.03,sh:[-7,5,13],hi:[7,3,-5],vig:.24,grain:4,blue:8,skin:.6,warmGuard:.7,protect:.85}},
+     b:102,c:108,s:96,sharp:30,warm:-2,sh:8, grade:{curve:.42,fade:0,sh:[-2,1,4],hi:[6,3,-4],vig:.16,grain:2,blue:0,warm:-5,skin:.65,warmGuard:.9,protect:.95,night:1,text:.45}},
     {id:"desert", cat:"وضوح", catEn:"Wudooh", name:"صحراوي", en:"Desert", grad:"linear-gradient(135deg,#8a5a30,#d19a52 55%,#f0d49a)",
      b:102,c:108,s:118,sharp:34,warm:16,sh:8, grade:{curve:.42,fade:.01,sh:[5,2,-3],hi:[12,6,-8],vig:.14,grain:2,warm:12,blue:-6,skin:.7,warmGuard:.95,protect:.85}},
     {id:"moon", cat:"وضوح", catEn:"Wudooh", name:"قمر ونجوم", en:"Moon & Stars", grad:"linear-gradient(135deg,#101a3a,#3a4a7e 55%,#d9c99a)",
-     b:104,c:118,s:102,sharp:44,warm:-16,sh:18, grade:{curve:.6,fade:.02,sh:[-8,5,14],hi:[8,4,-6],vig:.3,grain:3,blue:8,skin:.6,warmGuard:.7,protect:.9}}
+     b:101,c:112,s:98,sharp:36,warm:-6,sh:8, grade:{curve:.5,fade:0,sh:[-3,2,6],hi:[7,3,-5],vig:.22,grain:2,blue:2,warm:-4,skin:.65,warmGuard:.85,protect:.96,night:1,text:.45}}
   ];
 
   var SLIDERS = [
@@ -1366,11 +1494,20 @@
       '<input type="range" id="sl-'+cfg.key+'" aria-label="'+cfg.label+'" min="'+cfg.min+'" max="'+cfg.max+'" step="1" value="'+S[cfg.key]+'" disabled>'+
       '<output id="out-'+cfg.key+'">'+S[cfg.key]+cfg.unit+'</output>';
     slidersBox.appendChild(row);
-    row.querySelector("input").addEventListener("input", function(e){
+    var sliderInput=row.querySelector("input");
+    sliderInput.addEventListener("input", function(e){
       S[cfg.key] = Number(e.target.value);
       $("out-"+cfg.key).textContent = S[cfg.key]+cfg.unit;
       clearPresetActive();
+      previewMax=620; /* fast preview while dragging */
       scheduleRender();
+    });
+    sliderInput.addEventListener("change", function(){
+      previewMax=960; /* full-quality preview on release */
+      scheduleRender();
+    });
+    sliderInput.addEventListener("pointerdown", function(){
+      if(typeof pushHistory==="function") pushHistory(P("تعديل يدوي","Manual adjustment"));
     });
   });
   function syncSliders(){
@@ -1404,7 +1541,7 @@
 
   function filterString(st){
     st = st || S;
-    var sepia = st.warmth > 0 ? (st.warmth/50*0.35) : 0;
+    var sepia = st.warmth > 0 ? (st.warmth/50*0.20) : 0;
     var hue = st.warmth < 0 ? (st.warmth/50*10) : (st.warmth/50*-6);
     return "brightness("+(st.brightness/100)+") contrast("+(st.contrast/100)+
            ") saturate("+(st.saturation/100)+") sepia("+sepia.toFixed(3)+
@@ -1413,10 +1550,10 @@
 
   function setControlsEnabled(on){
     ["smartBtn","compareBtn","resetBtn","changeBtn","sharpenBtn","smartCropBtn","thirdsBtn","rotateBtn",
-     "dlJpg","dlPng","dlVideo","barSmart","barCompare","barDownload","straighten","editReqInput","editReqBtn"].forEach(function(id){
+     "dlJpg","dlPng","dlVideo","barSmart","barCompare","barDownload","straighten","editReqInput","editReqBtn","anotherBtn","shareBtn"].forEach(function(id){
       $(id).disabled = !on;
     });
-    document.querySelectorAll("#presetTools .filter-btn, .crop-btn, .scale-btn, .vq-btn, .level-btn, .editreq-chip").forEach(function(b){ b.disabled = !on; });
+    document.querySelectorAll("#presetTools .filter-btn, .crop-btn, .scale-btn, .vq-btn, .level-btn, .editreq-chip, .template-btn").forEach(function(b){ b.disabled = !on; });
     SLIDERS.forEach(function(cfg){ $("sl-"+cfg.key).disabled = !on; });
   }
 
@@ -1504,6 +1641,8 @@
     if(g && g.protect!==undefined) protect = Math.max(protect, g.protect);
     if(bright>101 || contrast>107) protect = Math.max(protect, 0.5);
     var clarity = opts.clarity!==undefined ? opts.clarity : clarityAmount;
+    var nightGuard = g && g.night ? 1 : 0;
+    var textAmt = g && g.text ? clamp(g.text,0,1) : 0;
     var castGuard = opts.castGuard!==undefined ? opts.castGuard : castGuardAmount;
     var levB = opts.levelsBlack!==undefined ? opts.levelsBlack : levelsBlack;
     var levW = opts.levelsWhite!==undefined ? opts.levelsWhite : levelsWhite;
@@ -1513,11 +1652,11 @@
     if(!opts.sharpOnly){
       /* clarity engine: blurred luminance for local contrast */
       var blurLum=null;
-      if(clarity>0.01 && w>16 && h>16){
+      if((clarity>0.01 || textAmt>0.01) && w>16 && h>16){
         try{
           var tc=document.createElement("canvas"); tc.width=w; tc.height=h;
           var tctx=tc.getContext("2d");
-          tctx.filter="blur("+clamp(w/170,2,9).toFixed(1)+"px)";
+          tctx.filter="blur("+clamp(w/(textAmt>0.01?240:170),2,9).toFixed(1)+"px)";
           tctx.drawImage(ctx.canvas,0,0);
           var bd=tctx.getImageData(0,0,w,h).data;
           blurLum=new Float32Array(w*h);
@@ -1569,13 +1708,19 @@
         }
         if(saturation!==100){
           var gray0=0.299*R+0.587*G+0.114*B, sf=saturation/100;
+          /* vibrance, like a colourist: muted colours gain most, already
+             saturated colours (orange camp light, neon) barely move */
+          if(sf>1) sf=1+(sf-1)*(1.18-0.58*clamp(satC,0,1));
           sf = 1+(sf-1)*skinF;
           R=gray0+(R-gray0)*sf; G=gray0+(G-gray0)*sf; B=gray0+(B-gray0)*sf;
         }
         var lum = (0.299*R+0.587*G+0.114*B)/255;
         if(shadows){
           /* hue-preserving shadow lift: scale the pixel, don't add grey */
-          var lift = shadows * Math.pow(1-clamp(lum,0,1),2) * 0.85;
+          /* toe-shaped lift: true blacks (night sky) stay black, only
+             low-mid shadow texture opens up */
+          var lift = shadows * Math.pow(1-clamp(lum,0,1),2) * 0.85 *
+                     clamp(lum*4.5,0,1);
           var lumPx=Math.max(18,0.299*R+0.587*G+0.114*B);
           var addR=lift*clamp(R/lumPx,0.55,1.45), addG=lift*clamp(G/lumPx,0.55,1.45),
               addB=lift*clamp(B/lumPx,0.55,1.45);
@@ -1584,7 +1729,7 @@
         if(warmth){
           /* warming must not sepia a blue sky; cooling must not kill warm sand */
           var wf = warmth*skinF*(warmth>0 ? (1-coolDom*0.75) : (1-warmGuard*warmDom*0.85));
-          R+=wf*0.5; B-=wf*0.5; G+=wf*0.08;
+          R+=wf*0.32; B-=wf*0.32; G+=wf*0.05;
         }
         if(g){
           if(greenSel){
@@ -1641,11 +1786,60 @@
             if(excess>0) G-=excess*castGuard*0.8*(1-lumG);
           }
         }
-        /* clarity: local contrast around the blurred luminance */
+        /* clarity: local contrast around the blurred luminance.
+           At night it is masked to neutral midtones (cloud texture):
+           sky blacks and saturated orange foreground are left alone. */
         if(blurLum){
           var lumC=(0.299*R+0.587*G+0.114*B)/255;
-          var cd=clamp((lumC-blurLum[py*w+px])*clarity*255*(isSkin?0.35:1),-10,10);
+          var detailPx=lumC-blurLum[py*w+px];
+          var clarW=isSkin?0.35:1;
+          if(nightGuard) clarW*=clamp(lumC*3,0,1)*clamp((0.88-lumC)*3,0,1)*(1-warmDom*0.7);
+          var cd=clamp(detailPx*clarity*255*clarW,-10,10);
           R+=cd; G+=cd; B+=cd;
+          /* text/name sharpening: extra luminance-only local contrast,
+             masked to strong neutral edges (letters/plates/signs) so
+             skin, sand and foliage never get crunchy halos */
+          if(textAmt>0.01 && !isSkin){
+            var edgeMask=clamp((Math.abs(detailPx)-0.015)/0.07,0,1);
+            var neutralW=0.3+0.7*(1-clamp(satC,0,1));
+            var td=clamp(detailPx*255,-24,24)*textAmt*edgeMask*neutralW;
+            R+=td; G+=td; B+=td;
+          }
+        }
+        if(nightGuard){
+          var lumN=(0.299*R+0.587*G+0.114*B)/255;
+          /* tame already-saturated orange (camp light on sand): pull its
+             chroma down without lifting blue into pink */
+          var orangeDom=clamp((R-G-25)/70,0,1)*clamp((G-B-5)/60,0,1)*skinF;
+          if(orangeDom>0.02){
+            var grayN=0.299*R+0.587*G+0.114*B, bBefore=B;
+            var tame=1-0.20*orangeDom;
+            R=grayN+(R-grayN)*tame; G=grayN+(G-grayN)*tame;
+            B=Math.min(grayN+(B-grayN)*tame, bBefore+8);
+          }
+          /* deep sky: darken the darkest neutral/cool pixels a touch and
+             pull purple-blue excess out of them — blacks stay black */
+          if(lumN<0.22 && B>=R-12){
+            var deepW=1-lumN/0.22;
+            var blueExcess=B-Math.max(R,G);
+            if(blueExcess>0) B-=blueExcess*0.38*deepW;
+            if(lumN<0.16){
+              var deepF=0.84+0.16*(lumN/0.16);
+              R*=deepF; G*=deepF; B*=deepF;
+            }
+          }
+        }
+        /* filmic rolloff: near-whites ease toward neutral (no coloured
+           clipping on moon/lamps), deepest shadows lose colour mud */
+        var lumF=(0.299*R+0.587*G+0.114*B)/255;
+        if(lumF>0.74){
+          var hiDesat=clamp((lumF-0.74)/0.26,0,1)*0.30*Math.max(protect,0.35);
+          var grayF=0.299*R+0.587*G+0.114*B;
+          R+=(grayF-R)*hiDesat; G+=(grayF-G)*hiDesat; B+=(grayF-B)*hiDesat;
+        } else if(lumF<0.07){
+          var shDesat=(1-lumF/0.07)*0.16;
+          var grayS=0.299*R+0.587*G+0.114*B;
+          R+=(grayS-R)*shDesat; G+=(grayS-G)*shDesat; B+=(grayS-B)*shDesat;
         }
         /* highlight shoulder: compress near-whites BEFORE clipping, keep hue */
         if(protect>0){
@@ -1691,12 +1885,57 @@
     renderQueued = true;
     requestAnimationFrame(function(){
       renderQueued = false;
-      renderPhoto($("afterCanvas"), 960, true);
-      if(compareOn) renderPhoto($("beforeCanvas"), 960, false);
+      renderPhoto($("afterCanvas"), previewMax, true);
+      if(compareOn) renderPhoto($("beforeCanvas"), previewMax, false);
     });
   }
 
   /* ---------------- compare ---------------- */
+  var compareMode="slider";
+  function renderDiff(){
+    try{
+      var after=$("afterCanvas"), before=$("beforeCanvas"), diff=$("diffCanvas");
+      diff.width=after.width; diff.height=after.height;
+      var dx=diff.getContext("2d");
+      dx.drawImage(after,0,0);
+      var a=dx.getImageData(0,0,diff.width,diff.height);
+      var bc=document.createElement("canvas");
+      bc.width=diff.width; bc.height=diff.height;
+      bc.getContext("2d").drawImage(before,0,0,diff.width,diff.height);
+      var b=bc.getContext("2d").getImageData(0,0,diff.width,diff.height).data;
+      var d=a.data;
+      for(var i=0;i<d.length;i+=4){
+        var dr=Math.abs(d[i]-b[i]), dg=Math.abs(d[i+1]-b[i+1]), db=Math.abs(d[i+2]-b[i+2]);
+        var m=Math.max(dr,dg,db);
+        /* amplified change map: gold where the edit changed most */
+        d[i]=clamp(m*3.2,0,255);
+        d[i+1]=clamp(m*2.1,0,255);
+        d[i+2]=clamp(30+m*0.7,0,255);
+      }
+      dx.putImageData(a,0,0);
+    }catch(e){}
+  }
+  function applyCompareMode(){
+    var show=compareOn && mode==="photo" && !!img;
+    $("cmpModes").classList.toggle("hidden",!show);
+    document.querySelectorAll("#cmpModes button").forEach(function(b){
+      b.classList.toggle("active",b.dataset.cmp===compareMode);
+    });
+    $("diffCanvas").classList.toggle("hidden",!(show&&compareMode==="diff"));
+    $("cmpRange").classList.toggle("hidden",!(show&&compareMode==="slider"));
+    $("cmpLine").classList.toggle("hidden",!(show&&(compareMode==="slider"||compareMode==="side")));
+    $("cmpKnob").classList.toggle("hidden",!(show&&compareMode==="slider"));
+    if(!show) return;
+    if(compareMode==="side"){
+      $("beforeCanvas").style.clipPath="inset(0 0 0 50%)";
+      $("cmpLine").style.right="50%";
+    } else if(compareMode==="diff"){
+      $("beforeCanvas").style.clipPath="inset(0 0 0 100%)";
+      renderDiff();
+    } else if(compareMode==="hold"){
+      $("beforeCanvas").style.clipPath="inset(0 0 0 100%)";
+    } else updateCompare();
+  }
   function setCompare(on){
     compareOn = on;
     $("compareBtn").classList.toggle("active", on && mode==="photo");
@@ -1709,6 +1948,7 @@
     $("tagBefore").classList.toggle("hidden", !show);
     $("tagAfter").classList.toggle("hidden", !show);
     if(show){ renderPhoto($("beforeCanvas"), 1100, false); updateCompare(); }
+    applyCompareMode();
     if(mode==="video"){
       videoShowBefore = on;
       applyVideoFilter();
@@ -1724,6 +1964,34 @@
     $("cmpKnob").style.right = v+"%";
   }
   $("cmpRange").addEventListener("input", updateCompare);
+  document.querySelectorAll("#cmpModes button").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      compareMode=btn.dataset.cmp;
+      applyCompareMode();
+      toast(compareMode==="diff"
+        ? P("إبراز الفرق: الذهبي هو أكثر مكان تغيّر بالتعديل","Difference view: gold marks where the edit changed most")
+        : compareMode==="side"
+        ? P("مقارنة جنبًا إلى جنب: الأصلية والمحسّنة بنفس الإطار","Side-by-side: original and enhanced in one frame")
+        : compareMode==="hold"
+        ? P("اضغط مطوّلًا على الصورة لعرض الأصلية، واتركها للرجوع للمحسّنة","Press and hold the photo to see the original, release for enhanced")
+        : P("مقارنة بالمنزلق","Slider comparison"));
+    });
+  });
+  (function(){
+    var viewer=$("viewer");
+    function holdStart(e){
+      if(compareMode!=="hold"||mode!=="photo"||!compareOn) return;
+      $("beforeCanvas").style.clipPath="inset(0 0 0 0%)";
+    }
+    function holdEnd(){
+      if(compareMode!=="hold"||mode!=="photo"||!compareOn) return;
+      $("beforeCanvas").style.clipPath="inset(0 0 0 100%)";
+    }
+    viewer.addEventListener("pointerdown",holdStart);
+    ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
+      viewer.addEventListener(ev,holdEnd);
+    });
+  })();
 
   /* ---------------- histogram analysis (smart enhance) ---------------- */
   function analyze(source, sw, sh){
@@ -1748,7 +2016,9 @@
     var skinMaskArr=new Uint8Array(W*H);
     var bandMean=new Array(10).fill(0), bandN=new Array(10).fill(0),
         bandOrange=new Array(10).fill(0), bandBlue=new Array(10).fill(0);
-    var shadowR=0, shadowG=0, shadowB=0, shadowN=0;
+    var shadowR=0, shadowG=0, shadowB=0, shadowN=0, textEdges=0;
+    var neuR=0, neuG=0, neuB=0, neuN=0;
+    var rgSum=0, rgSq=0, ybSum=0, ybSq=0;
     for(var i=0,px=0;i<d.length;i+=4,px++){
       var R=d[i],G=d[i+1],B=d[i+2];
       var x=px%W, y=(px/W)|0;
@@ -1778,6 +2048,11 @@
       var band=Math.min(9, Math.floor(y/H*10));
       bandMean[band]+=L; bandN[band]++; if(isOrange)bandOrange[band]++; if(isBlue)bandBlue[band]++;
       if(L<90){ shadowR+=R; shadowG+=G; shadowB+=B; shadowN++; }
+      /* neutral pixels are the honest white-balance reference: orange
+         sand or blue sky must not skew the whole frame's correction */
+      if(sat<0.12 && L>40 && L<220){ neuR+=R; neuG+=G; neuB+=B; neuN++; }
+      var rg=R-G, yb=0.5*(R+G)-B;
+      rgSum+=rg; rgSq+=rg*rg; ybSum+=yb; ybSq+=yb*yb;
       if(isBlue) blueDom++;
       if(isGreen) greenDom++;
       if(isWarm) warmDom++;
@@ -1788,6 +2063,9 @@
         if(y<skinMinY)skinMinY=y; if(y>skinMaxY)skinMaxY=y; }
       if(y < H/3){ topN++; topL+=L; if(isBlue) topBlue++; if(isOrange) topOrange++; }
       if(y >= H*2/3){ botN++; botL+=L; if(isWarm||isOrange) botWarm++; if(R>B+10 && R>=G) botWarmish++; if(L<60) botDark++; }
+      /* text/name-like edges: strong, fairly neutral luminance steps
+         (letters, plates, signs) — saturated foliage/sand texture excluded */
+      if(x>0 && prevL!==null && Math.abs(L-prevL)>26 && sat<0.38 && L>35) textEdges++;
       if(x>0 && prevL!==null){ var de=Math.abs(L-prevL); detailSum+=de; detailN++;
         compX+=x*de; compY+=y*de; compW+=de;
         if(L<70){ darkDetail+=de; darkDetailN++; } }
@@ -1901,6 +2179,15 @@
       blueAboveHorizon: blueAbove, darkBelowHorizon: darkBelow,
       sunsetScore: sunsetScore,
       topBandBlue: ((bandN[0]?bandBlue[0]/bandN[0]:0)+(bandN[1]?bandBlue[1]/bandN[1]:0))/2,
+      textFrac: textEdges/n,
+      neutralFrac: neuN/n,
+      neutralCast: neuN>20 ? (neuB/neuN-neuR/neuN) : 0,
+      colourfulness: (function(){
+        var mRg=rgSum/n, mYb=ybSum/n;
+        var sRg=Math.sqrt(Math.max(0,rgSq/n-mRg*mRg));
+        var sYb=Math.sqrt(Math.max(0,ybSq/n-mYb*mYb));
+        return Math.sqrt(sRg*sRg+sYb*sYb)+0.3*Math.sqrt(mRg*mRg+mYb*mYb);
+      })(),
       shadowCast: shadowN? (shadowG/shadowN-Math.max(shadowR/shadowN,shadowB/shadowN)) : 0,
       srcW: sw, srcH: sh
     };
@@ -1998,6 +2285,21 @@
              warmScene: key==="sunset"||key==="desert"||key==="indoor"||(a.warmFrac>0.34&&veg<0.16) };
   }
 
+  /* Colour-harmony understanding: what colour relationship does THIS
+     photo already have, so the grade strengthens it instead of fighting it */
+  function colourHarmony(a){
+    if(a.orangeFrac>0.02 && (a.blueFrac>0.03 || a.topBlueFrac>0.08 || a.topMean<0.20))
+      return {key:"orange-blue",label:"برتقالي وأزرق متكاملان",labelEn:"Complementary orange & blue"};
+    if(a.warmFrac>0.25 && a.blueFrac<0.05)
+      return {key:"warm-analogous",label:"درجات دافئة متناغمة",labelEn:"Harmonious warm tones"};
+    if(a.blueFrac+a.greenFrac>0.30)
+      return {key:"cool-analogous",label:"درجات باردة متناغمة",labelEn:"Harmonious cool tones"};
+    if(a.hueNeutralFrac>0.45)
+      return {key:"neutral",label:"ألوان محايدة هادية",labelEn:"Calm neutral colours"};
+    if((a.colourfulness||0)>55)
+      return {key:"vivid",label:"ألوان غنية وحيوية",labelEn:"Rich vivid colours"};
+    return {key:"balanced",label:"ألوان متوازنة",labelEn:"Balanced colours"};
+  }
   function sceneLabel(sc){ return LANG==="en" ? (sc.labelEn||sc.label) : sc.label; }
   function sceneColors(sc){ return LANG==="en" ? (sc.colorsEn||sc.colors) : sc.colors; }
   function sceneLight(sc){ return LANG==="en" ? (sc.lightEn||sc.light) : sc.light; }
@@ -2050,6 +2352,8 @@
                  P(scene.light,scene.lightEn),
                  P("الألوان الغالبة: "+scene.colors.join("، "),
                    "Dominant colours: "+scene.colorsEn.join(", "))];
+    var harm=colourHarmony(a);
+    chips.push(P("تناغم الألوان: "+harm.label,"Colour harmony: "+harm.labelEn));
     chips.push(c.hiRisk ? P("إضاءات عالية تحتاج حماية","Highlights need protection")
                         : P("الإضاءات العالية سليمة","Highlights are safe"));
     chips.push(a.darkFrac>0.35 ? P("ظلال عميقة — بنحافظ على ملمسها","Deep shadows — texture preserved")
@@ -2075,6 +2379,7 @@
       var li=document.createElement("li"); li.textContent=pick(t); list.appendChild(li);
     });
     $("analysis").classList.remove("hidden");
+    if(typeof renderSceneTips==="function") renderSceneTips();
   }
   function showAnalysis(title, lines, a, scene){
     lastAnalysisView={title:title,lines:lines,a:a,scene:scene};
@@ -2195,8 +2500,8 @@
         showAnalysis(P("وش فهم وضوح من صورتك؟","What did Wudooh understand from your photo?"), [
           P("مشهدك: "+sceneInfo.label+" — والألوان الغالبة: "+sceneInfo.colors.join("، ")+".",
             "Your scene: "+sceneInfo.labelEn+" — dominant colours: "+sceneInfo.colorsEn.join(", ")+"."),
-          P("محركات وضوح الـ٣٣ قرأت المشهد بالخلفية والأفق والسماء والأرض والظلال والإضاءات والتكوين — بدون أي تعديل وجوه أو تنعيم بشرة.",
-            "Wudooh 33 engines read the scene, horizon, sky, ground, shadows, highlights and composition — with no face editing or skin smoothing at all."),
+          P("محركات وضوح الـ٣٥ قرأت المشهد بالخلفية والأفق والسماء والأرض والظلال والإضاءات والتكوين — بدون أي تعديل وجوه أو تنعيم بشرة.",
+            "Wudooh 35 engines read the scene, horizon, sky, ground, shadows, highlights and composition — with no face editing or skin smoothing at all."),
           P(recommendationReason, recommendationReasonEn||recommendationReason),
           P("اضغط «تحسين ذكي» لتطبيق المناسب، أو اختر قوة ثانية أو فلتر من مكتبة الأفلام — وكلها تتكيّف مع مشهدك وتحمي إضاءاته وملمس ظلاله.",
             "Tap Smart Enhance to apply the best fit, or pick another strength or a film filter — all adapt to your scene and protect its highlights and shadow texture.")
@@ -2206,7 +2511,10 @@
     refreshLevelUI();
   }
   document.querySelectorAll(".level-btn").forEach(function(btn){
-    btn.addEventListener("click", function(){ smartEnhance(btn.dataset.level); });
+    btn.addEventListener("click", function(){
+      if(rememberSettings){ preferredLevel=btn.dataset.level; saveSettings(); }
+      smartEnhance(btn.dataset.level);
+    });
   });
 
   /* Cinematic grade chosen BY the scene — warm scenes stay warm, night stays cool. */
@@ -2217,63 +2525,65 @@
       case "sunset": case "desert":
         return { name:"سينمائي دافئ", nameEn:"Warm cinematic",
           note:"لأن مشهدك "+scene.label+": حافظت على لون الرمل الطبيعي وملمس الأرض، وما حطيت أي تيل أخضر على الظلال الدافئة، وخففت زرقة السماء شوي وحميت إضاءة الغروب من الحرق — تباين فيلم خفيف بس.", noteEn:"Because your scene is "+scene.labelEn+": I kept the natural sand colour and ground texture, put no green teal on the warm shadows, eased the sky blue a little and protected the sunset glow from clipping — just gentle film contrast.",
-          brightness: c.hiRisk?100:101, contrast:104, saturation:Math.min(Math.max(satBase,100),102),
-          warmth:3, shadows:9, sharpness:18,
-          grade:{curve:.38,fade:.012,sh:[5,2,-3],hi:[13,6,-8],vig:.13,grain:3,
+          brightness: c.hiRisk?99:100, contrast:104, saturation:Math.min(Math.max(satBase,100),102),
+          warmth:1, shadows:9, sharpness:18,
+          grade:{curve:.38,fade:.008,sh:[3,1,-2],hi:[7,3,-4],vig:.13,grain:3,
                  warm:9,blue:-7,skin:.75,warmGuard:1,protect:.92} };
       case "night":
         return { name:"سينمائي ليلي بارد", nameEn:"Cool night cinematic",
-          note:"لأن صورتك ليلية: ظلال مزرقة هادية وإضاءات دافئة محفوظة، وخلّيتها ليلية بأجوائها بدون ما أفتّحها لنهار.", noteEn:"Because your photo is a night shot: calm blue shadows and preserved warm lights, kept in its night mood without brightening it into day.",
-          brightness:102, contrast:107, saturation:Math.min(satBase,98),
-          warmth:-4, shadows:10, sharpness:16,
-          grade:{curve:.5,fade:.035,sh:[-7,5,13],hi:[9,4,-6],vig:.26,grain:5,
-                 blue:6,skin:.65,warmGuard:.85,protect:.9} };
+          note:"لأن صورتك ليلية: سواد السماء يبقى عميق بدون صبغة بنفسجية، ووضوح الغيوم يزيد محليًا، والبرتقالي المشبّع يهدأ، والقمر والإضاءات محمية — وتبقى ليلية ما تنقلب نهار.", noteEn:"Because your photo is a night shot: sky blacks stay deep with no purple cast, cloud texture gets local clarity, saturated orange is tamed, and the moon and lights are protected — it stays night, never day.",
+          brightness:100, contrast:106, saturation:Math.min(satBase,95),
+          warmth:0, shadows:6, sharpness:18,
+          grade:{curve:.42,fade:0,sh:[-2,1,4],hi:[6,3,-4],vig:.18,grain:2,
+                 blue:0,warm:-5,skin:.65,warmGuard:.9,protect:.96,night:1} };
       case "people":
         return { name:"سينمائي ألوان طبيعية", nameEn:"Natural-colour cinematic",
           note:"لأن المشهد فيه أشخاص: تباين ناعم وألوان هادية طبيعية بدون أي تنعيم أو تعديل وجوه، وتعتيم أطراف خفيف.", noteEn:"Because the scene has people: soft contrast and calm natural colours with no face smoothing or face editing at all, plus a gentle vignette.",
-          brightness:101, contrast:103, saturation:96,
-          warmth:2, shadows:8, sharpness:12,
-          grade:{curve:.42,fade:.03,sh:[-3,3,7],hi:[9,4,-4],vig:.18,grain:3,
+          brightness:100, contrast:103, saturation:96,
+          warmth:0, shadows:8, sharpness:12,
+          grade:{curve:.42,fade:.02,sh:[-2,2,4],hi:[5,2,-2],vig:.18,grain:3,
                  skin:.92,warmGuard:.9,protect:.88} };
       case "greenery":
         return { name:"سينمائي طبيعة", nameEn:"Nature cinematic",
           note:"لأن مشهدك نخيل وخضرة نهارية: حافظت على لون السعف الطبيعي وزرقة السماء، وعمّقت الأخضر بلمسة خفيفة بدون ما يصير صارخ، وبدون حدة مصطنعة على تفاصيل السعف.", noteEn:"Because your scene is daytime palms and greenery: I kept the natural frond colour and sky blue, deepened the greens with a light touch so they never turn garish, and added no artificial sharpness to the frond detail.",
           brightness:100, contrast:104, saturation:Math.min(Math.max(satBase,98),101),
           warmth:0, shadows:7, sharpness:15,
-          grade:{curve:.48,fade:.02,sh:[-6,6,8],hi:[9,5,-6],vig:.18,grain:3,
+          grade:{curve:.48,fade:.014,sh:[-4,4,5],hi:[5,3,-3],vig:.18,grain:3,
                  green:7,skin:.7,warmGuard:.85,protect:.88} };
       case "sky":
         return { name:"سينمائي سماء", nameEn:"Sky cinematic",
           note:"لأن السماء واسعة: حافظت على تدرّجها وحميت أفتح مناطقها، وخففت الزرقة الزايدة عشان تبقى طبيعية.", noteEn:"Because the sky is wide: I kept its gradient, protected its brightest areas, and eased excess blue so it stays natural.",
-          brightness:c.hiRisk?99:101, contrast:105, saturation:Math.min(satBase,100),
-          warmth:-2, shadows:7, sharpness:14,
-          grade:{curve:.45,fade:.015,sh:[-5,4,9],hi:[10,5,-7],vig:.15,grain:3,
+          brightness:c.hiRisk?99:100, contrast:105, saturation:Math.min(satBase,100),
+          warmth:-1, shadows:7, sharpness:14,
+          grade:{curve:.45,fade:.01,sh:[-3,3,6],hi:[5,3,-3],vig:.15,grain:3,
                  blue:-4,skin:.7,warmGuard:.9,protect:.92} };
       case "bright":
         return { name:"سينمائي نهاري", nameEn:"Daylight cinematic",
           note:"لأن صورتك فاتحة: نزّلت الإضاءة شوي وحميت الإضاءات العالية، وتباين فيلم يعطيها عمق بدون حرق.", noteEn:"Because your photo is bright: I lowered exposure a little, protected the highlights, and added film contrast for depth without clipping.",
           brightness:97, contrast:106, saturation:Math.min(satBase,96),
           warmth:0, shadows:3, sharpness:14,
-          grade:{curve:.55,fade:.02,sh:[-5,4,9],hi:[10,5,-7],vig:.16,grain:3,
+          grade:{curve:.55,fade:.014,sh:[-3,3,6],hi:[5,3,-3],vig:.16,grain:3,
                  skin:.75,warmGuard:.9,protect:.94} };
       case "indoor":
         return { name:"سينمائي دافئ داخلي", nameEn:"Warm indoor cinematic",
           note:"لأن إضاءتك دافئة: وازنت الاصفرار بدون ما أبرّد المشهد، وحافظت على أجوائه وحميت البشرة والإضاءات.", noteEn:"Because your light is warm: I balanced the yellowing without cooling the scene, kept its mood, and protected skin and highlights.",
           brightness:100, contrast:104, saturation:96,
-          warmth:-6, shadows:9, sharpness:14,
-          grade:{curve:.45,fade:.03,sh:[3,2,2],hi:[8,4,-5],vig:.18,grain:4,
+          warmth:-3, shadows:9, sharpness:14,
+          grade:{curve:.45,fade:.02,sh:[2,1,1],hi:[4,2,-2],vig:.18,grain:4,
                  skin:.9,warmGuard:.95,protect:.88} };
       default:
         return { name:"سينمائي متوازن", nameEn:"Balanced cinematic",
           note:"تدرّج فيلم متوازن على حسب ألوان صورتك: ظلال باردة خفيفة ما تلمس الدرجات الدافئة، وإضاءات دافئة محفوظة.", noteEn:"A balanced film grade for your colours: light cool shadows that never touch warm tones, and preserved warm highlights.",
           brightness:100, contrast:105, saturation:satBase,
-          warmth:-2, shadows:7, sharpness:15,
-          grade:{curve:.5,fade:.025,sh:[-6,4,9],hi:[10,5,-7],vig:.18,grain:3,
+          warmth:-1, shadows:7, sharpness:15,
+          grade:{curve:.5,fade:.016,sh:[-4,3,6],hi:[5,3,-3],vig:.18,grain:3,
                  skin:.75,warmGuard:.92,protect:.9} };
     }
   }
 
   function smartEnhance(level, opts){
+    if(!(opts&&opts.silent) && typeof pushHistory==="function")
+      pushHistory(P("تحسين ذكي","Smart enhance"));
     var a, notes = [];
     if(mode==="photo" && img){
       a = analyze(img, img.naturalWidth, img.naturalHeight);
@@ -2302,7 +2612,7 @@
     } else { toast("ارفع ملف أول"); return; }
     var scene = classifyScene(a);
     sceneInfo = scene; lastAnalysis = a;
-    if(!LEVEL_LABELS[level]) level = editLevel || recommendedLevel || "medium";
+    if(!LEVEL_LABELS[level]) level = editLevel || (rememberSettings?preferredLevel:null) || recommendedLevel || "medium";
     editLevel = level;
     var c = classify(a);
 
@@ -2311,33 +2621,64 @@
     /* Luxury grade = small, scene-aware moves like a human colourist.
        No forced brightness/saturation/sharpness floors: a well-exposed
        daytime palm shot needs a touch, not a push. */
-    var targetMean = {night:.38, sunset:.42, desert:.46, people:.46, greenery:.46,
+    var targetMean = {night:.25, sunset:.42, desert:.46, people:.46, greenery:.46,
                       sky:.46, bright:.52, indoor:.45, day:.46}[scene.key] || .45;
     var meanDelta = targetMean - a.mean;
-    var tBright = 100 * (1 + meanDelta*(meanDelta>0?0.45:0.25));
+    var tBright = 100 * (1 + meanDelta*(meanDelta>0?0.28:0.20)); /* capped: never wash the scene out */
     var tContrast = clamp(100 + (0.68 - c.spread)*30, 100, 112);
     var satTarget = scene.key==="people" ? 0.28 : scene.warmScene ? 0.32 : 0.31;
     var tSat = clamp(100 + (satTarget - a.sat)*55, 97, 112);
     if(scene.key==="people") tSat = Math.min(tSat, 106);
     if(a.sat>0.38) tSat = Math.min(tSat, 103);  /* already rich: leave colours alone */
     if(a.sat>0.45) tSat = Math.min(tSat, 100);
+    /* night with already-rich colour (orange camp light): pull back */
+    if(scene.key==="night" && a.sat>0.35) tSat = Math.min(tSat, 96);
+    if(scene.key==="night" && a.sat>0.42) tSat = Math.min(tSat, 94);
+    var harmony = colourHarmony(a);
+    /* colourfulness-aware saturation: rich photos need no push, dull
+       neutral photos can take a little more */
+    if((a.colourfulness||0)>60) tSat=Math.min(tSat,98);
+    else if((a.colourfulness||0)<25 && c.lowSat) tSat=Math.max(tSat,106);
+    if(harmony.key==="orange-blue") tSat=Math.min(tSat,100);
+    /* selective colour moves chosen from this photo's dominant hues */
+    var selBlue = harmony.key==="orange-blue" ? -3 :
+                  (a.blueFrac>0.22 && a.sat<0.30) ? 4 : 0;
+    var selGreen = scene.key==="greenery" ? 7 :
+                   (a.greenFrac>0.14 && a.sat<0.32) ? 5 : 0;
+    var selWarm = scene.key==="night" ? -5 :
+                  a.orangeFrac>0.06 ? -4 :
+                  scene.warmScene ? 3 : 0;
+    /* bright sky over dark ground: exposure must serve the sky */
+    if(a.topMean>0.55 && a.botMean<0.25) tBright=Math.min(tBright,100);
     var cast = a.avgB - a.avgR; // positive = too blue/cold
-    var tWarmth = clamp(Math.round(cast*0.28), -16, 16);
-    if(scene.warmScene) tWarmth = clamp(tWarmth, -3, 10);   // never cool a warm scene
-    if(scene.key==="greenery") tWarmth = clamp(tWarmth, -6, 6); /* never yellow the palms */
-    if(scene.key==="night") tWarmth = clamp(tWarmth, -12, 6); // keep some night blue
-    var tShadows = a.darkFrac > 0.35 ? 16 : a.darkFrac > 0.18 ? 11 : a.darkFrac > 0.08 ? 7 : 3;
+    /* preserve the original white balance: only a whisper of correction,
+       and only when the cast is clearly wrong for the scene — no warm
+       cast is ever added to a neutral photo */
+    /* white balance from neutral pixels when there are enough of them;
+       whole-frame average only as a weak fallback */
+    var wbCast = (a.neutralFrac||0)>0.04 ? a.neutralCast : cast*0.5;
+    var tWarmth = Math.abs(wbCast)<8 ? 0 : clamp(Math.round(wbCast*0.35), -8, 8);
+    if(scene.warmScene) tWarmth = clamp(tWarmth, -2, 4);   // never cool a warm scene, never cook it either
+    if(scene.key==="greenery") tWarmth = clamp(tWarmth, -4, 3); /* never yellow the palms */
+    if(scene.key==="night") tWarmth = clamp(tWarmth, -2, 2); // warm foreground must not cool the whole sky purple
+    var tShadows = scene.key==="night" ? (a.darkFrac > 0.35 ? 8 : 6)
+                 : a.darkFrac > 0.35 ? 16 : a.darkFrac > 0.18 ? 11 : a.darkFrac > 0.08 ? 7 : 3;
     /* foreground identity caps: sunset/night ground stays dark, not lifted grey */
-    var shadowCap = {sunset:12, night:16, desert:16, people:20, indoor:18, greenery:18, sky:16, bright:12}[scene.key] || 20;
+    var shadowCap = {sunset:12, night:9, desert:16, people:20, indoor:18, greenery:18, sky:16, bright:12}[scene.key] || 20;
     /* cast guard + levels engines, chosen by scene */
     castGuardAmount = scene.key==="greenery" ? 0.15 :
       (scene.warmScene || scene.key==="people") ? 0.9 : 0.55;
     levelsBlack = clamp(Math.min(a.p1,0.04)*0.4, 0, 0.02);
     levelsWhite = clamp(Math.max(a.p99,0.96), 0.96, 1);
-    if(scene.key==="sunset"||scene.key==="night") levelsBlack=Math.min(levelsBlack,0.02);
+    if(scene.key==="sunset") levelsBlack=Math.min(levelsBlack,0.02);
+    /* night: a real black point so sky blacks stay deep, not lifted grey */
+    if(scene.key==="night")
+      levelsBlack=clamp(Math.max(a.p1*0.5, a.darkFrac>0.35?0.012:0),0,0.03);
 
     notes.push(P("فهمها وضوح: "+scene.label+" — ألوان غالبة: "+scene.colors.join("، ")+"، و"+scene.light+".",
       "Wudooh understood it: "+scene.labelEn+" — dominant colours: "+scene.colorsEn.join(", ")+", "+scene.lightEn.toLowerCase()+"."));
+    notes.push(P("تناغم ألوان صورتك: "+harmony.label+" — عدّلت الألوان الانتقائية والتشبع على حسبه، وحافظت على توازن الأبيض الأصلي"+((a.neutralFrac||0)>0.04?" (قسته من المناطق المحايدة بصورتك)":"")+" بدون صبغة دافئة أو باردة زائدة.",
+      "Your photo's colour harmony: "+harmony.labelEn+" — selective colours and saturation were tuned to it, and the original white balance was preserved"+((a.neutralFrac||0)>0.04?" (measured from your photo's neutral areas)":"")+" with no added warm or cool cast."));
     if(c.hiRisk) notes.push(P("فيه إضاءات عالية قريبة من الحرق — حميتها بتدرّج ناعم قبل ما تنحرق، وما رفعت الإضاءة فوقها.",
       "Some highlights are close to clipping — I protected them with a soft shoulder before they burn, and did not raise exposure over them."));
     if(a.darkFrac > 0.35) notes.push(P("الظلال عميقة — فتحتها بلطف وبهوية لونها الأصلية عشان يبقى ملمسها، بدون ما تنقلب رمادية أو خضراء باهتة.",
@@ -2362,20 +2703,21 @@
       if(a.detail>14) cleanAmt=Math.min(cleanAmt,0.24);
       else if(a.detail>10) cleanAmt=Math.min(cleanAmt,0.30);
       denoiseAmount = cleanAmt;
-      S.brightness = Math.round(clamp(100+(tBright-100)*0.55, 96, c.hiRisk?101:104));
+      S.brightness = Math.round(clamp(100+(tBright-100)*0.55, 96,
+        scene.key==="night"?102:(c.hiRisk?101:104)));
       S.contrast   = Math.round(clamp(100+(tContrast-100)*0.6, 100, 107));
-      S.saturation = Math.round(clamp(100+(tSat-100)*0.6, 98, 108));
-      S.warmth     = Math.round(clamp(tWarmth*0.7,-14,14));
+      S.saturation = Math.round(clamp(100+(tSat-100)*0.6,
+        scene.key==="night"?92:98, scene.key==="night"?97:108));
+      S.warmth     = Math.round(clamp(tWarmth*0.7,-8,8));
       S.shadows    = Math.round(clamp(tShadows*0.8, 0, shadowCap));
       S.sharpness  = a.detail>14 ? 14 : 22; /* restore edge clarity after cleaning */
       clarityAmount = 0.10;
       protectAmount = .9;
-      activeGrade = { curve:.18, fade:.008,
-        sh: scene.warmScene ? [4,2,-2] : [-3,2,5], hi:[7,3,-4],
-        vig:.03, grain:0,
-        green: scene.key==="greenery" ? 5 : 0,
-        blue: scene.key==="sunset"||scene.key==="sky" ? -3 : 0,
-        warm: scene.warmScene ? 5 : 0,
+      activeGrade = { curve:.18, fade:scene.key==="night"?0:.008,
+        sh: scene.key==="night" ? [-2,1,3] : scene.warmScene ? [2,1,-1] : [-2,1,3],
+        hi:[4,2,-2],
+        vig:.03, grain:0, night:scene.key==="night"?1:0,
+        green: selGreen, blue: selBlue, warm: selWarm,
         skin: scene.key==="people" ? .9 : .75,
         warmGuard:.97, protect:.9 };
       notes.unshift(P("تصفية على حسب مشهدك ("+scene.label+"): تنقية ضوضاء ألوان بنسبة "+Math.round(cleanAmt*100)+"٪ محسوبة من كمية الضوضاء المقاسة"+(a.noise>7?" (عالية)":a.noise>4.5?" (متوسطة)":" (خفيفة)")+"، تنظّف بقع الألوان والتشويش بالظلال وتحفظ ملمس التفاصيل الدقيقة — بدون تنعيم بلاستيكي وبدون ما تتغير ألوان المشهد أو إضاءته إلا بلمسة خفيفة.",
@@ -2388,7 +2730,7 @@
       S.warmth     = cine.warmth;
       S.shadows    = Math.min(cine.shadows, shadowCap);
       S.sharpness  = cine.sharpness;
-      clarityAmount = 0.15;
+      clarityAmount = 0.19;
       activeGrade  = cine.grade;
       protectAmount = cine.grade.protect;
       notes.unshift(P(cine.name+" على حسب صورتك. "+cine.note,
@@ -2399,12 +2741,13 @@
          than the smart/medium edit, never brighter than cinematic either),
          strong gets power from contrast/colour/clarity/sharpness — its
          brightness stays at the medium level instead of washing out. */
-      var capBright = a.mean<0.20 ? 112 : a.mean<0.30 ? 108 : a.mean<0.42 ? 105 : 103;
+      var capBright = a.mean<0.20 ? 106 : a.mean<0.30 ? 104 : a.mean<0.42 ? 103 : 102;
       if(c.hiRisk) capBright = Math.max(100, capBright-3);
       if(a.mean > 0.55) capBright = Math.min(capBright, 100);
-      if(scene.key==="people"||scene.key==="night") capBright = Math.min(capBright, 104);
-      if(scene.key==="sunset") capBright = Math.min(capBright, 102);
-      if(scene.key==="greenery") capBright = Math.min(capBright, 103);
+      if(scene.key==="people") capBright = Math.min(capBright, 102);
+      if(scene.key==="night") capBright = Math.min(capBright, 101);
+      if(scene.key==="sunset") capBright = Math.min(capBright, 101);
+      if(scene.key==="greenery") capBright = Math.min(capBright, 102);
       var medBright = clamp(tBright, 94, capBright); /* no forced brightening floor */
       var medContrast = clamp(tContrast,100,110);
       /* contrast is what inverts the ordering: on a very dark frame a big
@@ -2419,7 +2762,7 @@
       if(c.lowSat) medSat = Math.max(medSat, scene.key==="people" ? 104 : 106);
       if(c.highSat) medSat = Math.min(medSat, 102);
       var medShadows = clamp(Math.max(tShadows, a.darkFrac>0.08?6:3), 0, shadowCap);
-      var medWarmth = clamp(tWarmth,-30,30);
+      var medWarmth = clamp(tWarmth,-12,12);
       if(level==="light"){
         /* never brighter than the smart/medium edit, in either direction */
         S.brightness = medBright>100 ? Math.round(100 + (medBright-100)*0.5)
@@ -2439,16 +2782,22 @@
         /* strong rescues dark frames with real exposure, not just contrast
            (contrast alone made it DARKER than the original on near-black
            sunsets); on bright frames its power stays in colour/clarity */
-        S.brightness = Math.round(Math.min(medBright+(a.mean<0.2?5:a.mean<0.35?3:1),
-                                           a.mean<0.2?capBright+4:capBright+1));
+        S.brightness = scene.key==="night"
+          ? Math.round(Math.min(medBright+1,102))
+          : Math.round(Math.min(medBright+(a.mean<0.2?3:a.mean<0.35?2:1),
+                                           a.mean<0.2?capBright+2:capBright+1));
         S.contrast   = Math.round(Math.min(medContrast+(c.hiRisk?2:4),
                                            a.mean<0.16?106:c.hiRisk?107:112));
-        S.saturation = Math.round(Math.min(medSat+(c.highSat?2:5), c.highSat?106:116));
-        S.warmth     = Math.round(clamp(medWarmth*1.1,-20,20));
-        S.shadows    = Math.round(clamp(medShadows+(a.mean<0.35?8:4), 0,
+        S.saturation = scene.key==="night"
+          ? Math.round(Math.min(medSat,97))
+          : Math.round(Math.min(medSat+(c.highSat?2:5), c.highSat?106:116));
+        S.warmth     = Math.round(clamp(medWarmth*1.1,-12,12));
+        S.shadows    = scene.key==="night"
+          ? Math.round(clamp(medShadows+2,0,shadowCap+2))
+          : Math.round(clamp(medShadows+(a.mean<0.35?8:4), 0,
                                         shadowCap+(a.mean<0.35?6:0)));
-        S.sharpness  = 32;
-        clarityAmount = a.mean<0.26 ? 0.16 : 0.22;
+        S.sharpness  = 36;
+        clarityAmount = a.mean<0.26 ? 0.18 : 0.24;
         protectAmount = .92;
       } else { /* medium */
         S.brightness = Math.round(medBright);
@@ -2456,23 +2805,22 @@
         S.saturation = Math.round(medSat);
         S.warmth     = Math.round(medWarmth);
         S.shadows    = Math.round(medShadows);
-        S.sharpness  = 18;
-        clarityAmount = 0.14;
+        S.sharpness  = 22;
+        clarityAmount = 0.18;
         protectAmount = .85;
       }
       activeGrade = {
         curve: ({ light:.12, medium:.22, strong:.34 }[level]) *
                (a.mean<0.16?0.35:a.mean<0.26?0.5:a.mean<0.4?0.75:c.hiRisk?0.8:1),
-        fade: level==="strong" ? .006 : .012,
+        fade: scene.key==="night" ? 0 : level==="strong" ? .006 : .012,
+        night: scene.key==="night" ? 1 : 0,
         /* warm scenes get warm shadows; cool scenes get a guarded teal that
            the cast guard keeps off neutral/warm foreground */
-        sh: scene.warmScene ? [4,2,-2] : [-4,3,7],
-        hi: [8,4,-5],
+        sh: scene.key==="night" ? [-2,1,3] : scene.warmScene ? [2,1,-1] : [-3,2,5],
+        hi: scene.key==="night" ? [4,2,-2] : [4,2,-2],
         vig: level==="strong" ? (a.mean<0.35?.03:.08) : .04,
         grain: 0,
-        green: scene.key==="greenery" ? 7 : 0,
-        blue: scene.key==="sunset"||scene.key==="sky" ? -3 : 0,
-        warm: scene.warmScene ? 6 : 0,
+        green: selGreen, blue: selBlue, warm: selWarm,
         skin: scene.key==="people" ? .9 : .7,
         warmGuard: .97,
         protect: protectAmount
@@ -2497,7 +2845,7 @@
     if(a.detail<6) S.sharpness=clamp(S.sharpness+6,0,100);
     else if(a.detail>14) S.sharpness=Math.round(S.sharpness*0.55);
     else if(a.detail>10) S.sharpness=Math.round(S.sharpness*0.75);
-    var sharpCap = level==="light" ? 14 : level==="strong" ? 36 : level==="clean" ? 26 : 22;
+    var sharpCap = level==="light" ? 14 : level==="strong" ? 40 : level==="clean" ? 28 : 26;
     S.sharpness=clamp(S.sharpness,0,sharpCap);
     if(a.detail>14) notes.push(P("تفاصيل مشهدك الدقيقة غنية أصلًا، فخففت الحدة والتنقية عشان ما تطلع هالات ولا تنمسح التفاصيل.",
       "Your scene already has rich fine detail, so I eased sharpness and cleaning so no halos appear and detail is not smeared."));
@@ -2508,6 +2856,22 @@
          photo is cleaned even when the user picked light/medium/cinematic */
       denoiseAmount=clamp(denoiseAmount+clamp((a.noise-4)/90,0,.13),0,.30);
       if(a.detail>14 && scene.key!=="night") denoiseAmount=Math.min(denoiseAmount,.07);
+      if(scene.key==="night") denoiseAmount=Math.min(denoiseAmount,.16);
+    }
+    if(scene.key==="night"){
+      /* cloud clarity + moon/highlight protection, sky blacks untouched */
+      clarityAmount=Math.max(clarityAmount, level==="light"?.10:.18);
+      protectAmount=Math.max(protectAmount,.95);
+      if(activeGrade) activeGrade.night=1;
+      notes.push(P("حارس الليل شغال: سواد السماء عميق بدون رفع بنفسجي، وضوح محلي على الغيوم والرمل بس، البرتقالي المشبّع مهدّى، والقمر والإضاءات محمية من الحرق.",
+        "Night guard is on: sky blacks stay deep with no purple lift, local clarity only on clouds and sand texture, saturated orange tamed, and the moon and lights protected from clipping."));
+    }
+    /* text/name sharpening: only when text-like edges are actually there */
+    var textAmt=clamp(((a.textFrac||0)-0.005)*22,0,.65);
+    if(textAmt>0.08 && activeGrade){
+      activeGrade.text=Math.max(activeGrade.text||0,textAmt);
+      notes.push(P("رصدنا مناطق تشبه النصوص أو الأسماء أو اللوحات، فزدنا حدتها وتباينها المحلي هناك بس — بدون حدة مصطنعة على باقي الصورة.",
+        "We detected text/name/plate-like regions, so we raised sharpness and local contrast only there — no artificial crunch on the rest of the photo."));
     }
     notes.push(P("منقّي ضوضاء الألوان اشتغل بنسبة "+Math.round(denoiseAmount*100)+"٪: ينظّف بقع الألوان بالظلال ويحفظ ملمس التفاصيل، مع وضوح محلي "+Math.round(clarityAmount*100)+"٪ يبرز العمق بدون حدة مصطنعة.",
       "Chroma-noise cleaner ran at "+Math.round(denoiseAmount*100)+"%: it cleans colour speckle in shadows and keeps detail texture, with "+Math.round(clarityAmount*100)+"% local clarity for depth without artificial sharpness."));
@@ -2530,6 +2894,61 @@
       : P("تم التعديل «"+LEVEL_LABELS[level]+"» بما يناسب مشهدك — حرّك مؤشر المقارنة وشوف الفرق",
           "“"+LEVEL_LABELS_EN[level]+"” edit applied to suit your scene — drag the comparison slider and see the difference"));
   }
+
+  /* ---------------- one-tap templates (scene-aware) ---------------- */
+  var TEMPLATES={
+    "night-tiktok":{label:P("قالب ليلي تيك توك","Night TikTok template"),level:"cinematic",crop:"9:16",
+      apply:function(){ if(activeGrade){activeGrade.night=1;activeGrade.text=Math.max(activeGrade.text||0,.55);}
+        protectAmount=Math.max(protectAmount,.95);
+        if(mode==="video"){ videoQuality="tiktok"; updateVideoQualityInfo(); } }},
+    "sunset-cine":{label:P("قالب غروب سينمائي","Sunset cinematic template"),level:"cinematic",
+      apply:function(){ S.saturation=clamp(S.saturation+3,60,130); protectAmount=Math.max(protectAmount,.94); }},
+    "portrait":{label:P("قالب بورتريه طبيعي","Natural portrait template"),level:"medium",
+      apply:function(){ S.saturation=clamp(Math.min(S.saturation,102),60,130);
+        S.warmth=clamp(S.warmth,-4,4); S.sharpness=clamp(Math.min(S.sharpness,20),0,100); }},
+    "product":{label:P("قالب منتج نظيف","Clean product template"),level:"clean",crop:"1:1",
+      apply:function(){ S.brightness=clamp(S.brightness+2,80,112);
+        S.contrast=clamp(S.contrast+4,80,140); clarityAmount=Math.max(clarityAmount,.20); }},
+    "travel":{label:P("قالب سفر حيوي","Vivid travel template"),level:"medium",
+      apply:function(){ S.saturation=clamp(S.saturation+9,60,140);
+        clarityAmount=Math.max(clarityAmount,.20); }},
+    "desert":{label:P("قالب صحراء ذهبية","Golden desert template"),preset:"desert",
+      apply:function(){ S.saturation=clamp(Math.min(S.saturation,110),60,140);
+        S.warmth=clamp(Math.min(S.warmth,10),-20,20); }},
+    "moon":{label:P("قالب قمر ونجوم","Moon & stars template"),preset:"moon",
+      apply:function(){ if(activeGrade)activeGrade.night=1;
+        protectAmount=Math.max(protectAmount,.96); }},
+    "mono":{label:P("قالب أبيض وأسود فني","Artistic B&W template"),preset:"ilford",
+      apply:function(){ S.contrast=clamp(S.contrast+6,80,150); }}
+  };
+  function applyTemplate(id){
+    var tpl=TEMPLATES[id];
+    if(!tpl||!hasMedia()){ toast("ارفع صورة أو فيديو أول"); return; }
+    if(exportingVideo){ toast(P("التصدير شغال — انتظر يخلص","Export is running — wait for it")); return; }
+    pushHistory(tpl.label);
+    if(tpl.preset){
+      var p=presetById(tpl.preset);
+      if(p) applyPreset(p,null,true);
+    } else {
+      smartEnhance(tpl.level||"medium",{silent:true});
+    }
+    if(tpl.apply) tpl.apply();
+    if(tpl.crop && mode==="photo"){
+      cropRatio=tpl.crop; cropCenter={x:.5,y:.5};
+      document.querySelectorAll(".crop-btn").forEach(function(b){
+        b.classList.toggle("active",b.dataset.crop===tpl.crop);
+      });
+    }
+    clearPresetActive();
+    syncSliders(); scheduleRender();
+    if(mode==="photo" && !compareOn) setCompare(true);
+    else if(mode==="photo") applyCompareMode();
+    toast(P("تم تطبيق "+pick(tpl.label)+" على حسب مشهدك — تقدر تتراجع أو تعدّل بالمنزلقات",
+            pick(tpl.label)+" applied for your scene — undo or fine-tune with sliders"));
+  }
+  document.querySelectorAll(".template-btn").forEach(function(btn){
+    btn.addEventListener("click",function(){ applyTemplate(btn.dataset.template); });
+  });
 
   /* ---------------- film filter library ---------------- */
   function clearPresetActive(){
@@ -2586,6 +3005,8 @@
     });
   }
   function applyPreset(p, btn, silent){
+    if(!silent && typeof pushHistory==="function")
+      pushHistory(P("فلتر "+p.name,"Filter "+p.en));
     S.brightness=p.b; S.contrast=p.c; S.saturation=p.s;
     S.sharpness=p.sharp; S.warmth=p.warm; S.shadows=p.sh;
     activeGrade = cloneGrade(p.grade);
@@ -2600,6 +3021,12 @@
         denoiseAmount=Math.min(denoiseAmount,.07);
     }
     clarityAmount = lastAnalysis && lastAnalysis.detail>14 ? .08 : .14;
+    if(activeGrade && lastAnalysis){
+      var pText=clamp(((lastAnalysis.textFrac||0)-0.005)*22,0,.65);
+      if(pText>0.08) activeGrade.text=Math.max(activeGrade.text||0,pText);
+      if(sceneInfo && sceneInfo.key==="night" && (p.id==="night"||p.id==="moon"))
+        activeGrade.night=1;
+    }
     castGuardAmount = sceneInfo && sceneInfo.key==="greenery" ? 0.15 : 0.8;
     if(lastAnalysis){
       levelsBlack = clamp(Math.min(lastAnalysis.p1,0.05)*0.5,0,0.03);
@@ -2652,6 +3079,7 @@
     if(!hasMedia()){ toast("ارفع صورة أو فيديو أول"); return; }
     var text=(raw||"").trim();
     if(!text){ toast("اكتب تعديلك أول — مثال: خلها سينمائية دافئة"); return; }
+    if(typeof pushHistory==="function") pushHistory(P("طلب مكتوب: "+text.slice(0,28),"Written request"));
     var t=normalizeEditText(text);
     function has(){ for(var i=0;i<arguments.length;i++) if(t.indexOf(arguments[i])>-1) return true; return false; }
     var mult = has("مره","جدا","كثير","بقوه","اقصى","maximum","extreme","very","much","super") ? 1.6 :
@@ -2679,6 +3107,7 @@
     var negClean = negated(["تصفيه","تنقيه","نظف","clean","denoise"]);
     var negShadow= negated(["ظلال","shadow"]);
     var negBrighten = negated(["تفتيح","اضاءه اكثر","brighten","brighter"]);
+    var negText = negated(["نص","كتابه","اسم","لوحه","لافته","حروف","text","writing","name","plate","sign","letters"]);
     /* contradictory pairs: the LAST thing the user asked for wins */
     function posOf(words){
       var best=-1;
@@ -2869,6 +3298,13 @@
       adj("حدة وتفاصيل أكثر",function(){ S.sharpness=clamp(S.sharpness+Math.round(30*mult),0,100); });
     if(skinSmoothAsk && !negSmooth)
       adj("بدون تنعيم بشرة — وضوح ما يعدّل الوجوه، طبّقنا تحسينًا طبيعيًا عامًا",function(){});
+    var wantText=has("نص","كتابه","الاسم","اسم","لوحه","لافته","حروف","text","writing","name","plate","sign","letters") && !negText;
+    if(wantText)
+      adj("حدة النصوص والأسماء واللوحات فقط — تباين محلي على الحروف بدون حدة مصطنعة على باقي المشهد",function(){
+        if(!activeGrade) activeGrade={curve:.25,protect:.9,warmGuard:.9};
+        activeGrade.text=clamp(Math.max(activeGrade.text||0,.55)+.3*mult,0,1);
+        clarityAmount=Math.max(clarityAmount,.14);
+      });
     if(has("عيون","eyes","eye detail"))
       adj("حدة تفاصيل عامة بدون تعديل وجوه",function(){
         S.sharpness=clamp(S.sharpness+Math.round(18*mult),0,100); });
@@ -2890,6 +3326,23 @@
     if(has("خضره","طبيعه","green","nature") && !negGreen) adj("خضرة أعمق",function(){
       if(!activeGrade) activeGrade={curve:.35,protect:.85,warmGuard:.85};
       activeGrade.green=(activeGrade.green||0)+14; S.saturation=clamp(S.saturation+8,40,190); });
+    if(has("تناغم","انسجام الالوان","توازن الالوان","harmony","colour balance","color balance"))
+      adj("تناغم ألوان على حسب صورتك — ألوان انتقائية وتوازن أبيض محفوظ",function(){
+        if(!activeGrade) activeGrade={curve:.25,protect:.9,warmGuard:.95};
+        var ha=lastAnalysis;
+        if(ha){
+          var hh=colourHarmony(ha);
+          if(hh.key==="orange-blue"){ activeGrade.blue=-3; activeGrade.warm=-4;
+            S.saturation=clamp(Math.min(S.saturation,102),40,190); }
+          else if(hh.key==="warm-analogous"){ activeGrade.warm=3; }
+          else if(hh.key==="cool-analogous"){ activeGrade.blue=3; activeGrade.green=3; }
+          else if(hh.key==="neutral"){ S.saturation=clamp(S.saturation+6,40,190); }
+          else if(hh.key==="vivid"){ S.saturation=clamp(Math.min(S.saturation,100),40,190); }
+          if((ha.neutralFrac||0)>0.04 && Math.abs(ha.neutralCast)>=8)
+            S.warmth=clamp(Math.round(ha.neutralCast*0.35),-8,8);
+          else S.warmth=clamp(S.warmth,-4,4);
+        }
+      });
     if(has("احمر","red")) adj("إبراز الأحمر",function(){
       if(!activeGrade) activeGrade={curve:.3,protect:.85,warmGuard:.9};
       activeGrade.warm=(activeGrade.warm||0)+10; });
@@ -2947,7 +3400,10 @@
     if(negSat){ S.saturation=clamp(Math.min(S.saturation,104),40,190);
       understood.push("ألوان بدون تشبع زائد"); }
     if(negSharp){ S.sharpness=Math.min(S.sharpness,20); clarityAmount=Math.min(clarityAmount,.12);
+      if(activeGrade) activeGrade.text=0;
       understood.push("بدون حدة مصطنعة"); }
+    if(negText && activeGrade){ activeGrade.text=0;
+      understood.push("بدون حدة نصوص أو أسماء"); }
     if(negFade && activeGrade){ activeGrade.fade=0; understood.push("بدون بهتان"); }
     if(negCine){
       if(!baseDone && !hasExistingEdit) base("medium");
@@ -2978,7 +3434,7 @@
     if(!understood.length){
       showAnalysis(P("وش فهم وضوح من طلبك؟","What did Wudooh understand from your request?"),[
         P("طلبك: «"+text+"»","Your request: “"+text+"”"),
-        P("ما فهمت منه تعديل واضح بعد — جرّب كلمات مثل: سينمائية دافئة، سينمائية بدون صبغة خضراء، فتّح الظلال، ألوان فوجي، كوداك، أبيض وأسود، حدة أكثر، غروب أقوى، أو بالإنجليزي: warm cinematic, no teal.",
+        P("ما فهمت منه تعديل واضح بعد — جرّب كلمات مثل: سينمائية دافئة، سينمائية بدون صبغة خضراء، فتّح الظلال، ألوان فوجي، كوداك، أبيض وأسود، حدة أكثر، وضّح النص والاسم، غروب أقوى، أو بالإنجليزي: warm cinematic, no teal, sharpen the text.",
           "No clear edit understood yet — try words like: warm cinematic, cinematic with no green cast, lift the shadows, Fujifilm colours, Kodak, black and white, more sharpness, stronger sunset, or in Arabic: سينمائية دافئة."),
         P("الفهم والتنفيذ يتمّان على جهازك، وطلبك ما ينرسل لأي مكان.",
           "Understanding and applying happen on your device; your request is never sent anywhere.")
@@ -3017,6 +3473,7 @@
   /* ---------------- crop / rotate / thirds ---------------- */
   document.querySelectorAll(".crop-btn").forEach(function(btn){
     btn.addEventListener("click", function(){
+      pushHistory(P("قص "+btn.dataset.crop,"Crop "+btn.dataset.crop));
       cropRatio = btn.dataset.crop;
       cropCenter = {x:.5,y:.5};
       document.querySelectorAll(".crop-btn").forEach(function(b){ b.classList.toggle("active", b===btn); });
@@ -3065,6 +3522,7 @@
     this.classList.toggle("active", !t.classList.contains("hidden"));
   });
   $("rotateBtn").addEventListener("click", function(){
+    pushHistory(P("تدوير","Rotate"));
     rotation90=(rotation90+1)%4;
     scheduleRender();
     if(compareOn) renderPhoto($("beforeCanvas"),960,false);
@@ -3083,13 +3541,19 @@
   $("compareBtn").addEventListener("click", toggleCompare);
   $("barCompare").addEventListener("click", toggleCompare);
   $("sharpenBtn").addEventListener("click", function(){
+    pushHistory(P("حدة إضافية","Extra sharpness"));
     S.sharpness=clamp(S.sharpness+12,0,100);
     clarityAmount=clamp(clarityAmount+.06,0,.35);
+    if(lastAnalysis && (lastAnalysis.textFrac||0)>0.009){
+      if(!activeGrade) activeGrade={curve:.2,protect:.85,warmGuard:.9};
+      activeGrade.text=clamp((activeGrade.text||0)+.25,0,1);
+    }
     syncSliders(); scheduleRender();
     toast(P("الحدة الآن "+S.sharpness+" مع وضوح محلي "+Math.round(clarityAmount*100)+"٪",
       "Sharpness now "+S.sharpness+" with "+Math.round(clarityAmount*100)+"% local clarity"));
   });
   $("resetBtn").addEventListener("click", function(){
+    pushHistory(P("قبل إعادة التعيين","Before reset"));
     resetEdits();
     if(mode==="photo") scheduleRender(); else applyVideoFilter();
     toast(P("رجعنا للأصلية — كل القيم والفلاتر والقص تصفّرت","Back to the original — all values, filters and crop reset"));
@@ -3100,6 +3564,7 @@
   document.querySelectorAll(".scale-btn").forEach(function(btn){
     btn.addEventListener("click", function(){
       exportScale=Number(btn.dataset.scale);
+      saveSettings();
       document.querySelectorAll(".scale-btn").forEach(function(b){b.classList.toggle("active",b===btn);});
     });
   });
@@ -3193,7 +3658,7 @@
       if(mode==="video") v.style.filter=videoShowBefore?"none":filterString();
       return;
     }
-    var longEdge=Math.min(720,Math.max(v.videoWidth,v.videoHeight));
+    var longEdge=Math.min(IS_IOS?540:720,Math.max(v.videoWidth,v.videoHeight));
     var sc=longEdge/Math.max(v.videoWidth,v.videoHeight);
     var plan={w:even(v.videoWidth*sc),h:even(v.videoHeight*sc),
       sw:v.videoWidth,sh:v.videoHeight,denoise:adaptiveVideoDenoise(0.10),stab:false,
@@ -3307,6 +3772,7 @@
   document.querySelectorAll(".vq-btn").forEach(function(btn){
     btn.addEventListener("click", function(){
       videoQuality=btn.dataset.vq;
+      saveSettings();
       updateVideoQualityInfo();
       if(videoQuality==="uhd") toast(P("وضع 4K: أقصى حجم، ملف أثقل وتصدير أبطأ",
         "4K mode: maximum size, heavier file, slower export"));
@@ -3319,7 +3785,7 @@
      Returns a draw(video) function, or null if WebGL is unavailable. */
   function makeGLRenderer(canvas, plan, eff){
     var gl=null;
-    try{ gl=canvas.getContext("webgl",{preserveDrawingBuffer:false,antialias:false}) ||
+    try{ gl=canvas.getContext("webgl",{preserveDrawingBuffer:!!plan.preserve,antialias:false}) ||
              canvas.getContext("experimental-webgl"); }catch(e){}
     if(!gl) return null;
     var vsrc="attribute vec2 p;varying vec2 uv;void main(){uv=p*0.5+0.5;gl_Position=vec4(p,0.,1.);}";
@@ -3327,7 +3793,7 @@
       "precision highp float;varying vec2 uv;uniform sampler2D tex;uniform sampler2D prevTex;",
       "uniform vec2 texel;uniform float bright,contrast,sat,warm,shadow,sharp,denoise;",
       "uniform float curve,fade,bw,vig,greenSel,blueSel,warmSel,protect,warmGuard,skinProt;",
-      "uniform float clarity,castGuard,levB,levW;",
+      "uniform float clarity,castGuard,levB,levW,nightGuard,textSharp;",
       "uniform vec3 shTint,hiTint;",
       "uniform vec4 fit;", // xy: uv offset, zw: uv scale (letterbox for TikTok)
       "uniform float temporal,flicker,rotMode,stabOn;uniform vec2 uvShift;",
@@ -3358,13 +3824,16 @@
       " col=(col-levB)/max(levW-levB,0.5);",
       " col*=bright*flicker;",
       " col=(col-0.5)*contrast+0.5;",
-      " col=mix(vec3(lum(col)),col,sat);",
-      " float lift=shadow*pow(1.-clamp(lum(col),0.,1.),2.)*0.0035;",
+            " float satF=sat;",
+      " if(satF>1.){ float mx0=max(col.r,max(col.g,col.b)); float mn0=min(col.r,min(col.g,col.b));",
+      "   float satPx0=mx0>0.001?(mx0-mn0)/mx0:0.; satF=1.+(satF-1.)*(1.18-0.58*clamp(satPx0,0.,1.)); }",
+      " col=mix(vec3(lum(col)),col,satF);",
+      " float lift=shadow*pow(1.-clamp(lum(col),0.,1.),2.)*0.0035*clamp(lum(col)*4.5,0.,1.);",
       " float lumPx=max(0.07,lum(col));",
       " col+=lift*clamp(col/lumPx,0.55,1.45);",
       " float coolDom0=clamp((col.b-col.r+0.04)/0.27,0.,1.);",
       " float wf=warm*(warm>0.?1.-coolDom0*0.75:1.);",
-      " col.r+=wf*0.0022;col.b-=wf*0.0022;col.g+=wf*0.0005;",
+      " col.r+=wf*0.0014;col.b-=wf*0.0014;col.g+=wf*0.0003;",
       " float lum0=lum(col);",
       " float warmDom=clamp((col.r-col.b-0.07)/0.35,0.,1.);",
       " float skinF=1.;",
@@ -3383,7 +3852,29 @@
       " if(castGuard>0. && lum(col)<0.45 && col.g>col.r+0.02 && col.g>col.b+0.01){",
       "   float excess=col.g-max(col.r,col.b)-0.016;",
       "   if(excess>0.) col.g-=excess*castGuard*0.8*(1.-lum(col)); }",
-      " col+=clamp(lum(col)-lum(blur),-0.05,0.05)*clarity;",
+      " float detailPx=lum(col)-lum(blur);",
+      " float clarW=1.;",
+      " if(nightGuard>0.5) clarW=clamp(lum(col)*3.,0.,1.)*clamp((0.88-lum(col))*3.,0.,1.)*(1.-warmDom*0.7);",
+      " col+=clamp(detailPx,-0.05,0.05)*clarity*clarW;",
+      " if(textSharp>0.01){",
+      "   float satPx=(max(col.r,max(col.g,col.b))-min(col.r,min(col.g,col.b)))/max(max(col.r,max(col.g,col.b)),0.001);",
+      "   float edgeMask=clamp((abs(detailPx)-0.015)/0.07,0.,1.);",
+      "   col+=clamp(detailPx,-0.09,0.09)*textSharp*edgeMask*(0.3+0.7*(1.-clamp(satPx,0.,1.)))*skinF; }",
+      " if(nightGuard>0.5){",
+      "   float orangeDom=clamp((col.r-col.g-0.10)/0.27,0.,1.)*clamp((col.g-col.b-0.02)/0.24,0.,1.)*skinF;",
+      "   if(orangeDom>0.02){ float grayN=lum(col); float bBefore=col.b; float tame=1.-0.20*orangeDom;",
+      "     col.r=grayN+(col.r-grayN)*tame; col.g=grayN+(col.g-grayN)*tame;",
+      "     col.b=min(grayN+(col.b-grayN)*tame,bBefore+0.03); }",
+      "   float lumN=lum(col);",
+      "   if(lumN<0.22 && col.b>=col.r-0.05){ float deepW=1.-lumN/0.22;",
+      "     float blueExcess=col.b-max(col.r,col.g);",
+      "     if(blueExcess>0.) col.b-=blueExcess*0.38*deepW;",
+      "     if(lumN<0.16) col*=0.84+0.16*(lumN/0.16); }",
+      " }",
+      " float lumF=lum(col);",
+      " if(lumF>0.74){ float hiDesat=clamp((lumF-0.74)/0.26,0.,1.)*0.30*max(protect,0.35);",
+      "   col=mix(col,vec3(lumF),hiDesat); }",
+      " else if(lumF<0.07){ col=mix(col,vec3(lumF),(1.-lumF/0.07)*0.16); }",
       " float lum2=lum(col);",
       " if(protect>0. && lum2>0.72){ float over=lum2-0.72; float target=min(0.72+over*(1.-protect*0.30*over/(over+0.1)),0.985); col*=target/max(lum2,0.001); }",
       " vec2 dxy=(uv-0.5)*2.; float dist=length(dxy);",
@@ -3437,6 +3928,7 @@
     uni("protect",gr.protect!==undefined?gr.protect:(eff.grade?0.7:0));
     uni("warmGuard",gr.warmGuard||0); uni("skinProt",gr.skin||0);
     uni("clarity",eff.clarity||0); uni("castGuard",eff.castGuard||0);
+    uni("nightGuard",gr.night?1:0); uni("textSharp",gr.text||0);
     uni("levB",eff.levelsBlack||0); uni("levW",eff.levelsWhite!==undefined?eff.levelsWhite:1);
     var shT=gr.sh||[0,0,0], hiT=gr.hi||[0,0,0];
     gl.uniform3f(gl.getUniformLocation(prog,"shTint"),shT[0],shT[1],shT[2]);
@@ -3461,6 +3953,7 @@
       uni("protect",g2.protect!==undefined?g2.protect:(nEff.grade?0.7:0));
       uni("warmGuard",g2.warmGuard||0); uni("skinProt",g2.skin||0);
       uni("clarity",nEff.clarity||0); uni("castGuard",nEff.castGuard||0);
+      uni("nightGuard",g2.night?1:0); uni("textSharp",g2.text||0);
       uni("levB",nEff.levelsBlack||0); uni("levW",nEff.levelsWhite!==undefined?nEff.levelsWhite:1);
       var s2=g2.sh||[0,0,0], h2=g2.hi||[0,0,0];
       gl.uniform3f(gl.getUniformLocation(prog,"shTint"),s2[0],s2[1],s2[2]);
@@ -3556,6 +4049,10 @@
       return best;
     }catch(e){ return 0; }
   }
+  var IS_IOS=/iP(hone|ad|od)/.test(navigator.userAgent) ||
+    (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+  var IS_SAFARI=IS_IOS || (/Safari\//.test(navigator.userAgent) &&
+    !/Chrome|Chromium|Edg|OPR|CriOS|FxiOS/.test(navigator.userAgent));
   var audioCtx=null, audioNodes=null;
   function processedAudioTrack(v){
     /* Audio loudness engine: analyse RMS, ride a gain toward a sane level,
@@ -3604,7 +4101,18 @@
       return;
     }
     var plan=videoPlan();
-    if(attempt===2){
+    /* iOS Safari export path: MediaRecorder/captureStream there freeze on
+       manual requestFrame, detached WebGL canvases without a preserved
+       drawing buffer, 60fps/very-high-bitrate encodes, and video routed
+       through a suspended WebAudio graph (playback clock never advances:
+       exactly the "captured 1 frame" failure). Cap to a device-safe
+       encode and avoid every one of those triggers below. */
+    if(IS_IOS){
+      plan.fps=Math.min(plan.fps,30);
+      plan.mbps=Math.min(plan.mbps, attempt===1?12:attempt===2?9:7);
+      var capIos=(attempt===1?1920:attempt===2?1280:960)/Math.max(plan.w,plan.h);
+      if(capIos<1){ plan.w=even(plan.w*capIos); plan.h=even(plan.h*capIos); }
+    } else if(attempt===2){
       var cap2=960/Math.max(plan.w,plan.h);
       if(cap2<1){ plan.w=even(plan.w*cap2); plan.h=even(plan.h*cap2); }
       plan.mbps=Math.min(plan.mbps,14);
@@ -3612,6 +4120,19 @@
       var cap3=640/Math.max(plan.w,plan.h);
       if(cap3<1){ plan.w=even(plan.w*cap3); plan.h=even(plan.h*cap3); }
       plan.mbps=Math.min(plan.mbps,8);
+    }
+    plan.preserve=IS_SAFARI;
+    /* unlock playback inside the tap gesture: seeked/play later happen
+       outside the gesture, and iOS then refuses or stalls unmuted play */
+    var wasMuted=v.muted;
+    try{
+      v.muted=false;
+      var prime=v.play();
+      if(prime && prime.catch) prime.catch(function(){});
+      v.pause();
+    }catch(e){}
+    if(audioCtx && audioCtx.state==="suspended"){
+      try{ audioCtx.resume(); }catch(e){}
     }
     var eff=effectiveVideoSettings();
     plan.stab=!!(videoInfo && videoInfo.shake && videoInfo.shake!=="low");
@@ -3628,7 +4149,7 @@
       var t0=performance.now();
       for(var bi=0;bi<3;bi++){ glDraw(v,{temporal:0.18}); if(glDraw.finish)glDraw.finish(); }
       var avgMs=(performance.now()-t0)/3;
-      if(avgMs>34){
+      if(avgMs>(IS_IOS?20:34)){
         var factor=Math.sqrt(30/avgMs);
         var newLong=Math.max(640,Math.round(Math.max(plan.w,plan.h)*factor/2)*2);
         var sc=newLong/Math.max(plan.w,plan.h);
@@ -3660,6 +4181,13 @@
       ctx2d.imageSmoothingEnabled=true; ctx2d.imageSmoothingQuality="high";
     }
     exportingVideo=true;
+    /* Safari captureStream needs the canvas in the document and rendered;
+       keep it tiny and near-invisible in a corner during export */
+    canvas.setAttribute("aria-hidden","true");
+    canvas.style.cssText="position:fixed;right:8px;bottom:8px;width:64px;height:auto;"+
+      "opacity:0.02;pointer-events:none;z-index:1";
+    document.body.appendChild(canvas);
+    $("videoSaveWrap").classList.add("hidden");
     $("videoPreview").classList.add("hidden");
     /* lock the controls while recording so a mid-export edit/file/mode
        change cannot corrupt the file being written */
@@ -3668,32 +4196,55 @@
     status.textContent=L("جاري التصدير بجودة «"+vqLabel(videoQuality)+"» \u202A"+plan.w+"×"+plan.h+"\u202C"+
       " حتى "+plan.mbps+"Mbps وحتى "+plan.fps+"fps… الفيديو بيشتغل مرة وحدة، لا تغلق الصفحة.",
       "Exporting in “"+vqLabel(videoQuality)+"” "+plan.w+"×"+plan.h+
-      " up to "+plan.mbps+" Mbps and up to "+plan.fps+" fps… the video plays through once; do not close the page.")+adaptedNote;
+      " up to "+plan.mbps+" Mbps and up to "+plan.fps+" fps… the video plays through once; do not close the page.")+adaptedNote+
+      (IS_IOS?L(" وضع آيفون المتوافق شغال (حتى 1080p و30fps) عشان التصدير يكمل بدون تجميد.",
+                " iPhone-compatible mode is on (up to 1080p, 30 fps) so export completes without freezing."):"");
     $("videoProgressWrap").classList.remove("hidden");
     $("videoProgress").style.width="0%";
     var wakeLock=null;
     if(navigator.wakeLock && navigator.wakeLock.request){
       navigator.wakeLock.request("screen").then(function(w){ wakeLock=w; }).catch(function(){});
     }
-    var stream;
-    try{ stream=canvas.captureStream(0); }catch(e){ stream=canvas.captureStream(plan.fps); }
-    var videoTrack=stream.getVideoTracks()[0];
-    var manualFrames=!!(videoTrack && videoTrack.requestFrame);
-    if(!manualFrames){
-      try{ stream=canvas.captureStream(plan.fps); videoTrack=stream.getVideoTracks()[0]; }catch(e){}
+    var stream, videoTrack, manualFrames=false;
+    if(IS_SAFARI){
+      /* manual requestFrame capture freezes at one frame on Safari */
+      stream=canvas.captureStream(plan.fps);
+      videoTrack=stream.getVideoTracks()[0];
+    } else {
+      try{ stream=canvas.captureStream(0); }catch(e){ stream=canvas.captureStream(plan.fps); }
+      videoTrack=stream.getVideoTracks()[0];
+      manualFrames=!!(videoTrack && videoTrack.requestFrame);
+      if(!manualFrames){
+        try{ stream=canvas.captureStream(plan.fps); videoTrack=stream.getVideoTracks()[0]; }catch(e){}
+      }
     }
-    var audioTrack=processedAudioTrack(v);
-    if(audioTrack){ try{ stream.addTrack(audioTrack); }catch(e){ audioTrack=null; } }
-    if(!audioTrack){
+    var audioTrack=null, audioCaptured=false;
+    if(IS_IOS){
+      /* never route iOS video through WebAudio for export: a suspended
+         AudioContext stalls the playback clock. Take the element's own
+         audio track if Safari offers one; otherwise export video-only
+         and say so honestly instead of failing outright. */
       try{
-        var vs=(v.captureStream||v.mozCaptureStream).call(v);
-        vs.getAudioTracks().forEach(function(t){ stream.addTrack(t); });
+        var vsIos=(v.captureStream||v.mozCaptureStream).call(v);
+        vsIos.getAudioTracks().forEach(function(t){
+          stream.addTrack(t); audioCaptured=true;
+        });
       }catch(e){}
+    } else {
+      audioTrack=processedAudioTrack(v);
+      if(audioTrack){ try{ stream.addTrack(audioTrack); audioCaptured=true; }catch(e){ audioTrack=null; } }
+      if(!audioTrack){
+        try{
+          var vs=(v.captureStream||v.mozCaptureStream).call(v);
+          vs.getAudioTracks().forEach(function(t){ stream.addTrack(t); audioCaptured=true; });
+        }catch(e){}
+      }
     }
-    var candidates=[
-      "video/mp4;codecs=avc1.640033,mp4a.40.2","video/mp4;codecs=avc1,mp4a.40.2","video/mp4",
-      "video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"
-    ];
+    var candidates=IS_IOS
+      ? ["video/mp4;codecs=avc1.640028,mp4a.40.2","video/mp4;codecs=avc1,mp4a.40.2",
+         "video/mp4","video/webm"]
+      : ["video/mp4;codecs=avc1.640033,mp4a.40.2","video/mp4;codecs=avc1,mp4a.40.2","video/mp4",
+         "video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];
     var mime="";
     candidates.forEach(function(m){ if(!mime && MediaRecorder.isTypeSupported(m)) mime=m; });
     var isMp4=mime.indexOf("mp4")>-1;
@@ -3708,15 +4259,16 @@
       rec=new MediaRecorder(stream,{videoBitsPerSecond:plan.mbps*1000000});
     }
     var chunks=[], frames=0, distinctFrames=0, cutsSeen=0, startedAt=0, finished=false;
+    var mutedRetry=false;
     var lastVideoTime=-1, lastAdvanceAt=0;
     rec.ondataavailable=function(e){ if(e.data.size) chunks.push(e.data); };
     var rafId=null, rvfcId=null, safetyTimer=null, audioTimer=null;
     var prevThumb=null, stabX=0, stabY=0, flickerGain=1;
     var targetMean=(lastAnalysis&&lastAnalysis.mean)||0.42;
-    var lastOpts={temporal:0.18,flicker:1,shiftX:0,shiftY:0};
+    var lastOpts={temporal:IS_IOS?0:0.18,flicker:1,shiftX:0,shiftY:0};
     function frameOpts(){
-      if(frames%3!==1) return lastOpts;
-      var opts={temporal:0.18,flicker:flickerGain,shiftX:stabX,shiftY:stabY};
+      if(frames%(IS_IOS?6:3)!==1) return lastOpts;
+      var opts={temporal:IS_IOS?0:0.18,flicker:flickerGain,shiftX:stabX,shiftY:stabY};
       try{
         var th=frameThumb(v);
         if(prevThumb){
@@ -3788,7 +4340,15 @@
         /* playback stalled (autoplay/audio routing): one nudge, then give
            up honestly via the frame guard instead of recording a freeze */
         lastAdvanceAt=performance.now();
-        var pr2=v.play(); if(pr2&&pr2.catch) pr2.catch(function(){});
+        if(distinctFrames<8 && !mutedRetry){
+          /* unmuted playback stalled (iOS autoplay/audio routing):
+             one muted retry gets frames flowing instead of failing */
+          mutedRetry=true;
+          try{ v.muted=true; }catch(e){}
+          var pr2=v.play(); if(pr2&&pr2.catch) pr2.catch(function(){});
+          return;
+        }
+        var pr3=v.play(); if(pr3&&pr3.catch) pr3.catch(function(){});
         if(distinctFrames<8){ finish(); return; }
       }
       drawFrame();
@@ -3809,6 +4369,8 @@
     }
     rec.onstop=function(){
       exportingVideo=false;
+      try{ canvas.remove(); }catch(e){}
+      try{ v.muted=wasMuted; }catch(e){}
       setControlsEnabled(hasMedia());
       refreshVideoPreview();
       if(wakeLock && wakeLock.release) wakeLock.release().catch(function(){});
@@ -3840,14 +4402,30 @@
         return;
       }
       exportStats={ok:true,frames:distinctFrames,mbps:actualMbps};
+      var noAudioNote=(!audioCaptured||mutedRetry)
+        ? L(" تنبيه: هذا التصدير بدون صوت لأن سفاري على آيفون ما يتيح التقاط صوت الفيديو داخل الصفحة — الصورة كاملة الإطارات. لو الصوت مهم، صدّر من كروم على لابتوب.",
+            " Note: this export has no audio because Safari on iPhone does not expose video audio capture in-page — the picture is complete. If audio matters, export from Chrome on a laptop.")
+        : "";
       if(videoInfo) videoInfo.cuts=Math.max(videoInfo.cuts||0,cutsSeen);
       updateVideoModules();
       $("videoProgress").style.width="100%";
-      var a=document.createElement("a");
-      a.href=URL.createObjectURL(blob);
-      a.download=imgName.replace(/\.[^.]+$/,"")+"-wudooh-"+videoQuality+"."+(isMp4?"mp4":"webm");
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function(){URL.revokeObjectURL(a.href);},6000);
+      var outName=imgName.replace(/\.[^.]+$/,"")+"-wudooh-"+videoQuality+"."+(isMp4?"mp4":"webm");
+      if(IS_IOS){
+        /* a.click() download is unreliable on iOS and share needs a real
+           tap: hand the finished file to a save button (share sheet ->
+           Save Video to Photos, with download as fallback) */
+        pendingSaveFile=null;
+        try{ pendingSaveFile=new File([blob],outName,{type:type}); }catch(e){}
+        pendingSaveBlob=blob; pendingSaveName=outName;
+        $("videoSaveBtn").textContent=L("حفظ الفيديو المصدّر","Save the exported video");
+        $("videoSaveWrap").classList.remove("hidden");
+      } else {
+        var a=document.createElement("a");
+        a.href=URL.createObjectURL(blob);
+        a.download=outName;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){URL.revokeObjectURL(a.href);},6000);
+      }
       var lowBitrate=actualMbps<plan.mbps*0.35;
       status.textContent=L("تم التصدير \u202A"+plan.w+"×"+plan.h+"\u202C بصيغة "+(isMp4?"MP4":"WebM")+
         " — "+distinctFrames+" إطار، الحجم "+(blob.size/1048576).toFixed(1)+" MB"+
@@ -3860,10 +4438,14 @@
               " Honest note: your browser/device capped the bitrate below target — the file is complete with all frames; for higher, try Chrome on a laptop or a smaller export size.")
           : L(" ارفعه على تيك توك مع تفعيل الرفع بجودة عالية.",
               " Upload it to TikTok with high-quality uploads enabled."))+
-        adaptedNote;
+        adaptedNote+noAudioNote+
+        (IS_IOS?L(" اضغط «حفظ الفيديو المصدّر» تحت عشان تحفظه بجهازك.",
+                  " Tap “Save the exported video” below to save it to your device."):"");
       status.className="status ok";
-      toast(P("تم تنزيل الفيديو بجودة "+VQ_LABELS[videoQuality],
-              "Video downloaded in "+VQ_LABELS_EN[videoQuality]));
+      toast(IS_IOS
+        ? P("جهز الفيديو — اضغط حفظ الفيديو المصدّر","Video ready — tap Save the exported video")
+        : P("تم تنزيل الفيديو بجودة "+VQ_LABELS[videoQuality],
+            "Video downloaded in "+VQ_LABELS_EN[videoQuality]));
       try{ v.pause(); v.currentTime=0; }catch(e){}
     };
     /* robust start: seek to zero, wait for the frame, then record+play.
@@ -3877,7 +4459,7 @@
       began=true;
       startedAt=performance.now();
       drawFrame();
-      try{ rec.start(250); }catch(e){}
+      try{ if(IS_SAFARI) rec.start(); else rec.start(250); }catch(e){}
       if(audioNodes){
         var buf=new Float32Array(audioNodes.analyser.fftSize);
         audioTimer=setInterval(function(){
@@ -3898,6 +4480,8 @@
       if(pr && pr.catch) pr.catch(function(){
         if(!finished){
           finished=true; cleanup(); exportingVideo=false;
+          try{ canvas.remove(); }catch(e2){}
+          try{ v.muted=wasMuted; }catch(e2){}
           setControlsEnabled(hasMedia());
           v.loop=true;
           status.textContent=L("المتصفح منع تشغيل الفيديو للتصدير — اضغط تشغيل على الفيديو مرة، ثم أعد التصدير.",
@@ -3911,17 +4495,34 @@
       v.removeEventListener("ended",h);
       finish();
     });
-    var seekWait=setTimeout(begin,800);
+    v.addEventListener("playing",function hp(){
+      lastAdvanceAt=performance.now();
+      if(finished) v.removeEventListener("playing",hp);
+    });
+    var seekWait=setTimeout(begin,IS_IOS?1400:800);
     v.addEventListener("seeked",function h2(){
       v.removeEventListener("seeked",h2);
       clearTimeout(seekWait);
       begin();
     });
     try{
-      if(v.currentTime>0.01 || v.ended) v.currentTime=0;
+      if(v.currentTime>0.01 || v.ended) v.currentTime=IS_IOS?0.001:0;
       else { clearTimeout(seekWait); setTimeout(begin,60); }
     }catch(e){ clearTimeout(seekWait); setTimeout(begin,60); }
   }
+  var pendingSaveFile=null, pendingSaveBlob=null, pendingSaveName="";
+  $("videoSaveBtn").addEventListener("click", function(){
+    if(pendingSaveFile && navigator.canShare && navigator.canShare({files:[pendingSaveFile]})){
+      navigator.share({files:[pendingSaveFile]}).catch(function(){});
+      return;
+    }
+    if(!pendingSaveBlob) return;
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(pendingSaveBlob);
+    a.download=pendingSaveName||"wudooh-video.mp4";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},6000);
+  });
   $("dlVideo").addEventListener("click", function(){ exportVideo(1); });
   ["play","seeked","timeupdate"].forEach(function(ev){
     $("videoEl").addEventListener(ev,function(){
@@ -4039,6 +4640,7 @@
     /* nothing to enhance/export until a decodable file is chosen */
     setControlsEnabled(false);
     $("changeBtn").disabled=false;
+    $("anotherBtn").disabled=false;
     $("actionbar").classList.add("hidden");
     updateModules(null,null);
     updateVideoModules();
@@ -4304,14 +4906,20 @@
     }
     lastPromptSummary="";
     cropRatio="original"; cropCenter={x:.5,y:.5}; rotation90=0;
-    exportScale=2; activePresetId=null;
+    if(!rememberSettings) exportScale=2; /* remembered export size survives a clean reset */
+    activePresetId=null;
     document.querySelectorAll(".crop-btn").forEach(function(b){b.classList.toggle("active",b.dataset.crop==="original");});
-    document.querySelectorAll(".scale-btn").forEach(function(b){b.classList.toggle("active",b.dataset.scale==="2");});
+    document.querySelectorAll(".scale-btn").forEach(function(b){b.classList.toggle("active",Number(b.dataset.scale)===exportScale);});
     $("thirds").classList.add("hidden"); $("thirdsBtn").classList.remove("active");
     $("cmpRange").value=50;
     $("editReqInput").value="";
     clearPresetActive(); syncSliders();
     $("analysis").classList.add("hidden");
+    if(mode==="video"){
+      $("videoSaveWrap").classList.add("hidden");
+      if(!exportingVideo){ $("videoStatus").textContent="";
+        $("videoProgressWrap").classList.add("hidden"); }
+    }
     compareOn=false; videoShowBefore=false;
     setCompare(false);
     updateModules(null,null);
@@ -4530,6 +5138,9 @@
           "Or pick it from your device. The same filters and sliders apply live, and export happens in the browser.");
     $("pickLabel").textContent = m==="photo" ? L("اختر صورة","Choose a photo")
                                              : L("اختر فيديو","Choose a video");
+    $("anotherLabel").textContent = m==="photo"
+      ? L("تعديل صورة ثانية","Edit another photo")
+      : L("تعديل فيديو ثاني","Edit another video");
     if(!makingSampleVideo)
       $("sampleBtn").textContent = m==="photo" ? L("جرّب بصورة تجريبية","Try a sample photo")
                                                : L("جرّب بفيديو تجريبي","Try a sample video");
@@ -4582,22 +5193,215 @@
     else $("videoError").classList.add("hidden");
     if(m==="photo") $("videoPreview").classList.add("hidden");
     setControlsEnabled(has && !(m==="video"&&videoInfo&&videoInfo.error));
-    if(m==="video"&&videoInfo&&videoInfo.error) $("changeBtn").disabled=false;
+    if(m==="video"&&videoInfo&&videoInfo.error){
+      $("changeBtn").disabled=false; $("anotherBtn").disabled=false;
+    }
     updateVideoModules();
     refreshLevelUI();
+    if(typeof renderHistory==="function") renderHistory();
   }
   $("tabPhoto").addEventListener("click", function(){ setMode("photo"); });
   $("tabVideo").addEventListener("click", function(){ setMode("video"); });
+
+  /* ---------------- history: undo / redo / log ---------------- */
+  var historyStacks={photo:{past:[],future:[],log:[]},
+                     video:{past:[],future:[],log:[]}};
+  function renderHistory(){
+    var st=historyStacks[mode];
+    $("undoBtn").disabled=!st.past.length;
+    $("redoBtn").disabled=!st.future.length;
+    $("tipsBtn").disabled=!hasMedia();
+    var list=$("historyList"); list.innerHTML="";
+    st.log.slice(-8).reverse().forEach(function(item){
+      var li=document.createElement("li");
+      var b=document.createElement("b"); b.textContent=pick(item.label);
+      var t=document.createElement("span"); t.textContent=item.time;
+      li.appendChild(b); li.appendChild(t); list.appendChild(li);
+    });
+    $("historyEmpty").classList.toggle("hidden", st.log.length>0);
+  }
+  function pushHistory(label){
+    if(!hasMedia() || exportingVideo) return;
+    var st=historyStacks[mode];
+    st.past.push(snapshotState());
+    if(st.past.length>30) st.past.shift();
+    st.future=[];
+    var now=new Date();
+    st.log.push({label:label,time:now.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})});
+    if(st.log.length>30) st.log.shift();
+    renderHistory();
+  }
+  function applyHistoryState(st){
+    restoreState(st);
+    if(mode==="photo"){ scheduleRender(); if(compareOn) renderPhoto($("beforeCanvas"),previewMax,false); }
+    else { applyVideoFilter(); updateVideoQualityInfo(); }
+    setCompare(compareOn);
+    renderHistory();
+  }
+  function undoEdit(){
+    var st=historyStacks[mode];
+    if(!st.past.length || exportingVideo) return;
+    st.future.push(snapshotState());
+    applyHistoryState(st.past.pop());
+    toast(P("تراجعنا خطوة — تقدر تعيدها بزر إعادة","Undid one step — redo can bring it back"));
+  }
+  function redoEdit(){
+    var st=historyStacks[mode];
+    if(!st.future.length || exportingVideo) return;
+    st.past.push(snapshotState());
+    applyHistoryState(st.future.pop());
+    toast(P("أعدنا الخطوة","Redid the step"));
+  }
+  $("undoBtn").addEventListener("click",undoEdit);
+  $("redoBtn").addEventListener("click",redoEdit);
+
+  /* scene tips: practical, per-scene guidance from the analysis */
+  function sceneTips(a,scene){
+    if(!a||!scene) return [];
+    var tips=[];
+    var byKey={
+      night:[P("خلّ سواد السماء عميق: لا ترفع الظلال فوق ١٠، وخلي الوضوح على الغيوم بس.","Keep sky blacks deep: shadows under 10, clarity on clouds only."),
+             P("القمر والإضاءات تنحرق بسرعة — حماية الإضاءات العالية أهم من رفع الإضاءة.","Moon and lamps clip fast — highlight protection beats exposure."),
+             P("البرتقالي الدافئ بالمقدمة يهدأ بالتشبع الانتقائي، مو بتبريد الصورة كلها.","Tame warm orange foreground selectively, never by cooling the whole frame.")],
+      sunset:[P("احمِ توهّج الغروب من الحرق وخلّ الظلال دافئة بدون تيل أخضر.","Protect the sunset glow and keep shadows warm with no green teal."),
+              P("الأفق المستقيم يفرق كثير — جرّب الاستقامة قبل القص.","A level horizon matters — straighten before cropping.")],
+      desert:[P("ملمس الرمل هو البطل: وضوح محلي وحدة معتدلة، وتنقية خفيفة.","Sand texture is the hero: local clarity, moderate sharpness, light cleaning."),
+              P("حافظ على دفء الرمل الطبيعي ولا تبرّد المشهد.","Keep the sand's natural warmth; do not cool the scene.")],
+      greenery:[P("لا تصفّر السعف بالحرارة، وعمّق الأخضر انتقائيًا بس.","Never yellow the fronds with warmth; deepen greens selectively."),
+                P("التفاصيل الدقيقة غنية أصلًا — حدة خفيفة تكفي بدون هالات.","Fine detail is already rich — light sharpness, no halos.")],
+      people:[P("ألوان طبيعية وتباين ناعم، ووضوح ما يعدّل الوجوه أبدًا.","Natural colour and soft contrast; Wudooh never edits faces."),
+              P("افتح الظلال بلطف لو الخلفية أفتح من الشخص.","Lift shadows gently when the background is brighter than the subject.")],
+      sky:[P("حافظ على تدرّج السماء واحمِ أفتح مناطقها من التقطيع.","Preserve the sky gradient and protect its brightest areas from banding.")],
+      bright:[P("نزّل الإضاءة شوي واحمِ الإضاءات، والتباين يعطي العمق.","Lower exposure a touch, protect highlights, let contrast add depth.")],
+      indoor:[P("وازن الاصفرار بدون ما تبرّد أجواء المكان.","Balance yellowing without cooling the room's mood.")],
+      day:[P("لمسة خفيفة تكفي غالبًا: تباين ووضوح محلي وحماية إضاءات.","A light touch usually wins: contrast, local clarity, highlight protection.")]
+    };
+    tips=(byKey[scene.key]||byKey.day).slice();
+    if((a.textFrac||0)>0.009)
+      tips.push(P("فيه نصوص أو أسماء أو لوحات — اكتب «وضّح النص والاسم» لحدة محلية عليها بس.",
+                  "Text/names/plates detected — write “sharpen the text” for local sharpness there only."));
+    if(a.noise>7)
+      tips.push(P("الضوضاء واضحة — جرّب قوة «تصفية» قبل أي حدة إضافية.",
+                  "Noise is clear — try Clean strength before adding sharpness."));
+    return tips.slice(0,4);
+  }
+  function renderSceneTips(){
+    var box=$("sceneTips"), list=$("sceneTipsList");
+    var tips=sceneTips(lastAnalysis,sceneInfo);
+    if(!tips.length){ box.classList.add("hidden"); return; }
+    $("sceneTipsTitle").textContent=L("نصائح لمشهدك","Tips for your scene");
+    list.innerHTML="";
+    tips.forEach(function(t){
+      var li=document.createElement("li"); li.textContent=pick(t); list.appendChild(li);
+    });
+    box.classList.remove("hidden");
+  }
+  $("tipsBtn").addEventListener("click",function(){
+    renderSceneTips();
+    $("analysis").classList.remove("hidden");
+    $("sceneTips").scrollIntoView({behavior:"smooth",block:"center"});
+  });
+
+  /* keyboard shortcuts (ignored while typing) */
+  document.addEventListener("keydown",function(e){
+    var tag=(e.target&&e.target.tagName)||"";
+    if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||e.target.isContentEditable) return;
+    var mod=e.ctrlKey||e.metaKey, key=(e.key||"").toLowerCase();
+    if(mod && key==="z"){ e.preventDefault(); if(e.shiftKey) redoEdit(); else undoEdit(); return; }
+    if(mod && key==="y"){ e.preventDefault(); redoEdit(); return; }
+    if(mod||e.altKey||!hasMedia()||exportingVideo) return;
+    if(key==="e"){ smartEnhance(); }
+    else if(key==="c"){ toggleCompare(); }
+    else if(key==="d"){ if(mode==="video") exportVideo(1); else downloadPhoto("image/png"); }
+    else if(key==="r"){ pushHistory(P("قبل إعادة التعيين","Before reset")); resetEdits();
+      if(mode==="photo") scheduleRender(); else applyVideoFilter(); }
+    else if(["1","2","3","4","5"].indexOf(key)>-1){
+      smartEnhance(["light","medium","clean","strong","cinematic"][Number(key)-1]);
+    }
+  });
 
   /* ---------------- upload wiring ---------------- */
   $("pickBtn").addEventListener("click", function(){ $("fileInput").click(); });
   $("sampleBtn").addEventListener("click", function(){
     if(mode==="video") loadSampleVideo(); else loadSample();
   });
+  $("rememberBtn").addEventListener("click", function(){
+    rememberSettings=!rememberSettings;
+    saveSettings();
+    this.setAttribute("aria-pressed", rememberSettings?"true":"false");
+    $("rememberLabel").textContent=rememberSettings
+      ? L("تذكّر إعداداتي: شغال","Remember my settings: on")
+      : L("تذكّر إعداداتي: مطفي","Remember my settings: off");
+    toast(rememberSettings
+      ? P("بنذكّر جودة التصدير وقوة تعديلك المفضلة على جهازك للزيارة اللي بعدها",
+          "Export quality and your preferred strength will be remembered on your device for your next visit")
+      : P("كل ملف جديد بيبدأ بالإعدادات الافتراضية","Every new file will start with default settings"));
+  });
+  $("shareBtn").addEventListener("click", function(){
+    if(mode==="video"){
+      if(pendingSaveFile && navigator.canShare && navigator.canShare({files:[pendingSaveFile]})){
+        navigator.share({files:[pendingSaveFile]}).catch(function(){});
+      } else toast(P("صدّر الفيديو أول، ثم شاركه مباشرة من هنا",
+                     "Export the video first, then share it directly from here"));
+      return;
+    }
+    if(!img){ toast("ارفع صورة أول"); return; }
+    var canvas=document.createElement("canvas");
+    toast(P("جاري تجهيز الصورة للمشاركة…","Preparing the photo to share…"));
+    setTimeout(function(){
+      try{ renderExport(canvas, exportTargetLong(cropRect())); }
+      catch(e){ toast(P("تعذّر تجهيز الصورة للمشاركة","Could not prepare the photo to share")); return; }
+      canvas.toBlob(function(blob){
+        if(!blob) return;
+        var name=imgName.replace(/\.[^.]+$/,"")+"-wudooh.png", file=null;
+        try{ file=new File([blob],name,{type:"image/png"}); }catch(e){}
+        if(file && navigator.canShare && navigator.canShare({files:[file]})){
+          navigator.share({files:[file]}).catch(function(){});
+        } else {
+          var a=document.createElement("a");
+          a.href=URL.createObjectURL(blob); a.download=name;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+          toast(P("المشاركة المباشرة غير متاحة بهذا المتصفح — نزّلنا الصورة بدلًا عنها",
+                  "Direct sharing is not available in this browser — downloaded the photo instead"));
+        }
+      },"image/png");
+    },30);
+  });
+  var freshStart=false;
+  $("anotherBtn").addEventListener("click", function(){
+    if(exportingVideo){ toast(P("التصدير شغال — انتظر يخلص ثم عدّل ملف ثاني",
+      "Export is running — wait for it to finish first")); return; }
+    /* clean slate for the next file, applied when it is actually chosen
+       (cancelling the picker keeps the current edit untouched) */
+    freshStart=true;
+    $("fileInput").click();
+  });
   $("fileInput").addEventListener("change", function(e){
     var f=e.target.files[0];
-    if(mode==="photo") loadPhotoFile(f); else loadVideoFile(f);
     e.target.value="";
+    if(!f){ freshStart=false; return; }
+    if(freshStart){
+      freshStart=false;
+      modeSlots={photo:null,video:null};
+      historyStacks={photo:{past:[],future:[],log:[]},video:{past:[],future:[],log:[]}};
+      renderHistory();
+      if(!rememberSettings) videoQuality="ultra";
+      exportStats=null;
+      pendingSaveFile=null; pendingSaveBlob=null; pendingSaveName="";
+      $("videoSaveWrap").classList.add("hidden");
+      $("videoStatus").textContent="";
+      $("videoProgressWrap").classList.add("hidden");
+      $("videoProgress").style.width="0%";
+      updateVideoQualityInfo();
+      /* loadPhotoFile/loadVideoFile call resetEdits(): sliders, filters,
+         crop, compare, typed request and analysis all start clean */
+      setTimeout(function(){
+        var stage=document.querySelector(".stage");
+        if(stage) stage.scrollIntoView({behavior:"smooth",block:"start"});
+      },350);
+    }
+    if(mode==="photo") loadPhotoFile(f); else loadVideoFile(f);
   });
   var dz=$("dropZone");
   ["dragenter","dragover"].forEach(function(ev){
@@ -4628,6 +5432,12 @@
 
   syncSliders();
   setControlsEnabled(false);
+  document.querySelectorAll(".scale-btn").forEach(function(b){
+    b.classList.toggle("active",Number(b.dataset.scale)===exportScale); });
+  document.querySelectorAll(".vq-btn").forEach(function(b){
+    b.classList.toggle("active",b.dataset.vq===videoQuality); });
+  $("rememberBtn").setAttribute("aria-pressed",rememberSettings?"true":"false");
+  if(!rememberSettings) $("rememberLabel").textContent=L("تذكّر إعداداتي: مطفي","Remember my settings: off");
   collectI18n();
   $("langBtn").addEventListener("click", function(){
     applyLang(LANG==="en" ? "ar" : "en");
