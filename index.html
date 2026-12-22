@@ -356,14 +356,14 @@
   .history-list li.undone{opacity:.45}
   .history-list li{display:flex;justify-content:space-between;gap:10px;padding:8px 11px;
     border:1px solid var(--line);border-radius:11px;color:var(--muted);font-size:12.5px;background:rgba(255,255,255,.02)}
-  .history-list li b{color:var(--text);font-weight:600}
+  .history-list li b{color:var(--ink);font-weight:600}
   .kbd-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
   .kbd-row span{border:1px solid var(--line);border-bottom-width:2px;border-radius:8px;
     padding:4px 8px;font-size:11.5px;color:var(--muted);background:rgba(255,255,255,.03)}
   .templates{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
   @media(max-width:560px){.templates{grid-template-columns:repeat(2,1fr)}}
   .template-btn{border:1px solid var(--line);border-radius:14px;padding:10px 8px;cursor:pointer;
-    background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.015));color:var(--text);
+    background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.015));color:var(--ink);
     font:inherit;font-size:12.5px;font-weight:700;text-align:center;transition:border-color .18s,transform .18s}
   .template-btn small{display:block;color:var(--muted);font-weight:500;font-size:11px;margin-top:3px;line-height:1.5}
   .template-btn:hover{border-color:rgba(230,201,138,.65)}
@@ -560,6 +560,30 @@
   .video-error p{margin:0 0 8px;font-size:13.5px;color:#e8ddd2;line-height:1.85}
   .video-error .btn{margin-top:4px}
   .module.video-only{opacity:.75}
+
+  /* ---------- experience-test fixes: overlap, spacing, labels ---------- */
+  .history-list li b{color:var(--ink);min-width:0;overflow-wrap:anywhere}
+  .history-list li span{flex:0 0 auto;white-space:nowrap}
+  .template-btn{color:var(--ink)}
+  .editreq-box{background:linear-gradient(145deg,rgba(28,26,20,.96),rgba(18,19,32,.96));backdrop-filter:blur(12px)}
+  .watermark span{color:rgba(230,201,138,.022);-webkit-text-stroke:1px rgba(230,201,138,.04)}
+  html[dir="ltr"] .wordmark .latin{display:none}
+  .slider-row{grid-template-columns:minmax(96px,auto) minmax(0,1fr) 46px}
+  .slider-row label{white-space:nowrap}
+  .levels{margin-top:16px}
+  .level-btn .rec-badge{max-width:calc(100% + 10px);white-space:normal;text-align:center;line-height:1.35}
+  .group[data-group="download"] .row{grid-template-columns:1fr !important}
+  #shareBtn,#rememberBtn{font-size:14.5px;line-height:1.6;padding:10px 14px}
+  .faq summary{padding-inline-end:2px;overflow-wrap:anywhere}
+  @media(min-width:920px){
+    /* sticky preview was overlapped by the row-3 panels while scrolling */
+    .stagecol{position:static;max-height:none;overflow:visible}
+    .group{overflow:visible}
+  }
+  @media(max-width:560px){
+    .slider-row{grid-template-columns:minmax(82px,auto) minmax(0,1fr) 42px;gap:7px}
+    .watermark span{font-size:46vw}
+  }
   @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .sky::before,.sky::after,.sky .shoot,.mark svg,.drop .dic{animation:none !important}
@@ -861,7 +885,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M6.5 10.5L12 16l5.5-5.5"/><path d="M4 19h16"/></svg>
             تنزيل الصورة المحسّنة PNG
           </button>
-          <p class="note">التنزيل يحافظ على جودة صورتك: المعالجة تتم على أبعادها الأصلية أولًا، وPNG بدون فقد، وJPG بجودة ٩٧٪. التكبير 2x يرفع الأبعاد حتى 4096 بكسل للصور الأصغر بدون ما ينزّل أبعاد صورة كبيرة أبدًا، وبدون أي حدة مضافة عند التصدير. كل المعالجة على جهازك.</p>
+          <p class="note">التنزيل يحافظ على جودة صورتك: المعالجة تتم على أبعادها الأصلية أولًا، و PNG بدون فقد، و JPG بجودة ٩٧٪. التكبير 2x يرفع الأبعاد حتى 4096 بكسل للصور الأصغر بدون ما ينزّل أبعاد صورة كبيرة أبدًا، وبدون أي حدة مضافة عند التصدير. كل المعالجة على جهازك.</p>
         </div>
         <div id="videoDownload" class="hidden">
           <div class="tools" id="videoQualityTools" role="group" aria-label="جودة تصدير الفيديو">
@@ -892,8 +916,8 @@
           <div id="videoSaveWrap" class="hidden" style="margin-top:9px">
             <button class="btn gold" id="videoSaveBtn" type="button" style="width:100%">حفظ الفيديو المصدّر</button>
           </div>
-          <p class="note">على آيفون وسفاري يشتغل التصدير بوضع متوافق مع الجهاز: حتى 1080p و30fps وكودك MP4 وزر حفظ مباشر بعد التصدير، عشان ما يطلع ملف فاضي أو إطار واحد.</p>
-          <p class="note">نفس محركات وضوح والفلاتر وطلبك المكتوب تنطبق على الفيديو: كل إطار يمر بمحلل المشهد ومصحح الألوان والتدرّج السينمائي أو الفلتر المختار وتنقية ضوضاء خفيفة وإزالة انعكاسات وحماية إضاءات على كرت الشاشة عند التصدير (المعاينة تقريبية، والتصدير هو التدرّج الكامل)، والتصدير بأعلى معدل بت يدعمه متصفحك (حتى 40Mbps) وبصيغة MP4 إن دعمها وإلا WebM. التصدير يتم أثناء تشغيل الفيديو مرة وحدة، فلا تغلق الصفحة. تنبيه صادق: تيك توك يعيد ضغط أي فيديو عند الرفع، فالتصدير العالي يقلل الخسارة ولا يلغيها — وفعّل «رفع بجودة عالية» من إعدادات تيك توك. التكبير لـ4K لا يخترع تفاصيل غير موجودة أصلًا.</p>
+          <p class="note">على آيفون وسفاري يشتغل التصدير بوضع متوافق مع الجهاز: حتى 1080p و 30fps وكودك MP4 وزر حفظ مباشر بعد التصدير، عشان ما يطلع ملف فاضي أو إطار واحد.</p>
+          <p class="note">نفس محركات وضوح والفلاتر وطلبك المكتوب تنطبق على الفيديو: كل إطار يمر بمحلل المشهد ومصحح الألوان والتدرّج السينمائي أو الفلتر المختار وتنقية ضوضاء خفيفة وإزالة انعكاسات وحماية إضاءات على كرت الشاشة عند التصدير (المعاينة تقريبية، والتصدير هو التدرّج الكامل)، والتصدير بأعلى معدل بت يدعمه متصفحك (حتى 40Mbps) وبصيغة MP4 إن دعمها وإلا WebM. التصدير يتم أثناء تشغيل الفيديو مرة وحدة، فلا تغلق الصفحة. تنبيه صادق: تيك توك يعيد ضغط أي فيديو عند الرفع، فالتصدير العالي يقلل الخسارة ولا يلغيها — وفعّل «رفع بجودة عالية» من إعدادات تيك توك. التكبير لـ 4K لا يخترع تفاصيل غير موجودة أصلًا.</p>
         </div>
         <div class="row" style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px">
           <button class="btn gold" id="shareBtn" disabled>
@@ -985,17 +1009,17 @@
 
     <details>
       <summary>هل يشتغل على الجوال واللابتوب وكل الأجهزة؟<span class="plus" aria-hidden="true">+</span></summary>
-      <p class="answer">إي، الموقع مصمم يشتغل على الجوال والتابلت واللابتوب من المتصفح مباشرة، بدون تثبيت أي تطبيق. الصور تشتغل على كل المتصفحات، أما تصدير الفيديو فيعمل أفضل على <b>Chrome وEdge وأندرويد</b>، وسفاري على آيفون يصدّر بوضع متوافق مع الجهاز (حتى 1080p و30fps) مع زر حفظ مباشر بعد التصدير.</p>
+      <p class="answer">إي، الموقع مصمم يشتغل على الجوال والتابلت واللابتوب من المتصفح مباشرة، بدون تثبيت أي تطبيق. الصور تشتغل على كل المتصفحات، أما تصدير الفيديو فيعمل أفضل على <b>Chrome و Edge وأندرويد</b>، وسفاري على آيفون يصدّر بوضع متوافق مع الجهاز (حتى 1080p و 30fps) مع زر حفظ مباشر بعد التصدير.</p>
     </details>
 
     <details>
       <summary>وش صيغ الصور والفيديو المدعومة؟<span class="plus" aria-hidden="true">+</span></summary>
-      <p class="answer">للصور: أي صيغة يفتحها متصفحك مثل JPG وPNG وWebP، والتنزيل يكون PNG بجودة كاملة أو JPG بحجم أصغر. للفيديو: MP4 وWebM وغيرها مما يدعمه متصفحك، والتصدير يكون بصيغة <b>MP4</b> إن دعمها متصفحك وإلا <b>WebM</b>، مع الصوت إن دعمه المتصفح.</p>
+      <p class="answer">للصور: أي صيغة يفتحها متصفحك مثل JPG و PNG و WebP، والتنزيل يكون PNG بجودة كاملة أو JPG بحجم أصغر. للفيديو: MP4 و WebM وغيرها مما يدعمه متصفحك، والتصدير يكون بصيغة <b>MP4</b> إن دعمها متصفحك وإلا <b>WebM</b>، مع الصوت إن دعمه المتصفح.</p>
     </details>
 
     <details>
       <summary>وش فائدة تكبير 2x؟ وهل يخترع تفاصيل جديدة؟<span class="plus" aria-hidden="true">+</span></summary>
-      <p class="answer">التعديل والتصفية ينعملان على أبعاد صورتك الأصلية أولًا عشان ما تنمسح تفاصيلها، وبعدها التكبير يرفع الأبعاد حتى 4096 بكسل مع تنعيم خفيف وبدون أي حدة مضافة، فيساعد صورتك تظهر أوضح عند النشر وتقل خسارتها مع ضغط منصات التواصل. الصور الكبيرة أصلًا ما تنزّل أبعادها أبدًا، وPNG بدون فقد وJPG بجودة ٩٧٪. التكبير ما يخترع تفاصيل ما كانت موجودة أصلًا، فكل ما كانت صورتك الأصلية أوضح، كانت النتيجة أفضل.</p>
+      <p class="answer">التعديل والتصفية ينعملان على أبعاد صورتك الأصلية أولًا عشان ما تنمسح تفاصيلها، وبعدها التكبير يرفع الأبعاد حتى 4096 بكسل مع تنعيم خفيف وبدون أي حدة مضافة، فيساعد صورتك تظهر أوضح عند النشر وتقل خسارتها مع ضغط منصات التواصل. الصور الكبيرة أصلًا ما تنزّل أبعادها أبدًا، و PNG بدون فقد و JPG بجودة ٩٧٪. التكبير ما يخترع تفاصيل ما كانت موجودة أصلًا، فكل ما كانت صورتك الأصلية أوضح، كانت النتيجة أفضل.</p>
     </details>
 
     <details>
@@ -1108,15 +1132,15 @@
     "حسب أهم منطقة":"Around the key area","شبكة الأثلاث":"Rule-of-thirds grid","تدوير ٩٠°":"Rotate 90°",
     "استقامة":"Straighten","التنزيل":"Download","الحجم الأصلي":"Original size","تكبير 2x":"Upscale 2x",
     "جودة أعلى":"Higher quality","تنزيل JPG":"Download JPG","تنزيل الصورة المحسّنة PNG":"Download enhanced PNG",
-    "التنزيل يحافظ على جودة صورتك: المعالجة تتم على أبعادها الأصلية أولًا، وPNG بدون فقد، وJPG بجودة ٩٧٪. التكبير 2x يرفع الأبعاد حتى 4096 بكسل للصور الأصغر بدون ما ينزّل أبعاد صورة كبيرة أبدًا. كل المعالجة على جهازك.":"Downloads preserve your quality: editing happens at the original dimensions first, PNG is lossless, JPG is 97% quality. 2x raises smaller photos up to 4096px and never reduces a large photo. All processing stays on your device.",
+    "التنزيل يحافظ على جودة صورتك: المعالجة تتم على أبعادها الأصلية أولًا، و PNG بدون فقد، و JPG بجودة ٩٧٪. التكبير 2x يرفع الأبعاد حتى 4096 بكسل للصور الأصغر بدون ما ينزّل أبعاد صورة كبيرة أبدًا. كل المعالجة على جهازك.":"Downloads preserve your quality: editing happens at the original dimensions first, PNG is lossless, JPG is 97% quality. 2x raises smaller photos up to 4096px and never reduces a large photo. All processing stays on your device.",
     "عالية":"High","الأصلية حتى 1080p":"Original, up to 1080p","جودة فائقة":"Ultra quality",
     "الأقوى — الافتراضية":"Strongest — default","تيك توك":"TikTok","أقصى حجم — أثقل":"Max size — heavier",
     "تصدير الفيديو بجودة فائقة":"Export video in ultra quality",
     "تعديل صورة ثانية":"Edit another photo","تعديل فيديو ثاني":"Edit another video",
     "حفظ الفيديو المصدّر":"Save the exported video",
     "خلصت؟ اضغط «تعديل صورة أو فيديو ثاني» وبيبدأ الملف الجديد من الصفر: كل التعديلات والفلاتر والقص والطلب المكتوب تتصفّر، بدون ما يتسرّب أي شي من الملف اللي قبله.":"Done? Tap “Edit another file” and the new file starts from zero: every edit, filter, crop and typed request resets, with nothing leaking from the previous file.",
-    "على آيفون وسفاري يشتغل التصدير بوضع متوافق مع الجهاز: حتى 1080p و30fps وكودك MP4 وزر حفظ مباشر بعد التصدير، عشان ما يطلع ملف فاضي أو إطار واحد.":"On iPhone and Safari, export runs in a device-compatible mode: up to 1080p and 30 fps, MP4 codec, and a direct save button after export — so you never get an empty or one-frame file.",
-    "نفس محركات وضوح والفلاتر وطلبك المكتوب تنطبق على الفيديو: كل إطار يمر بمحلل المشهد ومصحح الألوان والتدرّج السينمائي أو الفلتر المختار وتنقية ضوضاء وحدة وحماية إضاءات على كرت الشاشة عند التصدير (المعاينة تقريبية، والتصدير هو التدرّج الكامل)، والتصدير بأعلى معدل بت يدعمه متصفحك (حتى 40Mbps) وبصيغة MP4 إن دعمها وإلا WebM. التصدير يتم أثناء تشغيل الفيديو مرة وحدة، فلا تغلق الصفحة. تنبيه صادق: تيك توك يعيد ضغط أي فيديو عند الرفع، فالتصدير العالي يقلل الخسارة ولا يلغيها — وفعّل «رفع بجودة عالية» من إعدادات تيك توك. التكبير لـ4K لا يخترع تفاصيل غير موجودة أصلًا.":"The same Wudooh engines, filters and written requests apply to video: every frame passes through scene analysis, colour correction, the cinematic grade or chosen filter, denoise, sharpening and highlight protection on your GPU at export (the preview is approximate; export is the full grade), at the highest bitrate your browser supports (up to 40 Mbps), as MP4 if supported, otherwise WebM. Export plays the video through once, so don't close the page. Honest note: TikTok recompresses every upload — a high-quality export loses less, it doesn't prevent compression — and enable “upload in high quality” in TikTok settings. 4K upscaling doesn't invent detail that wasn't there.",
+    "على آيفون وسفاري يشتغل التصدير بوضع متوافق مع الجهاز: حتى 1080p و 30fps وكودك MP4 وزر حفظ مباشر بعد التصدير، عشان ما يطلع ملف فاضي أو إطار واحد.":"On iPhone and Safari, export runs in a device-compatible mode: up to 1080p and 30 fps, MP4 codec, and a direct save button after export — so you never get an empty or one-frame file.",
+    "نفس محركات وضوح والفلاتر وطلبك المكتوب تنطبق على الفيديو: كل إطار يمر بمحلل المشهد ومصحح الألوان والتدرّج السينمائي أو الفلتر المختار وتنقية ضوضاء وحدة وحماية إضاءات على كرت الشاشة عند التصدير (المعاينة تقريبية، والتصدير هو التدرّج الكامل)، والتصدير بأعلى معدل بت يدعمه متصفحك (حتى 40Mbps) وبصيغة MP4 إن دعمها وإلا WebM. التصدير يتم أثناء تشغيل الفيديو مرة وحدة، فلا تغلق الصفحة. تنبيه صادق: تيك توك يعيد ضغط أي فيديو عند الرفع، فالتصدير العالي يقلل الخسارة ولا يلغيها — وفعّل «رفع بجودة عالية» من إعدادات تيك توك. التكبير لـ 4K لا يخترع تفاصيل غير موجودة أصلًا.":"The same Wudooh engines, filters and written requests apply to video: every frame passes through scene analysis, colour correction, the cinematic grade or chosen filter, denoise, sharpening and highlight protection on your GPU at export (the preview is approximate; export is the full grade), at the highest bitrate your browser supports (up to 40 Mbps), as MP4 if supported, otherwise WebM. Export plays the video through once, so don't close the page. Honest note: TikTok recompresses every upload — a high-quality export loses less, it doesn't prevent compression — and enable “upload in high quality” in TikTok settings. 4K upscaling doesn't invent detail that wasn't there.",
     "الأسئلة الشائعة":"Frequently asked questions","كل اللي تحتاج تعرفه قبل ما تحسّن صورتك أو فيديوك.":"Everything you need to know before enhancing your photo or video.",
     "هل صوري وفيديوهاتي تنرفع لأي خادم؟":"Are my photos and videos uploaded to a server?",
     "لا. المعالجة كلها تتم":"No. All processing happens","داخل متصفح جهازك نفسه":"inside your own browser",
@@ -1156,14 +1180,14 @@
     "وبيظهر منزلق على الصورة تسحبه يمين ويسار للمقارنة بين الأصلية والمحسّنة. التحسين الذكي يشغّل المقارنة تلقائيًا بعد ما يخلص. في الفيديو، الزر نفسه يبدّل بين النسخة الأصلية والمحسّنة أثناء التشغيل.":"button and a slider appears on the photo — drag it to compare original and enhanced. Smart Enhance turns comparison on automatically when it finishes. For video, the same button toggles between original and enhanced while playing.",
     "هل يشتغل على الجوال واللابتوب وكل الأجهزة؟":"Does it work on phone, laptop and everything?",
     "إي، الموقع مصمم يشتغل على الجوال والتابلت واللابتوب من المتصفح مباشرة، بدون تثبيت أي تطبيق. الصور تشتغل على كل المتصفحات، أما تصدير الفيديو فيعمل أفضل على":"Yes — it's designed for phone, tablet and laptop straight from the browser, no app install. Photos work in every browser; video export works best on",
-    "Chrome وEdge وأندرويد":"Chrome, Edge and Android",
+    "Chrome و Edge وأندرويد":"Chrome, Edge and Android",
     "، وسفاري على آيفون قد لا يدعمه.":", and Safari on iPhone may not support it.",
     "وش صيغ الصور والفيديو المدعومة؟":"Which photo and video formats are supported?",
-    "للصور: أي صيغة يفتحها متصفحك مثل JPG وPNG وWebP، والتنزيل يكون PNG بجودة كاملة أو JPG بحجم أصغر. للفيديو: MP4 وWebM وغيرها مما يدعمه متصفحك، والتصدير يكون بصيغة":"Photos: anything your browser opens, like JPG, PNG and WebP; download as full-quality PNG or smaller JPG. Video: MP4, WebM and whatever your browser supports; export is",
+    "للصور: أي صيغة يفتحها متصفحك مثل JPG و PNG و WebP، والتنزيل يكون PNG بجودة كاملة أو JPG بحجم أصغر. للفيديو: MP4 و WebM وغيرها مما يدعمه متصفحك، والتصدير يكون بصيغة":"Photos: anything your browser opens, like JPG, PNG and WebP; download as full-quality PNG or smaller JPG. Video: MP4, WebM and whatever your browser supports; export is",
     "إن دعمها متصفحك وإلا":"if your browser supports it, otherwise",
     "، مع الصوت إن دعمه المتصفح.":", with audio when the browser allows it.",
     "وش فائدة تكبير 2x؟ وهل يخترع تفاصيل جديدة؟":"What does 2x upscaling do? Does it invent detail?",
-    "التعديل والتصفية ينعملان على أبعاد صورتك الأصلية أولًا عشان ما تنمسح تفاصيلها، وبعدها التكبير يرفع الأبعاد حتى 4096 بكسل مع تنعيم خفيف وبدون أي حدة مضافة، فيساعد صورتك تظهر أوضح عند النشر وتقل خسارتها مع ضغط منصات التواصل. الصور الكبيرة أصلًا ما تنزّل أبعادها أبدًا، وPNG بدون فقد وJPG بجودة ٩٧٪. التكبير ما يخترع تفاصيل ما كانت موجودة أصلًا، فكل ما كانت صورتك الأصلية أوضح، كانت النتيجة أفضل.":"Editing and cleaning happen at your original dimensions first so detail is never smeared, then upscaling raises dimensions up to 4096px with smoothing and light sharpening, so your photo looks clearer when posted and loses less to platform compression. Large photos are never reduced, PNG is lossless and JPG is 97% quality. Upscaling doesn't invent detail that wasn't there — the clearer your original, the better the result.",
+    "التعديل والتصفية ينعملان على أبعاد صورتك الأصلية أولًا عشان ما تنمسح تفاصيلها، وبعدها التكبير يرفع الأبعاد حتى 4096 بكسل مع تنعيم خفيف وبدون أي حدة مضافة، فيساعد صورتك تظهر أوضح عند النشر وتقل خسارتها مع ضغط منصات التواصل. الصور الكبيرة أصلًا ما تنزّل أبعادها أبدًا، و PNG بدون فقد و JPG بجودة ٩٧٪. التكبير ما يخترع تفاصيل ما كانت موجودة أصلًا، فكل ما كانت صورتك الأصلية أوضح، كانت النتيجة أفضل.":"Editing and cleaning happen at your original dimensions first so detail is never smeared, then upscaling raises dimensions up to 4096px with smoothing and light sharpening, so your photo looks clearer when posted and loses less to platform compression. Large photos are never reduced, PNG is lossless and JPG is 97% quality. Upscaling doesn't invent detail that wasn't there — the clearer your original, the better the result.",
     "أبغى أنشر على تيك توك أو ستوري، وش أختار؟":"I want to post to TikTok or Stories — what do I pick?",
     "اختر قص":"Choose the","من مجموعة القص والترتيب، أو اضغط «قص ذكي» وبيقص حول أهم منطقة بالصورة مع شبكة الأثلاث. بعدها حسّن ذكيًا أو اختر فلتر، ثم نزّل بتكبير 2x عشان تحافظ على الجودة قدر الإمكان عند الرفع.":"crop in Crop & Compose, or tap Smart Crop to crop around the key area with the thirds grid. Then Smart Enhance or pick a filter, and download at 2x to keep as much quality as possible on upload.",
     "وش «الجودة الفائقة» للفيديو؟ وليش تيك توك يضغطه بعد الرفع؟":"What is Ultra quality video? Why does TikTok still compress it?",
@@ -1221,7 +1245,7 @@
     var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
     var n;
     while((n=walker.nextNode())){
-      if(n.parentElement && (n.parentElement.closest("script")||n.parentElement.closest("style"))) continue;
+      if(n.parentElement && (n.parentElement.closest("script")||n.parentElement.closest("style")||n.parentElement.closest(".watermark"))) continue;
       var t=n.nodeValue.trim();
       if(t && I18N[t]!==undefined) i18nNodes.push({node:n,ar:n.nodeValue,en:n.nodeValue.replace(t,I18N[t])});
       else if(/^[٠-٩]+$/.test(t)){
@@ -1403,8 +1427,8 @@
     "أبيض وأسود فني":"Artistic B&W","تباين فيلم وملمس":"Film contrast and texture",
     "قوالب جاهزة":"Ready templates","طريقة المقارنة الذكية":"Smart comparison mode",
     "سجل التعديلات":"Edit history","اختصارات لوحة المفاتيح":"Keyboard shortcuts",
-    "التنزيل يحافظ على جودة صورتك: المعالجة تتم على أبعادها الأصلية أولًا، وPNG بدون فقد، وJPG بجودة ٩٧٪. التكبير 2x يرفع الأبعاد حتى 4096 بكسل للصور الأصغر بدون ما ينزّل أبعاد صورة كبيرة أبدًا، وبدون أي حدة مضافة عند التصدير. كل المعالجة على جهازك.":"Downloads preserve your quality: editing happens at the original dimensions first, PNG is lossless, JPG is 97% quality. 2x raises smaller photos up to 4096px, never reduces a large photo, and adds no sharpness at export. All processing stays on your device.",
-    "نفس محركات وضوح والفلاتر وطلبك المكتوب تنطبق على الفيديو: كل إطار يمر بمحلل المشهد ومصحح الألوان والتدرّج السينمائي أو الفلتر المختار وتنقية ضوضاء خفيفة وإزالة انعكاسات وحماية إضاءات على كرت الشاشة عند التصدير (المعاينة تقريبية، والتصدير هو التدرّج الكامل)، والتصدير بأعلى معدل بت يدعمه متصفحك (حتى 40Mbps) وبصيغة MP4 إن دعمها وإلا WebM. التصدير يتم أثناء تشغيل الفيديو مرة وحدة، فلا تغلق الصفحة. تنبيه صادق: تيك توك يعيد ضغط أي فيديو عند الرفع، فالتصدير العالي يقلل الخسارة ولا يلغيها — وفعّل «رفع بجودة عالية» من إعدادات تيك توك. التكبير لـ4K لا يخترع تفاصيل غير موجودة أصلًا.":"The same Wudooh engines, filters and written requests apply to video: every frame passes through scene analysis, colour correction, the cinematic grade or chosen filter, light denoise, reflection removal and highlight protection on your GPU at export (the preview is approximate; export is the full grade), at the highest bitrate your browser supports (up to 40 Mbps), as MP4 if supported, otherwise WebM. Export plays the video through once, so don't close the page. Honest note: TikTok recompresses every upload — a high-quality export loses less, it doesn't prevent compression — and enable “upload in high quality” in TikTok settings. 4K upscaling doesn't invent detail that wasn't there.",
+    "التنزيل يحافظ على جودة صورتك: المعالجة تتم على أبعادها الأصلية أولًا، و PNG بدون فقد، و JPG بجودة ٩٧٪. التكبير 2x يرفع الأبعاد حتى 4096 بكسل للصور الأصغر بدون ما ينزّل أبعاد صورة كبيرة أبدًا، وبدون أي حدة مضافة عند التصدير. كل المعالجة على جهازك.":"Downloads preserve your quality: editing happens at the original dimensions first, PNG is lossless, JPG is 97% quality. 2x raises smaller photos up to 4096px, never reduces a large photo, and adds no sharpness at export. All processing stays on your device.",
+    "نفس محركات وضوح والفلاتر وطلبك المكتوب تنطبق على الفيديو: كل إطار يمر بمحلل المشهد ومصحح الألوان والتدرّج السينمائي أو الفلتر المختار وتنقية ضوضاء خفيفة وإزالة انعكاسات وحماية إضاءات على كرت الشاشة عند التصدير (المعاينة تقريبية، والتصدير هو التدرّج الكامل)، والتصدير بأعلى معدل بت يدعمه متصفحك (حتى 40Mbps) وبصيغة MP4 إن دعمها وإلا WebM. التصدير يتم أثناء تشغيل الفيديو مرة وحدة، فلا تغلق الصفحة. تنبيه صادق: تيك توك يعيد ضغط أي فيديو عند الرفع، فالتصدير العالي يقلل الخسارة ولا يلغيها — وفعّل «رفع بجودة عالية» من إعدادات تيك توك. التكبير لـ 4K لا يخترع تفاصيل غير موجودة أصلًا.":"The same Wudooh engines, filters and written requests apply to video: every frame passes through scene analysis, colour correction, the cinematic grade or chosen filter, light denoise, reflection removal and highlight protection on your GPU at export (the preview is approximate; export is the full grade), at the highest bitrate your browser supports (up to 40 Mbps), as MP4 if supported, otherwise WebM. Export plays the video through once, so don't close the page. Honest note: TikTok recompresses every upload — a high-quality export loses less, it doesn't prevent compression — and enable “upload in high quality” in TikTok settings. 4K upscaling doesn't invent detail that wasn't there.",
     "مشاركة مباشرة":"Share directly","تذكّر إعداداتي: شغال":"Remember my settings: on",
     "تذكّر إعداداتي: مطفي":"Remember my settings: off",
     "المشاركة ترسل ملفك المحسّن مباشرة من جهازك، والمعاينة سريعة أثناء تحريك المنزلقات ثم ترجع كاملة الجودة عند الإفلات. «تذكّر إعداداتي» يحفظ جودة التصدير وقوة التعديل المفضلة على جهازك فقط للزيارة اللي بعدها — بدون حفظ أي صورة أو فيديو — والتعديلات نفسها تتصفّر نظيف لكل ملف جديد.":"Sharing sends your enhanced file directly from your device; the preview is fast while dragging sliders, then returns to full quality on release. “Remember my settings” saves only export quality and your preferred strength on your device for the next visit — never any photo or video — and edits themselves reset cleanly for every new file.",
@@ -1433,7 +1457,7 @@
     "٤٠ محرك ذكي":"40 smart engines",
     "(المشهد، السماء، الأرض، التكوين، الهستوغرام، محلل الأفق والغروب، ومحرك «اكتب تعديلك» اللي يفهم طلبك ونفيك بالعربي والإنجليزي)،":"(scene, sky, ground, composition, histogram, horizon & sunset analyser, and the “Write your edit” engine that understands your requests and negations in Arabic and English),",
     "(الحدة، منقّي الضوضاء، كاشف الملمس، كاشف الضوضاء، محلل الجودة، محاكاة الأفلام، الوضوح المحلي، منقّي ضوضاء الألوان، حدة النصوص والأسماء واللوحات، تناغم الألوان على حسب كل صورة، إزالة الضباب، تصحيح تظليل العدسة، حارس الهالات البنفسجية، محرك تدرّج الألوان ضد التقطيع، وموازن الإضاءة المختلطة) — والمحركات تشتغل بالخلفية بدون ما تزحم الصفحة. و":"(sharpness, denoiser, texture detector, noise detector, quality analyser, film emulation, local clarity, chroma-noise cleaner, text/name/plate sharpening, per-photo colour harmony, dehaze, lens-shading correction, purple-fringe guard, anti-banding gradient engine, and mixed-light white balance) — the engines run in the background without cluttering the page. And",
-    "، وسفاري على آيفون يصدّر بوضع متوافق مع الجهاز (حتى 1080p و30fps) مع زر حفظ مباشر بعد التصدير.":", and Safari on iPhone exports in a device-compatible mode (up to 1080p and 30 fps) with a direct save button after export.",
+    "، وسفاري على آيفون يصدّر بوضع متوافق مع الجهاز (حتى 1080p و 30fps) مع زر حفظ مباشر بعد التصدير.":", and Safari on iPhone exports in a device-compatible mode (up to 1080p and 30 fps) with a direct save button after export.",
     "متى أمكن، مع تنقية ضوضاء خفيفة وتوازن ألوان وإزالة انعكاسات على كل إطار، وبدون أي حدة مضافة. وضع":"when possible, with light denoise, colour balance and reflection removal on every frame, and no added sharpness. The",
     "معاينة الصورة المعدّلة":"Enhanced photo preview","معاينة الفيديو":"Video preview",
     "اختر ملف صورة أو فيديو":"Choose a photo or video file",
@@ -1481,6 +1505,8 @@
   var pendingSmartLevel = null, analyzingVideo = false, exportStats = null;
   var pendingExport = false; /* export tapped during frame analysis: run it right after */
   var rememberSettings = true;      // keep quality/preferred level locally on this device
+  var IS_IOS_EARLY=/iP(hone|ad|od)/.test(navigator.userAgent) ||
+    (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
   var preferredLevel = null, previewMax = 960; // fast preview while dragging
   /* settings only (never media): export quality, photo size, preferred
      strength — stored on the user's own device, restored on next visit */
@@ -1615,10 +1641,20 @@
         noteManualEdit(P("عدّلت يدويًا: "+cfg.label+" "+S[cfg.key]+cfg.unit,
                          "Manual edit: "+cfg.labelEn+" "+S[cfg.key]+cfg.unit));
     });
+    var histSnap=null, histPushed=false;
     sliderInput.addEventListener("pointerdown", function(){
-      if(typeof pushHistory==="function")
-        pushHistory(P("تعديل يدوي: "+cfg.label,"Manual: "+cfg.labelEn));
+      histSnap=(typeof snapshotState==="function")?snapshotState():null; histPushed=false;
     });
+    sliderInput.addEventListener("focus", function(){
+      if(!histSnap){ histSnap=(typeof snapshotState==="function")?snapshotState():null; histPushed=false; }
+    });
+    sliderInput.addEventListener("input", function(){
+      if(histSnap && !histPushed && typeof pushHistory==="function"){
+        histPushed=true;
+        pushHistory(P("تعديل يدوي: "+cfg.label,"Manual: "+cfg.labelEn),histSnap);
+      }
+    });
+    sliderInput.addEventListener("change", function(){ histSnap=null; histPushed=false; });
   });
   function syncSliders(){
     SLIDERS.forEach(function(cfg){
@@ -1670,6 +1706,7 @@
       $(id).disabled = !on;
     });
     document.querySelectorAll("#presetTools .filter-btn, .crop-btn, .scale-btn, .vq-btn, .level-btn, .editreq-chip, .template-btn").forEach(function(b){ b.disabled = !on; });
+    $("tipsBtn").disabled = !on;
     SLIDERS.forEach(function(cfg){ $("sl-"+cfg.key).disabled = !on; });
   }
 
@@ -1798,7 +1835,7 @@
         try{
           var tc=document.createElement("canvas"); tc.width=w; tc.height=h;
           var tctx=tc.getContext("2d");
-          tctx.filter="blur("+clamp(w/(reflection>0.01?90:textAmt>0.01?240:170),2,14).toFixed(1)+"px)";
+          tctx.filter="blur("+clamp(w/(reflection>0.01?90:textAmt>0.01?240:170),2,14*Math.max(1,Math.max(w,h)/960)).toFixed(1)+"px)";
           tctx.drawImage(ctx.canvas,0,0);
           var bd=tctx.getImageData(0,0,w,h).data;
           blurLum=new Float32Array(w*h);
@@ -1915,7 +1952,9 @@
             R*=vf; G*=vf; B*=vf;
           }
           if(grain){
-            var hsh=((px*374761393 + py*668265263) ^ ((px+py)*2246822519))|0;
+            var gCell=Math.max(1,Math.round(Math.max(w,h)/960));
+            var gx=Math.floor(px/gCell), gy=Math.floor(py/gCell);
+            var hsh=((gx*374761393 + gy*668265263) ^ ((gx+gy)*2246822519))|0;
             var nz=(((hsh>>13)&1023)/1023-0.5)*grain*(0.35+0.65*(1-clamp(lum,0,1)));
             R+=nz; G+=nz; B+=nz;
           }
@@ -2814,10 +2853,12 @@
       b.classList.toggle("active", b.dataset.level===editLevel);
       b.classList.toggle("recommended", !!isRec);
       var badge = b.querySelector(".rec-badge");
-      if(badge) badge.classList.toggle("hidden", !isRec);
+      if(badge){ badge.classList.toggle("hidden", !isRec);
+        badge.textContent = LANG==="en" ? "Best fit"
+          : (mode==="video" ? "مناسب لفيديوك" : "مناسب لصورتك"); }
       b.setAttribute("aria-pressed", b.dataset.level===editLevel ? "true" : "false");
       b.setAttribute("aria-label", levelLabel(b.dataset.level)+
-        (isRec ? L(" — مناسب لصورتك"," — best for your photo") : ""));
+        (isRec ? (mode==="video" ? L(" — مناسب لفيديوك"," — best for your video") : L(" — مناسب لصورتك"," — best for your photo")) : ""));
     });
     var hint = $("levelHint");
     if(recommendationReason && (mode==="photo" || mode==="video")){
@@ -4110,8 +4151,9 @@
   /* ---------------- crop / rotate / thirds ---------------- */
   document.querySelectorAll(".crop-btn").forEach(function(btn){
     btn.addEventListener("click", function(){
+      if(btn.dataset.crop===cropRatio) return;
       pushHistory(P("قص "+(btn.dataset.crop==="original"?"الأصلية":btn.dataset.crop),
-                    "Crop "+btn.dataset.crop));
+                    "Crop "+(btn.dataset.crop==="original"?"original":btn.dataset.crop)));
       cropRatio = btn.dataset.crop;
       cropCenter = {x:.5,y:.5};
       document.querySelectorAll(".crop-btn").forEach(function(b){ b.classList.toggle("active", b===btn); });
@@ -4181,16 +4223,25 @@
                      "Rotation now: "+(rotation90*90)+"°"));
     toast(P("التدوير: "+(rotation90*90)+"°","Rotation: "+(rotation90*90)+"°"));
   });
+  var straightenSnap=null, straightenPushed=false;
   $("straighten").addEventListener("pointerdown", function(){
-    pushHistory(P("استقامة","Straighten"));
+    straightenSnap=snapshotState(); straightenPushed=false;
+  });
+  $("straighten").addEventListener("focus", function(){
+    if(!straightenSnap){ straightenSnap=snapshotState(); straightenPushed=false; }
   });
   $("straighten").addEventListener("input", function(e){
+    if(straightenSnap && !straightenPushed){
+      straightenPushed=true;
+      pushHistory(P("استقامة","Straighten"),straightenSnap);
+    }
     S.straighten=Number(e.target.value);
     $("straightenOut").textContent=S.straighten+"°";
     scheduleRender();
     if(compareOn) renderPhoto($("beforeCanvas"),960,false);
   });
   $("straighten").addEventListener("change", function(){
+    straightenSnap=null; straightenPushed=false;
     noteManualEdit(P("عدّلت الاستقامة: "+S.straighten+"°",
                      "Straighten: "+S.straighten+"°"));
   });
@@ -4384,6 +4435,13 @@
     } else { // high
       var sc3=Math.min(1,1920/longEdge); w=even(sw*sc3); h=even(sh*sc3); fps=30;
       mbps=clamp(Math.round(w*h*fps*0.22/1000000), 12, 20); denoise=adaptiveVideoDenoise(0.07);
+    }
+    /* iOS caps live in the plan itself: the quality chips and dimensions
+       the user reads before exporting are the export they actually get */
+    if(IS_IOS_EARLY){
+      fps=Math.min(fps,30); mbps=Math.min(mbps,12);
+      var capIos=1920/Math.max(w,h);
+      if(capIos<1){ w=even(w*capIos); h=even(h*capIos); }
     }
     return { w:w, h:h, fps:fps, mbps:mbps, denoise:denoise, sw:sw, sh:sh };
   }
@@ -4818,20 +4876,19 @@
        through a suspended WebAudio graph (playback clock never advances:
        exactly the "captured 1 frame" failure). Cap to a device-safe
        encode and avoid every one of those triggers below. */
-    if(IS_IOS){
-      plan.fps=Math.min(plan.fps,30);
-      plan.mbps=Math.min(plan.mbps, attempt===1?12:attempt===2?9:7);
-      var capIos=(attempt===1?1920:attempt===2?1280:960)/Math.max(plan.w,plan.h);
+    if(IS_IOS && attempt>1){
+      plan.mbps=Math.min(plan.mbps, attempt===2?9:7);
+      var capIos=(attempt===2?1280:960)/Math.max(plan.w,plan.h);
       if(capIos<1){ plan.w=even(plan.w*capIos); plan.h=even(plan.h*capIos); }
-    } else if(attempt===2){
+    } else if(attempt===2 && !IS_IOS){
       var cap2=960/Math.max(plan.w,plan.h);
       if(cap2<1){ plan.w=even(plan.w*cap2); plan.h=even(plan.h*cap2); }
       plan.mbps=Math.min(plan.mbps,14);
-    } else if(attempt===3){
+    } else if(attempt===3 && !IS_IOS){
       var cap3=640/Math.max(plan.w,plan.h);
       if(cap3<1){ plan.w=even(plan.w*cap3); plan.h=even(plan.h*cap3); }
       plan.mbps=Math.min(plan.mbps,8);
-    } else if(attempt>=4){
+    } else if(attempt>=4 && !IS_IOS){
       /* last-resort workable export: small frame, fast 2D grade, modest
          bitrate — a complete file beats an honest failure */
       var cap4=480/Math.max(plan.w,plan.h);
@@ -4917,7 +4974,7 @@
       " حتى "+plan.mbps+"Mbps وحتى "+plan.fps+"fps… الفيديو بيشتغل مرة وحدة، لا تغلق الصفحة.",
       "Exporting in “"+vqLabel(videoQuality)+"” "+plan.w+"×"+plan.h+
       " up to "+plan.mbps+" Mbps and up to "+plan.fps+" fps… the video plays through once; do not close the page.")+adaptedNote+
-      (IS_IOS?L(" وضع آيفون المتوافق شغال (حتى 1080p و30fps) عشان التصدير يكمل بدون تجميد.",
+      (IS_IOS?L(" وضع آيفون المتوافق شغال (حتى 1080p و 30fps) عشان التصدير يكمل بدون تجميد.",
                 " iPhone-compatible mode is on (up to 1080p, 30 fps) so export completes without freezing."):"");
     $("videoProgressWrap").classList.remove("hidden");
     $("videoProgress").style.width="0%";
@@ -5323,7 +5380,7 @@
     try{
       if(mode==="photo" && img){
         var r=cropRect(), swapped=(rotation90%2===1);
-        var ow=Math.round(swapped?r.h:r.w), oh=Math.round(swapped?r.w:r.h);
+        var ow=swapped?r.h:r.w, oh=swapped?r.w:r.h;
         var target=exportTargetLong(r), sc=target/Math.max(ow,oh);
         var ew=Math.max(2,Math.round(ow*sc)), eh=Math.max(2,Math.round(oh*sc));
         label=P("الأبعاد: <b dir=\"ltr\">"+img.naturalWidth+"×"+img.naturalHeight+"</b> ← التصدير: <b dir=\"ltr\">"+ew+"×"+eh+"</b>",
@@ -6080,7 +6137,7 @@
     var st=historyStacks[mode];
     $("undoBtn").disabled=!st.past.length;
     $("redoBtn").disabled=!st.future.length;
-    $("tipsBtn").disabled=!hasMedia();
+    $("tipsBtn").disabled=!hasMedia()||exportingVideo;
     var list=$("historyList"); list.innerHTML="";
     var start=Math.max(0,st.log.length-8);
     st.log.slice(start).reverse().forEach(function(item,ri){
